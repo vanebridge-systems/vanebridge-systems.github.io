@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VaneBridge Systems | Senior .NET Engineering for US &amp; UK Tech Teams</title>
-<meta name="description" content="VaneBridge Systems is a senior software engineering agency delivering enterprise .NET, C#, ASP.NET Core, SQL Server and Azure/AWS projects for US and UK startups, SaaS companies and enterprise teams.">
+<title>VaneBridge Systems | Senior .NET Engineering for Global Product Teams</title>
+<meta name="description" content="VaneBridge Systems is a senior software engineering agency delivering enterprise .NET, AI automation, mobile and cloud projects for growing startups and mid-market enterprises worldwide.">
 <link rel="canonical" href="https://vanebridgesystems.tech/">
-<meta property="og:title" content="VaneBridge Systems | Guided Engineering Connection for US &amp; UK Tech Teams">
-<meta property="og:description" content="Senior .NET engineers, direct communication, daily US and UK sprint overlap.">
+<meta property="og:title" content="VaneBridge Systems | Guided Engineering Connection for Global Tech Teams">
+<meta property="og:description" content="Senior .NET engineers, direct communication, flexible overlap across international time zones.">
 <meta property="og:url" content="https://vanebridgesystems.tech/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
@@ -102,16 +102,34 @@ h1{margin-top:1.25rem;max-width:56rem;font-size:2.25rem;line-height:1.15;font-we
 .tag:hover{background:rgba(56,189,248,.08);transform:translateY(-1px)}
 @media(min-width:768px){.case{grid-template-columns:14rem 1fr}}
 
-/* stack */
-.stack{margin-top:2rem;display:grid;gap:1.5rem 2.5rem;font-family:var(--mono);font-size:.875rem}
-.stack dt{color:var(--accent)}.stack dd{margin-top:.25rem;color:var(--mute)}
-@media(min-width:768px){.stack{grid-template-columns:1fr 1fr}}
+/* capabilities, domains, matrix */
+.grid3{margin-top:2.5rem;display:grid;gap:1rem}
+@media(min-width:768px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.cap,.dom{padding:1.5rem;border:1px solid var(--line);border-radius:.5rem;background:rgba(15,23,42,.5);transition:transform 250ms var(--ease),border-color 250ms var(--ease),box-shadow 250ms var(--ease)}
+.cap:hover,.dom:hover,.js .cap.rv.in:hover,.js .dom.rv.in:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 0 1px rgba(56,189,248,.35),0 10px 30px rgba(56,189,248,.12)}
+.cap h3,.dom h3{font-size:1.0625rem}
+.cap p,.dom p{margin-top:.5rem;color:var(--mute);font-size:.9375rem}
+.num{font-family:var(--mono);font-size:.75rem;color:var(--accent);margin-bottom:.5rem}
+.matrix{margin-top:2.5rem;border:1px solid var(--line);border-radius:.5rem;overflow:hidden}
+.mrow{display:grid;gap:.75rem;padding:1.25rem 1.5rem}
+.mrow+.mrow{border-top:1px solid var(--line)}
+.mrow h3{font-family:var(--mono);font-size:.875rem;color:var(--accent);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pills .tag{font-size:.8125rem;padding:.25rem .8rem;color:var(--text)}
+@media(min-width:768px){.mrow{grid-template-columns:13rem 1fr;align-items:start}}
+.metric{margin-top:.75rem;font-size:2rem;line-height:1.1;font-weight:700;color:var(--accent)}
+.mlab{font-size:.8125rem;color:var(--mute)}
+.cb p{margin-top:.6rem;color:var(--mute)}
+.cb p b{color:#fff;font-weight:600}
+.cb h3+p{margin-top:.9rem}
+.cimg{display:block;width:100%;height:auto;margin-top:1.1rem;border:1px solid var(--line);border-radius:.5rem}
 
 /* team */
 .team{display:grid;gap:3rem;margin-top:2.5rem}
 .steps{margin-top:1rem;display:grid;gap:1rem;color:var(--mute)}
 .founders{margin-top:1rem;display:grid;gap:1.25rem}
 .fcard{display:block;border-left:2px solid var(--line);padding-left:1rem;transition:background-color 250ms var(--ease),border-color 250ms var(--ease)}
+.fcard.static:hover{background:none;border-left-color:var(--line)}.fcard.static:hover .fname{color:inherit}
 .fcard.lead-f{border-left-color:var(--accent)}
 .fcard:hover,.fcard:focus-visible{background:var(--panel);border-left-color:var(--accent)}
 .fcard:hover .fname{color:var(--accent)}
@@ -163,8 +181,10 @@ footer{border-top:1px solid var(--line)}
     </a>
     <div class="links">
       <a href="#why">Why us</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#stack">Stack</a>
+      <a href="#industries">Industries</a>
       <a href="#work">Case studies</a>
-      <a href="#skills">Stack</a>
       <a href="#team">How we work</a>
     </div>
     <a href="#contact" class="btn btn-p btn-sm">Book a call <span class="arr" aria-hidden="true">&rarr;</span></a>
@@ -173,9 +193,9 @@ footer{border-top:1px solid var(--line)}
 
 <main id="top">
 <section class="wrap hero" style="border-top:0">
-  <p class="kicker fu">Guided Engineering Connection for US &amp; UK Tech Teams</p>
+  <p class="kicker fu">Guided Engineering Connection for Global Tech Teams</p>
   <h1 class="fu" style="--d:80ms">Senior .NET engineers who join your sprint, not your org chart.</h1>
-  <p class="lead fu" style="--d:160ms">VaneBridge Systems is a software engineering agency for startups, SaaS companies and enterprise teams. We bring 4+ years of enterprise delivery in .NET, C#, ASP.NET Core, SQL Server and Azure/AWS, and you talk directly to the engineers writing the code.</p>
+  <p class="lead fu" style="--d:160ms">VaneBridge Systems is a software engineering agency for growing startups and mid-market enterprises worldwide. We bring 4+ years of enterprise delivery in .NET, C#, ASP.NET Core, SQL Server and Azure/AWS, and you talk directly to the engineers writing the code.</p>
   <div class="cta fu" style="--d:240ms">
     <a href="mailto:divyanshusingh@vanebridgesystems.tech" class="btn btn-p">Email our team <span class="arr" aria-hidden="true">&rarr;</span></a>
     <a href="#work" class="btn btn-s">See case studies</a>
@@ -194,120 +214,137 @@ footer{border-top:1px solid var(--line)}
 
 <section id="why">
   <div class="wrap sec">
-    <h2>Why teams in the US and UK work with us</h2>
+    <h2>Why global product teams work with us</h2>
     <div class="why">
-      <div class="rv"><p class="big">4+ years</p><h3>Enterprise delivery</h3><p class="mute">Production .NET systems across energy, insurance, government compliance, logistics and media, built on C#, ASP.NET Core, SQL Server and Azure/AWS.</p></div>
+      <div class="rv"><p class="big">4+ years</p><h3>Enterprise delivery</h3><p class="mute">Production .NET systems across energy, insurance, tax compliance, logistics and media, built on C#, ASP.NET Core, SQL Server and Azure/AWS.</p></div>
       <div class="rv"><p class="big">0 layers</p><h3>No middle management</h3><p class="mute">You speak directly with the senior engineers doing the work. No account managers relaying requirements, no lost context.</p></div>
-      <div class="rv"><p class="big">Daily</p><h3>US and UK sprint overlap</h3><p class="mute">Standups, reviews and pairing inside your working hours: US Eastern and Central (EST/CST) and UK (GMT/BST).</p></div>
+      <div class="rv"><p class="big">Flexible</p><h3>Overlap across time zones</h3><p class="mute">Flexible overlap across international time zones for daily standups and sprint demos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="capabilities">
+  <div class="wrap sec">
+    <h2>Core specializations &amp; capabilities</h2>
+    <p class="sub">What our engineering team builds, end to end.</p>
+    <div class="grid3">
+      <div class="cap rv"><p class="num">01</p><h3>Enterprise .NET &amp; Backend Systems</h3><p>C#, ASP.NET Core, .NET 8/10, RESTful APIs, gRPC, Microservices, and legacy .NET Framework 4.x / VB.NET modernization.</p></div>
+      <div class="cap rv"><p class="num">02</p><h3>AI &amp; Intelligent Automation</h3><p>Production LLM integrations (OpenAI, Claude, Gemini), RAG document search pipelines, and AI/OCR automated data extraction.</p></div>
+      <div class="cap rv"><p class="num">03</p><h3>Mobile Application Development</h3><p>Native Android (Java) and cross-platform Flutter mobile apps integrated with real-time cloud backends.</p></div>
+      <div class="cap rv"><p class="num">04</p><h3>Custom Web &amp; PHP Platforms</h3><p>Full-stack web applications using React, Angular, TypeScript, Blazor, and custom PHP / Laravel platforms.</p></div>
+      <div class="cap rv"><p class="num">05</p><h3>Multi-Database Engineering</h3><p>High-volume schema design, query tuning, and migrations across Microsoft SQL Server, PostgreSQL, MySQL, MongoDB, and Redis.</p></div>
+      <div class="cap rv"><p class="num">06</p><h3>Cloud &amp; DevOps Infrastructure</h3><p>Microsoft Azure, AWS, Docker containerization, and automated CI/CD pipelines.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap sec">
+    <h2>Technology stack matrix</h2>
+    <p class="sub">The tools we use in production, grouped by category.</p>
+    <div class="matrix">
+      <div class="mrow rv"><h3>Backend &amp; Languages</h3><div class="pills"><span class="tag">C#</span><span class="tag">.NET 8/10</span><span class="tag">ASP.NET Core</span><span class="tag">.NET Framework</span><span class="tag">VB.NET</span><span class="tag">Java</span><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">gRPC</span><span class="tag">REST APIs</span></div></div>
+      <div class="mrow rv"><h3>AI &amp; Data Processing</h3><div class="pills"><span class="tag">OpenAI / Claude / Gemini APIs</span><span class="tag">Document AI &amp; OCR</span><span class="tag">RAG Pipelines</span><span class="tag">XML/EDI Automation</span></div></div>
+      <div class="mrow rv"><h3>Mobile &amp; Frontend</h3><div class="pills"><span class="tag">Android (Java)</span><span class="tag">Flutter</span><span class="tag">React</span><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Blazor</span><span class="tag">HTML5/CSS3</span></div></div>
+      <div class="mrow rv"><h3>Databases &amp; Caching</h3><div class="pills"><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Entity Framework Core</span><span class="tag">Dapper</span></div></div>
+      <div class="mrow rv"><h3>Cloud &amp; DevOps</h3><div class="pills"><span class="tag">Microsoft Azure</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure DevOps</span><span class="tag">Cloudflare</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap sec">
+    <h2>Industry domains we have delivered in</h2>
+    <p class="sub">Business domains where our team has proven production experience.</p>
+    <div class="grid3">
+      <div class="dom rv"><h3>Oil, Gas &amp; Industrial Asset Management</h3><p>EAM and predictive asset tracking.</p></div>
+      <div class="dom rv"><h3>Insurance &amp; FinTech / Tax Compliance</h3><p>Policyholder platforms and automated regulatory XML pipelines.</p></div>
+      <div class="dom rv"><h3>Supply Chain, Fleet &amp; Logistics</h3><p>Dispatch, load tracking, and billing automation.</p></div>
+      <div class="dom rv"><h3>IoT &amp; Real-Time Telemetry</h3><p>Low-latency device-to-cloud gRPC messaging.</p></div>
+      <div class="dom rv"><h3>Digital Media &amp; SaaS Platforms</h3><p>Multi-role RBAC systems and high-volume cloud storage.</p></div>
+      <div class="dom rv"><h3>Field Operations &amp; Service Automation</h3><p>Automated scheduling, reminders and mobile workflows.</p></div>
     </div>
   </div>
 </section>
 
 <section id="work">
   <div class="wrap sec">
-    <h2>Case studies</h2>
-    <p class="sub">Seven engagements delivered by our co-founding team. Client details are kept confidential.</p>
+    <h2>Applications &amp; engineering case studies</h2>
+    <p class="sub">Seven production systems delivered by our co-founding team. Client names are kept confidential.</p>
     <div class="cases">
-
       <article class="case rv">
-        <p class="ind">Energy &amp; utilities</p>
-        <div>
-          <h3>Oil &amp; refinery asset platform: .NET 10 and OCR modernization</h3>
-          <ul>
-            <li>Migrated an enterprise asset management platform serving 500+ refinery assets from .NET Framework 4.6.1 to .NET 10.</li>
-            <li>Cut manual data entry by 40% with Document AI/OCR and a confidence-score validation UI.</li>
-            <li>Sped up asset tracking and cost analysis by 25% by refactoring business logic and SQL Server operations.</li>
-          </ul>
-          <div class="tags"><span class="tag">.NET 10</span><span class="tag">OCR</span><span class="tag">SQL Server</span></div>
+        <div><p class="ind">Oil &amp; Refinery</p><p class="metric">40%</p><p class="mlab">less manual data entry</p></div>
+        <div class="cb">
+          <h3>1. Enterprise Asset Management Modernization</h3>
+          <p><b>Problem.</b> A legacy .NET Framework platform tracking 500+ refinery assets relied on heavy manual data entry and slow asset lookups.</p>
+          <p><b>Architecture.</b> Rebuilt on .NET 10 with SQL Server, plus a Document AI/OCR pipeline and a confidence-score validation UI.</p>
+          <p><b>Outcome.</b> 500+ assets managed, 40% less manual entry and 25% faster asset tracking.</p>
+          <div class="tags"><span class="tag">.NET 10</span><span class="tag">SQL Server</span><span class="tag">Document AI / OCR</span></div>
         </div>
       </article>
-
       <article class="case rv">
-        <p class="ind">Insurance</p>
-        <div>
-          <h3>Insurance platform: VB.NET to .NET Core 8 migration</h3>
-          <ul>
-            <li>Modernized a legacy platform serving 10,000+ policyholders without disrupting live operations.</li>
-            <li>Reduced production incidents by 20% by refactoring core modules to .NET Core 8 standards.</li>
-          </ul>
-          <div class="tags"><span class="tag">.NET Core 8</span><span class="tag">VB.NET migration</span></div>
+        <div><p class="ind">Insurance</p><p class="metric">20%</p><p class="mlab">fewer production incidents</p></div>
+        <div class="cb">
+          <h3>2. Insurance Core Platform Upgrade</h3>
+          <p><b>Problem.</b> An aging VB.NET core platform serving 10,000+ policyholders was costly to maintain and prone to production incidents.</p>
+          <p><b>Architecture.</b> Migrated to .NET Core 8 and Microservices on SQL Server, module by module, without disrupting live operations.</p>
+          <p><b>Outcome.</b> 10,000+ policyholders moved over with 20% fewer production incidents.</p>
+          <div class="tags"><span class="tag">VB.NET to .NET Core 8</span><span class="tag">Microservices</span><span class="tag">SQL Server</span></div>
         </div>
       </article>
-
       <article class="case rv">
-        <p class="ind">IoT &amp; device communication</p>
-        <div>
-          <h3>Real-time gRPC IoT sync</h3>
-          <ul>
-            <li>Enabled real-time device-to-device data exchange through event-driven gRPC communication.</li>
-            <li>Lowered data sync latency by 30% with lightweight gRPC service contracts.</li>
-          </ul>
-          <div class="tags"><span class="tag">gRPC</span><span class="tag">.NET</span></div>
+        <div><p class="ind">IoT &amp; Telemetry</p><p class="metric">30%</p><p class="mlab">lower device-to-cloud sync latency</p></div>
+        <div class="cb">
+          <h3>3. Real-Time gRPC IoT Communication Service</h3>
+          <p><b>Problem.</b> Devices needed fast, reliable two-way data exchange that polling-based communication could not deliver.</p>
+          <p><b>Architecture.</b> Event-driven gRPC service contracts defined in Protobuf, built in C# on .NET.</p>
+          <p><b>Outcome.</b> 30% lower device-to-cloud sync latency with real-time, cross-device messaging.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">gRPC</span><span class="tag">Protobuf</span></div>
+          <img class="cimg" src="case-grpc.jpg" width="800" height="450" loading="lazy" alt="Diagram of event-driven gRPC communication between two devices through a service contract">
         </div>
       </article>
-
       <article class="case rv">
-        <p class="ind">Government &amp; tax</p>
-        <div>
-          <h3>IRS Tax Organizer XML pipeline</h3>
-          <ul>
-            <li>Cut manual reporting effort by 30% with an automated XML submission pipeline built to IRS standards.</li>
-            <li>Integrated SQL Server with C# logic to compute investments and expenses.</li>
-          </ul>
-          <div class="tags"><span class="tag">C#</span><span class="tag">SQL Server</span><span class="tag">XML</span></div>
+        <div><p class="ind">FinTech / Tax Compliance</p><p class="metric">30%</p><p class="mlab">less manual reporting effort</p></div>
+        <div class="cb">
+          <h3>4. Automated Regulatory Tax XML Pipeline</h3>
+          <p><b>Problem.</b> Preparing and submitting regulatory tax filings by hand was slow and error-prone.</p>
+          <p><b>Architecture.</b> C# calculation logic over SQL Server data in ASP.NET Core, feeding an automated XML generation and submission pipeline.</p>
+          <p><b>Outcome.</b> Automated schema validation and zero-error XML generation, with 30% less manual reporting effort.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">SQL Server</span><span class="tag">XML</span></div>
         </div>
       </article>
-
       <article class="case rv">
-        <p class="ind">Logistics &amp; transport</p>
-        <div>
-          <h3>New Satna Road Lines: logistics and consignment tracking platform</h3>
-          <ul>
-            <li>Built consignment booking with sender, receiver, billing and driver details and auto-generated tracking IDs.</li>
-            <li>Automated SMS/email tracking links, with role-based access for Admin, Sender/Receiver and Driver, and auto-expiring driver logins.</li>
-            <li>Added live in-transit location updates, an admin CMS for content and SEO, and a full consignment dashboard.</li>
-          </ul>
-          <div class="tags"><span class="tag">ASP.NET Core</span><span class="tag">Angular</span><span class="tag">SQL Server</span><span class="tag">Tailwind CSS</span></div>
+        <div><p class="ind">Transportation &amp; Logistics</p><p class="metric">End-to-end</p><p class="mlab">trips, billing and operations</p></div>
+        <div class="cb">
+          <h3>5. Fleet &amp; Logistics Management Platform</h3>
+          <p><b>Problem.</b> Consignments, driver trips and billing were tracked across disconnected tools.</p>
+          <p><b>Architecture.</b> Full-stack web platform on an ASP.NET Core API and SQL Server, with role-based access and live trip tracking.</p>
+          <p><b>Outcome.</b> End-to-end trip, billing, and operations management in one platform.</p>
+          <div class="tags"><span class="tag">Full-Stack Web</span><span class="tag">Database Architecture</span><span class="tag">ASP.NET Core</span><span class="tag">Angular</span></div>
         </div>
       </article>
-
       <article class="case rv">
-        <p class="ind">Media &amp; entertainment</p>
-        <div>
-          <h3>Music streaming platform with RBAC and Azure Blob</h3>
-          <ul>
-            <li>Architected a three-role platform (Admin, Artist, User) with role-based access control.</li>
-            <li>Cut media load times by 20% with secure authentication and scalable high-volume file handling on Azure Blob Storage.</li>
-          </ul>
-          <div class="tags"><span class="tag">Azure Blob</span><span class="tag">RBAC</span><span class="tag">.NET</span></div>
+        <div><p class="ind">Digital Media</p><p class="metric">20%</p><p class="mlab">faster media load times</p></div>
+        <div class="cb">
+          <h3>6. Multi-Role Audio Streaming &amp; Digital Commerce Platform</h3>
+          <p><b>Problem.</b> A media platform needed separate Admin, Artist and User experiences and had to serve high-volume audio files quickly.</p>
+          <p><b>Architecture.</b> .NET Core backend with role-based access control and Azure Blob Storage for scalable file delivery.</p>
+          <p><b>Outcome.</b> Admin/Artist/User RBAC in production and 20% faster media load times.</p>
+          <div class="tags"><span class="tag">.NET Core</span><span class="tag">RBAC</span><span class="tag">Azure Blob Storage</span></div>
         </div>
       </article>
-
       <article class="case rv">
-        <p class="ind">Facility &amp; field services</p>
-        <div>
-          <h3>Cleaning service reminder automation</h3>
-          <ul>
-            <li>Automated reminders for 50+ staff with a scheduled background service and email notifications.</li>
-            <li>Raised task compliance by 35% with time-interval scheduling logic in C#.</li>
-          </ul>
-          <div class="tags"><span class="tag">C#</span><span class="tag">Background services</span></div>
+        <div><p class="ind">Operations &amp; SaaS</p><p class="metric">35%</p><p class="mlab">higher task compliance</p></div>
+        <div class="cb">
+          <h3>7. Field Service &amp; Customer Reminder Automation System</h3>
+          <p><b>Problem.</b> Field staff and customers missed scheduled tasks because reminders were sent manually.</p>
+          <p><b>Architecture.</b> Backend APIs with a scheduled C# background service and automated email notifications.</p>
+          <p><b>Outcome.</b> Automated scheduling and customer retention workflows, with 35% higher task compliance.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">Backend APIs</span><span class="tag">Background Services</span><span class="tag">Email Automation</span></div>
+          <img class="cimg" src="case-reminder.jpg" width="800" height="450" loading="lazy" alt="Staff reminder system: a field worker receives an automated task reminder on a phone">
         </div>
       </article>
     </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap sec">
-    <h2>Our stack</h2>
-    <dl class="stack">
-      <div><dt>lang/</dt><dd>C#, JavaScript, HTML, CSS, VB.NET (legacy migration)</dd></div>
-      <div><dt>fw/</dt><dd>.NET 10, .NET Core 8, ASP.NET Core, ASP.NET MVC, Web API, gRPC, SignalR, Angular</dd></div>
-      <div><dt>data/</dt><dd>SQL Server, LINQ, Azure SQL Data Warehouse</dd></div>
-      <div><dt>cloud/</dt><dd>Azure, AWS EC2, AWS S3, Azure Blob Storage, IIS, CI/CD, Docker, Microservices</dd></div>
-      <div><dt>practice/</dt><dd>REST API design, RBAC, Document AI, OCR data extraction, Agile/Scrum, Git</dd></div>
-    </dl>
   </div>
 </section>
 
@@ -334,13 +371,11 @@ footer{border-top:1px solid var(--line)}
             <p class="mute">Backend and cloud specialist with 4+ years in enterprise .NET: API design, legacy modernization and SQL Server-backed systems.</p>
             <p class="flink">LinkedIn profile (opens in a new tab)</p>
           </a>
-          <!-- TODO: replace REPLACE-HARSH-HANDLE with his LinkedIn handle -->
-          <a href="https://www.linkedin.com/in/REPLACE-HARSH-HANDLE" target="_blank" rel="noopener noreferrer" class="fcard">
+          <div class="fcard static">
             <p class="fname">Harsh Dwivedi</p>
             <p class="frole">Co-Founder &amp; Solutions Engineer</p>
-            <p class="mute">Works alongside Divyanshu to lead full-stack delivery, solution architecture, and US/UK client collaboration across our engagements.</p>
-            <p class="flink">LinkedIn profile (opens in a new tab)</p>
-          </a>
+            <p class="mute">Works alongside Divyanshu to lead full-stack delivery, solution architecture, and global client collaboration across our engagements.</p>
+          </div>
         </div>
       </div>
     </div>
