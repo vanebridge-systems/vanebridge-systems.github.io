@@ -3,458 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VaneBridge Systems | Senior .NET Engineering for Global Product Teams</title>
-<meta name="description" content="VaneBridge Systems is a senior software engineering agency delivering enterprise .NET, AI automation, mobile and cloud projects for growing startups and mid-market enterprises worldwide.">
-<link rel="canonical" href="https://vanebridgesystems.tech/">
-<meta property="og:title" content="VaneBridge Systems | Guided Engineering Connection for Global Tech Teams">
-<meta property="og:description" content="Senior .NET engineers, direct communication, flexible overlap across international time zones.">
-<meta property="og:url" content="https://vanebridgesystems.tech/">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/png" sizes="32x32" href="logo.png">
-<link rel="icon" type="image/png" sizes="16x16" href="logo.png">
-<link rel="shortcut icon" href="logo.png">
-<link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+<title>VaneBridge Systems | .NET &amp; AI Software Engineering Agency</title>
+<meta name="description" content="VaneBridge Systems is a .NET &amp; AI software engineering agency building enterprise backends, automation and cloud platforms for startups worldwide.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://vanebridgesystems.tech/" />
 <meta name="theme-color" content="#0B1120">
-<script>document.documentElement.className += ' js';</script>
-<style>
-:root{--bg:#0B1120;--panel:#0F172A;--line:#1f2a3d;--mute:#8b9ab3;--text:#e6edf3;--accent:#38BDF8;--ease:cubic-bezier(0.16,1,0.3,1);--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.625;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.mono{font-family:var(--mono)}.mute{color:var(--mute)}.accent{color:var(--accent)}.strong{font-weight:600;color:#fff}
-section{border-top:1px solid var(--line)}
-.sec{padding:4rem 0}
-h2{font-size:1.875rem;line-height:1.25;font-weight:700;letter-spacing:-.025em}
-h3{font-weight:600}
-
-/* header */
-header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(11,17,32,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding-top:.75rem;padding-bottom:.75rem}
-.brand{display:flex;align-items:center;gap:.6rem;font-weight:600;letter-spacing:-.01em}
-.brand-logo{width:36px;height:36px;border-radius:8px;display:block;object-fit:cover;transition:transform 250ms var(--ease)}
-.brand:hover .brand-logo{transform:scale(1.05)}
-.links{display:none;gap:1.5rem;font-size:.875rem;color:var(--mute)}
-.links a{transition:color 250ms var(--ease)}.links a:hover{color:#fff}
-@media(min-width:768px){.links{display:flex}}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:.375rem;font-weight:600;transition:transform 250ms var(--ease),box-shadow 250ms var(--ease),border-color 250ms var(--ease),background-color 250ms var(--ease)}
-.btn-p{background:var(--accent);color:var(--bg);padding:.75rem 1.25rem}
-.btn-p:hover{background:#7dd3fc;box-shadow:0 0 22px rgba(56,189,248,.45);transform:translateY(-1px)}
-.btn-s{border:1px solid var(--line);padding:.75rem 1.25rem}
-.btn-s:hover{border-color:var(--accent);box-shadow:0 0 16px rgba(56,189,248,.2)}
-.btn-sm{padding:.5rem 1rem;font-size:.875rem}
-.arr{display:inline-block;transition:transform 250ms var(--ease)}
-.btn:hover .arr{transform:translateX(4px)}
-
-/* hero */
-.hero{padding:4rem 0}
-.kicker{font-family:var(--mono);font-size:.875rem;color:var(--accent)}
-h1{margin-top:1.25rem;max-width:56rem;font-size:2.25rem;line-height:1.15;font-weight:700;letter-spacing:-.025em}
-.lead{margin-top:1.5rem;max-width:42rem;font-size:1.125rem;color:var(--mute)}
-.cta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem}
-@media(min-width:768px){.hero{padding:6rem 0 4rem}h1{font-size:3.75rem}}
-@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.fu{animation:fadeUp .7s var(--ease) both;animation-delay:var(--d,0ms)}
-
-/* request path */
-.path{margin-top:3.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);padding:1.25rem}
-.path-label{margin-bottom:1rem;font-family:var(--mono);font-size:.75rem;color:var(--mute)}
-.nodes{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.node{position:relative;border:1px solid var(--line);border-radius:.375rem;background:var(--bg);padding:1rem;transition:border-color 250ms var(--ease),box-shadow 250ms var(--ease)}
-.node:hover{border-color:var(--accent);box-shadow:0 0 18px rgba(56,189,248,.18)}
-.node.core{border-color:rgba(56,189,248,.6)}
-.node b{display:block;font-weight:600}
-.node small{font-family:var(--mono);font-size:.75rem;color:var(--mute)}
-@keyframes flow{from{background-position:200% 0}to{background-position:-200% 0}}
-@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
-@media(min-width:768px){
- .nodes{grid-template-columns:repeat(4,1fr);gap:1.75rem}
- .node:not(:last-child)::after{content:"";position:absolute;top:50%;left:100%;width:1.75rem;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,var(--line) 0%,var(--accent) 50%,var(--line) 100%);background-size:200% 100%;animation:flow 2.6s linear infinite,glow 2.6s ease-in-out infinite;box-shadow:0 0 8px rgba(56,189,248,.7)}
+<meta property="og:type" content="website"><meta property="og:site_name" content="VaneBridge Systems">
+<meta property="og:title" content="VaneBridge Systems | Enterprise .NET Engineering &amp; Practical AI Systems">
+<meta property="og:description" content="Senior .NET and AI engineers for startups and growing businesses worldwide.">
+<meta property="og:url" content="https://vanebridgesystems.tech/">
+<meta property="og:image" content="https://vanebridgesystems.tech/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="VaneBridge Systems | .NET &amp; AI Software Engineering Agency"><meta name="twitter:description" content="Senior .NET and AI engineers for startups and growing businesses worldwide."><meta name="twitter:image" content="https://vanebridgesystems.tech/og-image.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="logo.png"><link rel="apple-touch-icon" sizes="180x180" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": [
+  "Organization",
+  "ProfessionalService"
+ ],
+ "@id": "https://vanebridgesystems.tech/#organization",
+ "name": "VaneBridge Systems",
+ "url": "https://vanebridgesystems.tech/",
+ "logo": "https://vanebridgesystems.tech/logo.png",
+ "image": "https://vanebridgesystems.tech/og-image.png",
+ "email": "contact@vanebridgesystems.tech",
+ "description": "VaneBridge Systems is a .NET and AI software engineering agency delivering enterprise backends, microservices, intelligent automation and cloud platforms for startups and growing businesses worldwide.",
+ "areaServed": "Worldwide",
+ "sameAs": [
+  "https://www.linkedin.com/company/vanebridge-systems",
+  "https://github.com/vanebridge-systems"
+ ],
+ "knowsAbout": [
+  ".NET",
+  "ASP.NET Core",
+  "C#",
+  "gRPC",
+  "Microservices",
+  "SQL Server",
+  "Azure",
+  "AWS",
+  "Artificial Intelligence"
+ ],
+ "hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "Software engineering services",
+  "itemListElement": [
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Custom .NET Core and C# Backend Engineering"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "High-Throughput Microservices and gRPC"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "AI Integration and Workflow Automation"
+    }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Cloud and DevOps Infrastructure"
+    }
+   }
+  ]
+ }
 }
-
-/* why */
-.why{display:grid;gap:2.5rem;margin-top:2.5rem}
-.big{font-size:2.25rem;line-height:1.2;font-weight:700;color:var(--accent)}
-.why h3{margin-top:.5rem}.why p.mute{margin-top:.5rem}
-@media(min-width:768px){.why{grid-template-columns:repeat(3,1fr)}}
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.js .rv.in{opacity:1;transform:translateY(0);transition:opacity .6s var(--ease),transform 250ms var(--ease),border-color 250ms var(--ease),box-shadow 250ms var(--ease)}
-
-/* case studies */
-.sub{margin-top:.75rem;max-width:42rem;color:var(--mute)}
-.cases{margin-top:2.5rem;display:grid;gap:1rem}
-.case{display:grid;gap:1rem;padding:1.75rem;border:1px solid var(--line);border-radius:.5rem;background:rgba(15,23,42,.5);transition:transform 250ms var(--ease),border-color 250ms var(--ease),box-shadow 250ms var(--ease)}
-.case:hover,.js .case.rv.in:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 0 1px rgba(56,189,248,.35),0 10px 30px rgba(56,189,248,.12)}
-.case h3{font-size:1.25rem;line-height:1.4}
-.case ul{margin-top:.75rem;padding-left:1.25rem;list-style:disc;color:var(--mute)}
-.case li+li{margin-top:.25rem}
-.ind{font-family:var(--mono);font-size:.875rem;color:var(--accent)}
-.tags{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.5rem}
-.tag{border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;font-family:var(--mono);font-size:.75rem;color:var(--mute);transition:color 250ms var(--ease),border-color 250ms var(--ease),background-color 250ms var(--ease),transform 250ms var(--ease)}
-.tag:hover,.case:hover .tag{color:var(--accent);border-color:rgba(56,189,248,.5)}
-.tag:hover{background:rgba(56,189,248,.08);transform:translateY(-1px)}
-@media(min-width:768px){.case{grid-template-columns:14rem 1fr}}
-
-/* capabilities, domains, matrix */
-.grid3{margin-top:2.5rem;display:grid;gap:1rem}
-@media(min-width:768px){.grid3{grid-template-columns:repeat(3,1fr)}}
-.cap,.dom{padding:1.5rem;border:1px solid var(--line);border-radius:.5rem;background:rgba(15,23,42,.5);transition:transform 250ms var(--ease),border-color 250ms var(--ease),box-shadow 250ms var(--ease)}
-.cap:hover,.dom:hover,.js .cap.rv.in:hover,.js .dom.rv.in:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 0 0 1px rgba(56,189,248,.35),0 10px 30px rgba(56,189,248,.12)}
-.cap h3,.dom h3{font-size:1.0625rem}
-.cap p,.dom p{margin-top:.5rem;color:var(--mute);font-size:.9375rem}
-.num{font-family:var(--mono);font-size:.75rem;color:var(--accent);margin-bottom:.5rem}
-.matrix{margin-top:2.5rem;border:1px solid var(--line);border-radius:.5rem;overflow:hidden}
-.mrow{display:grid;gap:.75rem;padding:1.25rem 1.5rem}
-.mrow+.mrow{border-top:1px solid var(--line)}
-.mrow h3{font-family:var(--mono);font-size:.875rem;color:var(--accent);font-weight:500}
-.pills{display:flex;flex-wrap:wrap;gap:.5rem}
-.pills .tag{font-size:.8125rem;padding:.25rem .8rem;color:var(--text)}
-@media(min-width:768px){.mrow{grid-template-columns:13rem 1fr;align-items:start}}
-.metric{margin-top:.75rem;font-size:2rem;line-height:1.1;font-weight:700;color:var(--accent)}
-.mlab{font-size:.8125rem;color:var(--mute)}
-.cb p{margin-top:.6rem;color:var(--mute)}
-.cb p b{color:#fff;font-weight:600}
-.cb h3+p{margin-top:.9rem}
-.cimg{display:block;width:100%;height:auto;margin-top:1.1rem;border:1px solid var(--line);border-radius:.5rem}
-
-/* team */
-.team{display:grid;gap:3rem;margin-top:2.5rem}
-.steps{margin-top:1rem;display:grid;gap:1rem;color:var(--mute)}
-.founders{margin-top:1rem;display:grid;gap:1.25rem}
-.fcard{display:block;border-left:2px solid var(--line);padding-left:1rem;transition:background-color 250ms var(--ease),border-color 250ms var(--ease)}
-.fcard.static:hover{background:none;border-left-color:var(--line)}.fcard.static:hover .fname{color:inherit}
-.fcard.lead-f{border-left-color:var(--accent)}
-.fcard:hover,.fcard:focus-visible{background:var(--panel);border-left-color:var(--accent)}
-.fcard:hover .fname{color:var(--accent)}
-.fname{font-weight:600;transition:color 250ms var(--ease)}
-.frole{font-family:var(--mono);font-size:.75rem;color:var(--accent)}
-.fcard p.mute{margin-top:.25rem}
-.flink{margin-top:.5rem;font-family:var(--mono);font-size:.75rem;color:var(--mute);transition:color 250ms var(--ease)}
-.fcard:hover .flink{color:#fff}
-@media(min-width:768px){.team{grid-template-columns:1fr 1fr}}
-
-/* contact */
-#contact{background:var(--panel)}
-.cgrid{margin-top:2rem;display:grid;gap:1rem;font-family:var(--mono);font-size:.875rem}
-.cbox{display:block;border:1px solid var(--line);border-radius:.375rem;background:var(--bg);transition:border-color 250ms var(--ease),box-shadow 250ms var(--ease)}
-.cbox:hover,.cbox:focus-within{border-color:var(--accent);box-shadow:0 0 16px rgba(56,189,248,.15)}
-a.cbox,.cbox>a{padding:1rem}
-.cbox>a{display:block;padding-bottom:.5rem;word-break:break-all}
-.cbox span.lab{display:block;color:var(--accent)}
-.copyrow{display:flex;align-items:center;gap:.75rem;padding:0 1rem 1rem}
-.copy{cursor:pointer;background:none;color:inherit;font:inherit;font-size:.75rem;border:1px solid var(--line);border-radius:.25rem;padding:.25rem .75rem;transition:border-color 250ms var(--ease),color 250ms var(--ease)}
-.copy:hover{border-color:var(--accent);color:var(--accent)}
-#copy-status{font-size:.75rem;color:var(--accent);opacity:0;transform:translateX(-4px);transition:opacity 200ms ease,transform 200ms ease}
-#copy-status.on{opacity:1;transform:none}
-@media(min-width:768px){.cgrid{grid-template-columns:repeat(3,1fr)}}
-
-/* footer */
-footer{border-top:1px solid var(--line)}
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.5rem;padding-bottom:1.5rem;font-size:.875rem;color:var(--mute)}
-.fbrand{display:flex;align-items:center;gap:.6rem}
-.fbrand:hover .brand-logo{transform:scale(1.05)}
-.flinks{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-family:var(--mono);font-size:.75rem}
-.flinks a{text-underline-offset:4px;transition:color 250ms var(--ease)}
-.flinks a:hover{color:var(--accent);text-decoration:underline}
-
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{animation:none!important;transition:none!important}
- .js .rv{opacity:1;transform:none}
-}
-</style>
+</script>
 </head>
 <body>
-
-<header>
-  <nav class="wrap nav" aria-label="Main">
-    <a href="#top" class="brand" aria-label="VaneBridge Systems, back to top">
-      <img src="logo.png" alt="VaneBridge Systems Logo" class="brand-logo" width="36" height="36" />
-      VaneBridge Systems
-    </a>
-    <div class="links">
-      <a href="#why">Why us</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#stack">Stack</a>
-      <a href="#industries">Industries</a>
-      <a href="#work">Case studies</a>
-      <a href="#team">How we work</a>
-    </div>
-    <a href="#contact" class="btn btn-p btn-sm">Book a call <span class="arr" aria-hidden="true">&rarr;</span></a>
-  </nav>
-</header>
-
+<header><nav class="wrap nav" aria-label="Main">
+<a class="brand" href="#top"><img src="logo.png" alt="VaneBridge Systems Logo" width="36" height="36">VaneBridge Systems</a>
+<div class="links"><a href="#services">Services</a><a href="#work">Case Studies</a><a href="#why">Why Us</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+<a class="btn sm" href="#contact">Book a<span class="lg">&nbsp;Technical Discovery</span> Call</a>
+</nav></header>
 <main id="top">
-<section class="wrap hero" style="border-top:0">
-  <p class="kicker fu">Guided Engineering Connection for Global Tech Teams</p>
-  <h1 class="fu" style="--d:80ms">Senior .NET engineers who join your sprint, not your org chart.</h1>
-  <p class="lead fu" style="--d:160ms">VaneBridge Systems is a software engineering agency for growing startups and mid-market enterprises worldwide. We bring 4+ years of enterprise delivery in .NET, C#, ASP.NET Core, SQL Server and Azure/AWS, and you talk directly to the engineers writing the code.</p>
-  <div class="cta fu" style="--d:240ms">
-    <a href="mailto:divyanshusingh@vanebridgesystems.tech" class="btn btn-p">Email our team <span class="arr" aria-hidden="true">&rarr;</span></a>
-    <a href="#work" class="btn btn-s">See case studies</a>
-  </div>
-
-  <div class="path" role="img" aria-label="Request path: Client, ASP.NET Core API, SQL Server, Azure and AWS">
-    <p class="path-label fu" style="--d:320ms">// request path</p>
-    <div class="nodes">
-      <div class="node fu" style="--d:380ms"><b>Client</b><small>Web &middot; Mobile &middot; Devices</small></div>
-      <div class="node core fu" style="--d:480ms"><b>ASP.NET Core API</b><small>REST + gRPC + SignalR</small></div>
-      <div class="node fu" style="--d:580ms"><b>SQL Server</b><small>LINQ &middot; schema design</small></div>
-      <div class="node fu" style="--d:680ms"><b>Azure / AWS</b><small>Blob &middot; S3 &middot; EC2</small></div>
-    </div>
-  </div>
-</section>
-
-<section id="why">
-  <div class="wrap sec">
-    <h2>Why global product teams work with us</h2>
-    <div class="why">
-      <div class="rv"><p class="big">4+ years</p><h3>Enterprise delivery</h3><p class="mute">Production .NET systems across energy, insurance, tax compliance, logistics and media, built on C#, ASP.NET Core, SQL Server and Azure/AWS.</p></div>
-      <div class="rv"><p class="big">0 layers</p><h3>No middle management</h3><p class="mute">You speak directly with the senior engineers doing the work. No account managers relaying requirements, no lost context.</p></div>
-      <div class="rv"><p class="big">Flexible</p><h3>Overlap across time zones</h3><p class="mute">Flexible overlap across international time zones for daily standups and sprint demos.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="capabilities">
-  <div class="wrap sec">
-    <h2>Core specializations &amp; capabilities</h2>
-    <p class="sub">What our engineering team builds, end to end.</p>
-    <div class="grid3">
-      <div class="cap rv"><p class="num">01</p><h3>Enterprise .NET &amp; Backend Systems</h3><p>C#, ASP.NET Core, .NET 8/10, RESTful APIs, gRPC, Microservices, and legacy .NET Framework 4.x / VB.NET modernization.</p></div>
-      <div class="cap rv"><p class="num">02</p><h3>AI &amp; Intelligent Automation</h3><p>Production LLM integrations (OpenAI, Claude, Gemini), RAG document search pipelines, and AI/OCR automated data extraction.</p></div>
-      <div class="cap rv"><p class="num">03</p><h3>Mobile Application Development</h3><p>Native Android (Java) and cross-platform Flutter mobile apps integrated with real-time cloud backends.</p></div>
-      <div class="cap rv"><p class="num">04</p><h3>Custom Web &amp; PHP Platforms</h3><p>Full-stack web applications using React, Angular, TypeScript, Blazor, and custom PHP / Laravel platforms.</p></div>
-      <div class="cap rv"><p class="num">05</p><h3>Multi-Database Engineering</h3><p>High-volume schema design, query tuning, and migrations across Microsoft SQL Server, PostgreSQL, MySQL, MongoDB, and Redis.</p></div>
-      <div class="cap rv"><p class="num">06</p><h3>Cloud &amp; DevOps Infrastructure</h3><p>Microsoft Azure, AWS, Docker containerization, and automated CI/CD pipelines.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="stack">
-  <div class="wrap sec">
-    <h2>Technology stack matrix</h2>
-    <p class="sub">The tools we use in production, grouped by category.</p>
-    <div class="matrix">
-      <div class="mrow rv"><h3>Backend &amp; Languages</h3><div class="pills"><span class="tag">C#</span><span class="tag">.NET 8/10</span><span class="tag">ASP.NET Core</span><span class="tag">.NET Framework</span><span class="tag">VB.NET</span><span class="tag">Java</span><span class="tag">PHP</span><span class="tag">Laravel</span><span class="tag">gRPC</span><span class="tag">REST APIs</span></div></div>
-      <div class="mrow rv"><h3>AI &amp; Data Processing</h3><div class="pills"><span class="tag">OpenAI / Claude / Gemini APIs</span><span class="tag">Document AI &amp; OCR</span><span class="tag">RAG Pipelines</span><span class="tag">XML/EDI Automation</span></div></div>
-      <div class="mrow rv"><h3>Mobile &amp; Frontend</h3><div class="pills"><span class="tag">Android (Java)</span><span class="tag">Flutter</span><span class="tag">React</span><span class="tag">Angular</span><span class="tag">TypeScript</span><span class="tag">Blazor</span><span class="tag">HTML5/CSS3</span></div></div>
-      <div class="mrow rv"><h3>Databases &amp; Caching</h3><div class="pills"><span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Entity Framework Core</span><span class="tag">Dapper</span></div></div>
-      <div class="mrow rv"><h3>Cloud &amp; DevOps</h3><div class="pills"><span class="tag">Microsoft Azure</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Azure DevOps</span><span class="tag">Cloudflare</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="industries">
-  <div class="wrap sec">
-    <h2>Industry domains we have delivered in</h2>
-    <p class="sub">Business domains where our team has proven production experience.</p>
-    <div class="grid3">
-      <div class="dom rv"><h3>Oil, Gas &amp; Industrial Asset Management</h3><p>EAM and predictive asset tracking.</p></div>
-      <div class="dom rv"><h3>Insurance &amp; FinTech / Tax Compliance</h3><p>Policyholder platforms and automated regulatory XML pipelines.</p></div>
-      <div class="dom rv"><h3>Supply Chain, Fleet &amp; Logistics</h3><p>Dispatch, load tracking, and billing automation.</p></div>
-      <div class="dom rv"><h3>IoT &amp; Real-Time Telemetry</h3><p>Low-latency device-to-cloud gRPC messaging.</p></div>
-      <div class="dom rv"><h3>Digital Media &amp; SaaS Platforms</h3><p>Multi-role RBAC systems and high-volume cloud storage.</p></div>
-      <div class="dom rv"><h3>Field Operations &amp; Service Automation</h3><p>Automated scheduling, reminders and mobile workflows.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap sec">
-    <h2>Applications &amp; engineering case studies</h2>
-    <p class="sub">Seven production systems delivered by our co-founding team. Client names are kept confidential.</p>
-    <div class="cases">
-      <article class="case rv">
-        <div><p class="ind">Oil &amp; Refinery</p><p class="metric">40%</p><p class="mlab">less manual data entry</p></div>
-        <div class="cb">
-          <h3>1. Enterprise Asset Management Modernization</h3>
-          <p><b>Problem.</b> A legacy .NET Framework platform tracking 500+ refinery assets relied on heavy manual data entry and slow asset lookups.</p>
-          <p><b>Architecture.</b> Rebuilt on .NET 10 with SQL Server, plus a Document AI/OCR pipeline and a confidence-score validation UI.</p>
-          <p><b>Outcome.</b> 500+ assets managed, 40% less manual entry and 25% faster asset tracking.</p>
-          <div class="tags"><span class="tag">.NET 10</span><span class="tag">SQL Server</span><span class="tag">Document AI / OCR</span></div>
-        </div>
-      </article>
-      <article class="case rv">
-        <div><p class="ind">Insurance</p><p class="metric">20%</p><p class="mlab">fewer production incidents</p></div>
-        <div class="cb">
-          <h3>2. Insurance Core Platform Upgrade</h3>
-          <p><b>Problem.</b> An aging VB.NET core platform serving 10,000+ policyholders was costly to maintain and prone to production incidents.</p>
-          <p><b>Architecture.</b> Migrated to .NET Core 8 and Microservices on SQL Server, module by module, without disrupting live operations.</p>
-          <p><b>Outcome.</b> 10,000+ policyholders moved over with 20% fewer production incidents.</p>
-          <div class="tags"><span class="tag">VB.NET to .NET Core 8</span><span class="tag">Microservices</span><span class="tag">SQL Server</span></div>
-        </div>
-      </article>
-      <article class="case rv">
-        <div><p class="ind">IoT &amp; Telemetry</p><p class="metric">30%</p><p class="mlab">lower device-to-cloud sync latency</p></div>
-        <div class="cb">
-          <h3>3. Real-Time gRPC IoT Communication Service</h3>
-          <p><b>Problem.</b> Devices needed fast, reliable two-way data exchange that polling-based communication could not deliver.</p>
-          <p><b>Architecture.</b> Event-driven gRPC service contracts defined in Protobuf, built in C# on .NET.</p>
-          <p><b>Outcome.</b> 30% lower device-to-cloud sync latency with real-time, cross-device messaging.</p>
-          <div class="tags"><span class="tag">C#</span><span class="tag">.NET</span><span class="tag">gRPC</span><span class="tag">Protobuf</span></div>
-          <img class="cimg" src="case-grpc.jpg" width="800" height="450" loading="lazy" alt="Diagram of event-driven gRPC communication between two devices through a service contract">
-        </div>
-      </article>
-      <article class="case rv">
-        <div><p class="ind">FinTech / Tax Compliance</p><p class="metric">30%</p><p class="mlab">less manual reporting effort</p></div>
-        <div class="cb">
-          <h3>4. Automated Regulatory Tax XML Pipeline</h3>
-          <p><b>Problem.</b> Preparing and submitting regulatory tax filings by hand was slow and error-prone.</p>
-          <p><b>Architecture.</b> C# calculation logic over SQL Server data in ASP.NET Core, feeding an automated XML generation and submission pipeline.</p>
-          <p><b>Outcome.</b> Automated schema validation and zero-error XML generation, with 30% less manual reporting effort.</p>
-          <div class="tags"><span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">SQL Server</span><span class="tag">XML</span></div>
-        </div>
-      </article>
-      <article class="case rv">
-        <div><p class="ind">Transportation &amp; Logistics</p><p class="metric">End-to-end</p><p class="mlab">trips, billing and operations</p></div>
-        <div class="cb">
-          <h3>5. Fleet &amp; Logistics Management Platform</h3>
-          <p><b>Problem.</b> Consignments, driver trips and billing were tracked across disconnected tools.</p>
-          <p><b>Architecture.</b> Full-stack web platform on an ASP.NET Core API and SQL Server, with role-based access and live trip tracking.</p>
-          <p><b>Outcome.</b> End-to-end trip, billing, and operations management in one platform.</p>
-          <div class="tags"><span class="tag">Full-Stack Web</span><span class="tag">Database Architecture</span><span class="tag">ASP.NET Core</span><span class="tag">Angular</span></div>
-        </div>
-      </article>
-      <article class="case rv">
-        <div><p class="ind">Digital Media</p><p class="metric">20%</p><p class="mlab">faster media load times</p></div>
-        <div class="cb">
-          <h3>6. Multi-Role Audio Streaming &amp; Digital Commerce Platform</h3>
-          <p><b>Problem.</b> A media platform needed separate Admin, Artist and User experiences and had to serve high-volume audio files quickly.</p>
-          <p><b>Architecture.</b> .NET Core backend with role-based access control and Azure Blob Storage for scalable file delivery.</p>
-          <p><b>Outcome.</b> Admin/Artist/User RBAC in production and 20% faster media load times.</p>
-          <div class="tags"><span class="tag">.NET Core</span><span class="tag">RBAC</span><span class="tag">Azure Blob Storage</span></div>
-        </div>
-      </article>
-      <article class="case rv">
-        <div><p class="ind">Operations &amp; SaaS</p><p class="metric">35%</p><p class="mlab">higher task compliance</p></div>
-        <div class="cb">
-          <h3>7. Field Service &amp; Customer Reminder Automation System</h3>
-          <p><b>Problem.</b> Field staff and customers missed scheduled tasks because reminders were sent manually.</p>
-          <p><b>Architecture.</b> Backend APIs with a scheduled C# background service and automated email notifications.</p>
-          <p><b>Outcome.</b> Automated scheduling and customer retention workflows, with 35% higher task compliance.</p>
-          <div class="tags"><span class="tag">C#</span><span class="tag">Backend APIs</span><span class="tag">Background Services</span><span class="tag">Email Automation</span></div>
-          <img class="cimg" src="case-reminder.jpg" width="800" height="450" loading="lazy" alt="Staff reminder system: a field worker receives an automated task reminder on a phone">
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="team">
-  <div class="wrap sec">
-    <h2>How we work and leadership</h2>
-    <div class="team">
-      <div>
-        <h3>How an engagement runs</h3>
-        <ol class="steps">
-          <li class="rv"><span class="strong">Discovery call.</span> We review your codebase, goals and constraints, and agree on scope and a working-hours overlap.</li>
-          <li class="rv"><span class="strong">Sprint-aligned delivery.</span> We join your standups, tickets and pull requests, with the same engineers all the way through.</li>
-          <li class="rv"><span class="strong">Reviewed releases.</span> Every change goes through code review, with clear documentation and a clean handover.</li>
-          <li class="rv"><span class="strong">Ongoing support.</span> We stay on for the long term or hand over to your team, whichever suits you.</li>
-        </ol>
-      </div>
-      <div>
-        <h3>Co-founders</h3>
-        <div class="founders">
-          <!-- TODO: replace REPLACE-DIVYANSHU-HANDLE with your LinkedIn profile handle -->
-          <a href="https://www.linkedin.com/in/REPLACE-DIVYANSHU-HANDLE" target="_blank" rel="noopener noreferrer" class="fcard lead-f">
-            <p class="fname">Divyanshu Singh</p>
-            <p class="frole">Co-Founder &amp; Lead .NET Engineer</p>
-            <p class="mute">Backend and cloud specialist with 4+ years in enterprise .NET: API design, legacy modernization and SQL Server-backed systems.</p>
-            <p class="flink">LinkedIn profile (opens in a new tab)</p>
-          </a>
-          <div class="fcard static">
-            <p class="fname">Harsh Dwivedi</p>
-            <p class="frole">Co-Founder &amp; Solutions Engineer</p>
-            <p class="mute">Works alongside Divyanshu to lead full-stack delivery, solution architecture, and global client collaboration across our engagements.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap sec">
-    <h2>Have a .NET system to build or untangle?</h2>
-    <p class="sub">Tell us about your product, your team and your timeline. We reply with a clear plan and an honest estimate.</p>
-    <ul class="cgrid">
-      <li class="cbox">
-        <a href="mailto:divyanshusingh@vanebridgesystems.tech"><span class="lab">email</span><span id="email-text">divyanshusingh@vanebridgesystems.tech</span></a>
-        <div class="copyrow">
-          <button type="button" id="copy-email" class="copy">Copy email</button>
-          <span id="copy-status" role="status" aria-live="polite">Copied!</span>
-        </div>
-      </li>
-      <li><a class="cbox" href="https://www.linkedin.com/company/vanebridge-systems" target="_blank" rel="noopener noreferrer"><span class="lab">linkedin</span>linkedin.com/company/vanebridge-systems</a></li>
-      <li><a class="cbox" href="https://github.com/vanebridge-systems" target="_blank" rel="noopener noreferrer"><span class="lab">github</span>github.com/vanebridge-systems</a></li>
-    </ul>
-  </div>
-</section>
+<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hc">
+<p class="kicker fu">Guided Engineering Connection for Global Tech Teams</p>
+<h1 class="fu" style="--d:80ms">Enterprise .NET Engineering &amp; Practical AI Systems Built to Scale.</h1>
+<p class="lead fu" style="--d:160ms">We help startups and growing businesses architect resilient backends, high-throughput microservices, and intelligent automation, on time and without technical debt.</p>
+<div class="cta fu" style="--d:240ms"><a class="btn" href="#contact">Start Your Project <span aria-hidden="true">&rarr;</span></a><a class="btn ghost" href="#work">Explore Case Studies</a></div>
+<div class="stats fu" style="--d:320ms"><div><b data-count="4" data-suffix="+">0</b><span>Years enterprise experience</span></div><div><b data-count="7">0</b><span>Production systems delivered</span></div><div><b data-count="6">0</b><span>Industries served</span></div><div><b>End-to-end</b><span>Design to post-launch support</span></div></div>
+</div></section>
+<section id="services"><div class="wrap sec"><h2 class="rv">Core services &amp; tech stack</h2><p class="sub rv">What our engineering team builds, end to end.</p><div class="grid g2"><article class="card glass rv"><p class="num">01</p><h3>Custom .NET Core &amp; C# Backend Engineering</h3><p>REST APIs, Clean Architecture, and SQL/NoSQL data design for products that must scale.</p><div class="pills"><span class="pill">C#</span><span class="pill">ASP.NET Core</span><span class="pill">SQL Server</span><span class="pill">MongoDB</span></div></article><article class="card glass rv"><p class="num">02</p><h3>High-Throughput Microservices &amp; gRPC</h3><p>Distributed systems and low-latency service-to-service communication.</p><div class="pills"><span class="pill">gRPC</span><span class="pill">Protobuf</span><span class="pill">Microservices</span><span class="pill">SignalR</span></div></article><article class="card glass rv"><p class="num">03</p><h3>AI Integration &amp; Workflow Automation</h3><p>LLM pipelines, RAG systems, and smart document and data processing.</p><div class="pills"><span class="pill">OpenAI / Claude</span><span class="pill">RAG</span><span class="pill">OCR</span><span class="pill">Automation</span></div></article><article class="card glass rv"><p class="num">04</p><h3>Cloud &amp; DevOps Infrastructure</h3><p>Resilient deployments on AWS and Azure with automated delivery.</p><div class="pills"><span class="pill">AWS</span><span class="pill">Azure DevOps</span><span class="pill">CI/CD</span><span class="pill">Docker</span></div></article></div></div></section>
+<section id="work"><div class="wrap sec"><h2 class="rv">Featured case studies</h2><p class="sub rv">Outcome-driven engagements. Client names are kept confidential.</p><div class="grid g2"><article class="card glass rv"><img src="assets/images/projects/p1.svg" alt="Enterprise Oil &amp; Gas Operations Platform architecture diagram" width="720" height="220" loading="lazy"><div class="cb"><p class="tag">Energy / Oil & Gas</p><h3>Enterprise Oil &amp; Gas Operations Platform</h3><p class="m"><b>40%</b> less manual data entry</p><button class="btn ghost" data-open="m-p1">View case study <span aria-hidden="true">&rarr;</span></button></div></article><article class="card glass rv"><img src="assets/images/projects/p2.svg" alt="Digital Insurance Policy &amp; Claims Management System architecture diagram" width="720" height="220" loading="lazy"><div class="cb"><p class="tag">Insurance / FinTech</p><h3>Digital Insurance Policy &amp; Claims Management System</h3><p class="m"><b>20%</b> fewer production incidents</p><button class="btn ghost" data-open="m-p2">View case study <span aria-hidden="true">&rarr;</span></button></div></article><article class="card glass rv"><img src="assets/images/projects/p3.svg" alt="High-Performance gRPC Microservices Engine architecture diagram" width="720" height="220" loading="lazy"><div class="cb"><p class="tag">IoT / Distributed Systems</p><h3>High-Performance gRPC Microservices Engine</h3><p class="m"><b>30%</b> lower sync latency</p><button class="btn ghost" data-open="m-p3">View case study <span aria-hidden="true">&rarr;</span></button></div></article><article class="card glass rv"><img src="assets/images/projects/p4.svg" alt="Scalable Media Streaming Backend Platform architecture diagram" width="720" height="220" loading="lazy"><div class="cb"><p class="tag">Digital Media</p><h3>Scalable Media Streaming Backend Platform</h3><p class="m"><b>20%</b> faster media load times</p><button class="btn ghost" data-open="m-p4">View case study <span aria-hidden="true">&rarr;</span></button></div></article></div></div></section>
+<section id="why"><div class="wrap sec"><h2 class="rv">Why choose VaneBridge Systems</h2><div class="grid g4"><div class="card glass rv"><h3>Direct senior-engineer access</h3><p>You talk to the engineers writing the code. No middleman bloat, no lost context.</p></div><div class="card glass rv"><h3>Transparent sprint milestones</h3><p>Clear scope, visible progress and demos at every sprint.</p></div><div class="card glass rv"><h3>Clean, documented codebases</h3><p>Reviewed, tested and documented so your team can own it.</p></div><div class="card glass rv"><h3>Post-launch support</h3><p>We stay on after release for fixes, scaling and new features.</p></div></div></div></section>
+<section id="process"><div class="wrap sec"><h2 class="rv">How we work</h2><ol class="grid g4"><li class="card glass rv"><span class="num">01</span><h3>Discovery</h3><p>We map goals, constraints and architecture in a technical call.</p></li><li class="card glass rv"><span class="num">02</span><h3>Plan</h3><p>Scope, milestones and estimates, agreed before code starts.</p></li><li class="card glass rv"><span class="num">03</span><h3>Build</h3><p>Sprint delivery with code review, CI/CD and regular demos.</p></li><li class="card glass rv"><span class="num">04</span><h3>Launch &amp; support</h3><p>Release, hand-over and ongoing support.</p></li></ol></div></section>
+<section id="contact"><div class="wrap sec"><h2 class="rv">Start a conversation</h2><p class="sub rv">Tell us about your project. We reply with a clear plan and an honest estimate.</p>
+<div class="cgrid"><form id="f" class="glass" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY"><input type="hidden" name="subject" value="New inquiry from vanebridgesystems.tech"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Work email<input type="email" name="email" required autocomplete="email"></label>
+<label>Project type<select name="project_type" required><option value="">Select</option><option>.NET backend / API</option><option>Microservices / gRPC</option><option>AI integration / automation</option><option>Cloud / DevOps</option><option>Legacy modernization</option><option>Other</option></select></label>
+<label>Budget / timeline<select name="budget_timeline"><option value="">Select</option><option>Under $5k</option><option>$5k to $20k</option><option>$20k to $50k</option><option>$50k+</option><option>Not sure yet</option></select></label>
+<label class="full">Message<textarea name="message" rows="5" required></textarea></label>
+<button class="btn full" type="submit">Send inquiry</button><p id="fs" class="full" role="status" aria-live="polite"></p></form>
+<div class="side glass"><p class="tag">Direct contact</p><a href="mailto:contact@vanebridgesystems.tech">contact@vanebridgesystems.tech</a><a href="https://www.linkedin.com/company/vanebridge-systems" target="_blank" rel="noopener noreferrer">linkedin.com/company/vanebridge-systems</a><a href="https://github.com/vanebridge-systems" target="_blank" rel="noopener noreferrer">github.com/vanebridge-systems</a></div></div></div></section>
 </main>
-
-<footer>
-  <div class="wrap foot">
-    <div class="fbrand">
-      <img src="logo.png" alt="VaneBridge Systems Logo" class="brand-logo" width="36" height="36" />
-      <p>&copy; <span id="yr">2026</span> <span class="strong">VaneBridge Systems</span>. All rights reserved.</p>
-    </div>
-    <ul class="flinks">
-      <li><a href="mailto:divyanshusingh@vanebridgesystems.tech">divyanshusingh@vanebridgesystems.tech</a></li>
-      <li><a href="https://www.linkedin.com/company/vanebridge-systems" target="_blank" rel="noopener noreferrer">linkedin.com/company/vanebridge-systems</a></li>
-      <li><a href="https://github.com/vanebridge-systems" target="_blank" rel="noopener noreferrer">github.com/vanebridge-systems</a></li>
-    </ul>
-  </div>
-</footer>
-
-<script>
-document.getElementById('yr').textContent = new Date().getFullYear();
-
-/* scroll reveal */
-(function () {
-  var items = document.querySelectorAll('.rv');
-  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  items.forEach(function (el) { io.observe(el); });
-})();
-
-/* copy email */
-(function () {
-  var btn = document.getElementById('copy-email');
-  var status = document.getElementById('copy-status');
-  var email = document.getElementById('email-text').textContent.trim();
-  var timer;
-  function showCopied() {
-    status.classList.add('on');
-    clearTimeout(timer);
-    timer = setTimeout(function () { status.classList.remove('on'); }, 2000);
-  }
-  function fallbackCopy() {
-    var ta = document.createElement('textarea');
-    ta.value = email; ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { if (document.execCommand('copy')) showCopied(); } catch (e) {}
-    document.body.removeChild(ta);
-  }
-  btn.addEventListener('click', function () {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(email).then(showCopied, fallbackCopy);
-    } else { fallbackCopy(); }
-  });
-})();
-</script>
+<footer><div class="wrap foot"><span class="brand"><img src="logo.png" alt="VaneBridge Systems Logo" width="36" height="36">&copy; <span id="yr">2026</span> VaneBridge Systems</span><span>vanebridgesystems.tech</span></div></footer>
+<dialog id="m-p1" aria-labelledby="t-p1"><button class="x" data-close aria-label="Close">&times;</button><img src="assets/images/projects/p1.svg" alt="" width="720" height="220"><p class="tag">Energy / Oil & Gas</p><h3 id="t-p1">Enterprise Oil &amp; Gas Operations Platform</h3><dl><dt>Problem</dt><dd>Field teams relied on slow, manually keyed operational data on a legacy platform, which hurt data reliability and reporting.</dd><dt>Solution</dt><dd>Built scalable backend modules and real-time operational reporting workflows with .NET Core and SQL Server, plus OCR-assisted data capture.</dd><dt>Business impact</dt><dd>Improved data reliability across field teams, with 40% less manual data entry and 25% faster asset tracking.</dd></dl><div class="pills"><span class="pill">.NET Core</span><span class="pill">C#</span><span class="pill">SQL Server</span><span class="pill">Document AI / OCR</span></div><a class="btn" href="#contact" data-close>Discuss a similar project</a></dialog><dialog id="m-p2" aria-labelledby="t-p2"><button class="x" data-close aria-label="Close">&times;</button><img src="assets/images/projects/p2.svg" alt="" width="720" height="220"><p class="tag">Insurance / FinTech</p><h3 id="t-p2">Digital Insurance Policy &amp; Claims Management System</h3><dl><dt>Problem</dt><dd>Policy and claims handling depended on manual steps on an aging platform, slowing turnaround for 10,000+ policyholders.</dd><dt>Solution</dt><dd>Engineered secure, compliance-ready policy lifecycle APIs and automated claims processing pipelines on .NET Core.</dd><dt>Business impact</dt><dd>Cut manual turnaround time and reduced production incidents by 20% without disrupting live operations.</dd></dl><div class="pills"><span class="pill">.NET Core 8</span><span class="pill">Microservices</span><span class="pill">SQL Server</span><span class="pill">REST APIs</span></div><a class="btn" href="#contact" data-close>Discuss a similar project</a></dialog><dialog id="m-p3" aria-labelledby="t-p3"><button class="x" data-close aria-label="Close">&times;</button><img src="assets/images/projects/p3.svg" alt="" width="720" height="220"><p class="tag">IoT / Distributed Systems</p><h3 id="t-p3">High-Performance gRPC Microservices Engine</h3><dl><dt>Problem</dt><dd>High-concurrency data streams strained request/response communication between services and devices.</dd><dt>Solution</dt><dd>Designed low-latency inter-service communication with .NET gRPC and Protocol Buffers, using event-driven service contracts.</dd><dt>Business impact</dt><dd>Delivered 30% lower device-to-cloud sync latency and efficient handling of concurrent data streams.</dd></dl><div class="pills"><span class="pill">C#</span><span class="pill">.NET</span><span class="pill">gRPC</span><span class="pill">Protobuf</span></div><a class="btn" href="#contact" data-close>Discuss a similar project</a></dialog><dialog id="m-p4" aria-labelledby="t-p4"><button class="x" data-close aria-label="Close">&times;</button><img src="assets/images/projects/p4.svg" alt="" width="720" height="220"><p class="tag">Digital Media</p><h3 id="t-p4">Scalable Media Streaming Backend Platform</h3><dl><dt>Problem</dt><dd>A multi-role media product needed consistent content delivery and session handling across many devices.</dd><dt>Solution</dt><dd>Architected content delivery APIs, user session management and adaptive streaming workflows with role-based access on Azure Blob Storage.</dd><dt>Business impact</dt><dd>Seamless multi-device playback with Admin/Artist/User RBAC and 20% faster media load times.</dd></dl><div class="pills"><span class="pill">.NET Core</span><span class="pill">RBAC</span><span class="pill">Azure Blob</span><span class="pill">SQL Server</span></div><a class="btn" href="#contact" data-close>Discuss a similar project</a></dialog>
+<script src="js/main.js" defer></script>
 </body>
 </html>
