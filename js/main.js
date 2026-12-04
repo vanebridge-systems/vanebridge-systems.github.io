@@ -1,17 +1,19 @@
 (function(){
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('yr').textContent=new Date().getFullYear();
-function count(el){var t=+el.dataset.count,s=el.dataset.suffix||'';if(rm){el.textContent=t+s;return}var st=null;function f(ts){st=st||ts;var p=Math.min((ts-st)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
-var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);co.unobserve(e.target)}})},{threshold:.6});
-document.querySelectorAll('[data-count]').forEach(function(e){co.observe(e)});
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.dataset.open).showModal()})});
 document.querySelectorAll('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close()})});
-var f=document.getElementById('f'),fs=document.getElementById('fs');
+var f=document.getElementById('f'),fs=document.getElementById('fs'),ok=document.getElementById('ok');
 f.addEventListener('submit',function(e){e.preventDefault();fs.style.color='';fs.textContent='Sending...';
-fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){if(j.success){fs.style.color='#4ade80';fs.textContent='Thank you! We will reply within one business day.';f.reset()}else{throw 0}})
+fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){return r.json()}).then(function(r){if(!r.success)throw 0;f.hidden=true;ok.hidden=false;ok.focus()})
 .catch(function(){fs.style.color='#f87171';fs.textContent='Could not send. Please email contact@vanebridgesystems.tech.'})});
+var tt=document.getElementById('toast'),tm;
+function toast(){tt.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){tt.classList.remove('on')},2000)}
+document.getElementById('copy').addEventListener('click',function(){var em='contact@vanebridgesystems.tech';
+function fb(){var t=document.createElement('textarea');t.value=em;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{if(document.execCommand('copy'))toast()}catch(e){}document.body.removeChild(t)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(em).then(toast,fb)}else fb()});
 var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,N=[],m={x:-999,y:-999},on=true;
 function size(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);N=[];for(var i=0,n=Math.round(W*H/15000);i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});if(rm)draw()}
 function draw(){x.clearRect(0,0,W,H);for(var i=0;i<N.length;i++){var a=N[i];if(!rm){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1}

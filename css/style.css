@@ -43,3 +43,14 @@ footer{border-top:1px solid var(--line)}.foot{display:flex;flex-wrap:wrap;justif
 .card.rv.in{transition:opacity .6s var(--e),transform .25s var(--e),border-color .25s,box-shadow .25s}
 @keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.fu{animation:fu .7s var(--e) both;animation-delay:var(--d,0s)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.pai{margin-top:.8rem;font-size:.9rem;line-height:1.6}.pai b{color:var(--txt)}
+.faq{margin-top:2.5rem;display:grid;gap:.8rem;max-width:52rem}.faq details{padding:0}.faq summary{cursor:pointer;list-style:none;padding:1.1rem 1.4rem;font-weight:600;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--ac);font-size:1.3rem;line-height:1}.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0;padding:0 1.4rem 1.2rem}
+[hidden]{display:none!important}
+.kicker.badge{display:inline-block;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);border-radius:999px;padding:.3rem .95rem}
+.ok{padding:2.5rem 1.5rem;text-align:center}.ok h3{font-size:1.3rem;color:#4ade80}.ok p{margin-top:.6rem;color:var(--mute)}
+.side .btn{justify-self:start}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,20px);background:#0F172A;color:var(--txt);border:1px solid var(--ac);border-radius:8px;padding:.6rem 1.1rem;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.flinks{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font:500 .8rem ui-monospace,Menlo,Consolas,monospace}.flinks a{transition:color .25s}.flinks a:hover{color:var(--ac)}
