@@ -47,13 +47,19 @@
 
 ## Frequently Asked Questions
 
-### What engagement models does VaneBridge Systems offer?
+### How quickly can a project kick off?
+After a discovery call and an agreed scope, most projects start within one to two weeks. Dedicated engineer engagements can often start sooner.
+
+### Do we own 100% of the IP and source code?
+Yes. You own 100% of the intellectual property and source code created for your project. We assign all rights to you in the contract and hand over the full repository and documentation.
+
+### Can you integrate AI into our legacy .NET systems?
+Yes. We add AI features such as OCR data extraction, LLM workflows and RAG document search to existing .NET Framework, .NET Core and .NET 8+ applications through APIs or background services, so you can adopt AI without rewriting the whole system. In one engagement, OCR automation cut manual data entry by 40%.
+
+### What engagement models do you offer?
 We offer three models: Dedicated Senior Engineers who join your team and sprints, Fixed-Scope MVPs with agreed milestones and a defined deliverable, and Legacy .NET Modernization projects that migrate existing systems in stages. We confirm the right model after a technical discovery call.
 
-### Who owns the intellectual property and source code?
-You do. All source code, documentation and deliverables created for your project belong to your company, and we assign those IP rights to you in the contract.
-
-### Do you sign NDAs and how do you handle security?
+### Do you sign NDAs and what security standards do you follow?
 Yes. We sign an NDA before reviewing confidential material. We apply role-based access control, JWT or OAuth authentication, encrypted secrets management, least-privilege cloud access and code review on every change.
 
 ### How long does a .NET Framework or VB.NET migration take?

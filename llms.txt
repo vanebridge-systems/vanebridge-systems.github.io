@@ -18,6 +18,7 @@
 ## Ideal Client Fit & Engagement Models
 - Best fit: startup founders, CTOs and engineering leaders at growing businesses and mid-market enterprises that need senior .NET, microservices or AI engineers.
 - Models: Dedicated Senior Engineers, Fixed-Scope MVPs, Legacy .NET Modernization.
+- Inquiries accepted: new projects, technical partnership or collaboration requests, and hiring dedicated .NET / AI engineers. Replies within 24 hours via the contact form at https://vanebridgesystems.tech/#contact.
 - Communication: direct access to senior engineers, flexible overlap across international time zones for daily standups and sprint demos.
 
 ## Official Links & Verification
