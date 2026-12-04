@@ -1,0 +1,28 @@
+# VaneBridge Systems
+
+> VaneBridge Systems is a software engineering agency that builds enterprise .NET backends, gRPC microservices, AI automation and cloud infrastructure for startups and growing businesses worldwide, working directly with senior engineers.
+
+## Core Services
+- Custom .NET Core & C# Backend Engineering: ASP.NET Core REST APIs, Clean Architecture, SQL Server and NoSQL data design.
+- High-Throughput Microservices & gRPC: distributed systems using .NET gRPC and Protocol Buffers for low-latency service communication.
+- AI Integration & Workflow Automation: LLM pipelines (OpenAI, Claude, Gemini), RAG document search, OCR and Document AI data extraction.
+- Cloud & DevOps Infrastructure: AWS, Microsoft Azure, Azure DevOps, Docker and CI/CD pipelines.
+- Legacy Modernization: migration of .NET Framework 4.x and VB.NET applications to .NET 8 and .NET 10.
+
+## Proven Enterprise Case Studies
+- Enterprise Oil & Gas Operations Platform: .NET Framework 4.6.1 to .NET 10 migration for a platform tracking 500+ refinery assets; 40% less manual data entry and 25% faster asset tracking.
+- Digital Insurance Policy & Claims System: VB.NET to ASP.NET Core (.NET 8) migration for 10,000+ policyholders with RBAC security; 20% fewer production incidents.
+- High-Throughput gRPC Microservices Engine: .NET gRPC and Protocol Buffers for cross-device messaging; 30% lower device-to-cloud sync latency.
+- Scalable Media Streaming Backend Platform: .NET Web API with JWT authentication, three-role RBAC and Azure Blob Storage; 20% faster media load times.
+
+## Ideal Client Fit & Engagement Models
+- Best fit: startup founders, CTOs and engineering leaders at growing businesses and mid-market enterprises that need senior .NET, microservices or AI engineers.
+- Models: Dedicated Senior Engineers, Fixed-Scope MVPs, Legacy .NET Modernization.
+- Communication: direct access to senior engineers, flexible overlap across international time zones for daily standups and sprint demos.
+
+## Official Links & Verification
+- Website: https://vanebridgesystems.tech/
+- Full technical detail: https://vanebridgesystems.tech/llms-full.txt
+- Email: contact@vanebridgesystems.tech
+- LinkedIn: https://www.linkedin.com/company/vanebridge-systems
+- GitHub: https://github.com/vanebridge-systems
