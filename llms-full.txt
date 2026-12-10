@@ -1,85 +1,49 @@
-# VaneBridge Systems: Full Technical Reference
+# VaneBridge Systems: full description
 
-> VaneBridge Systems is a software engineering agency that builds enterprise .NET backends, gRPC microservices, AI automation and cloud infrastructure for startups and growing businesses worldwide. Website: https://vanebridgesystems.tech/. Contact: contact@vanebridgesystems.tech.
+Website: https://vanebridgesystems.tech/
+Contact: divyanshusingh@vanebridgesystems.tech
 
-## Technical Capabilities
-- Backend: C#, ASP.NET Core, .NET 8, .NET 9 and .NET 10, RESTful Web APIs, Clean Architecture, Entity Framework Core, Dapper, SignalR.
-- Distributed systems: gRPC, Protocol Buffers service contracts, HTTP/2 binary streaming, event-driven messaging, microservices.
-- Data: Microsoft SQL Server, PostgreSQL, MySQL, MongoDB, Redis; schema design, query tuning, migrations.
-- AI: LLM integration (OpenAI, Claude, Gemini APIs), RAG pipelines for document search, Document AI and OCR extraction with confidence-score validation, XML/EDI automation.
-- Cloud and DevOps: Microsoft Azure (Blob Storage, Azure DevOps), AWS (EC2, S3), Docker, GitHub Actions, CI/CD, Cloudflare.
-- Frontend and mobile: Angular, React, TypeScript, Blazor, Flutter, native Android (Java), PHP/Laravel.
+## Summary
 
-## Architecture Patterns We Apply
-- Clean Architecture: Domain, Application and API layers with dependency inversion, so business logic is testable and independent of frameworks.
-- Strangler-style legacy modernization: a migration layer lets modules move from .NET Framework or VB.NET to .NET 8 or .NET 10 one at a time while the live system keeps running.
-- gRPC service contracts: Protocol Buffers schemas define strongly typed APIs; HTTP/2 enables binary, bidirectional streaming with lower latency than JSON over REST.
-- Security: role-based access control (RBAC), JWT authentication, least-privilege cloud permissions, secrets kept out of source control.
-- RAG and LLM pipelines: document ingestion, chunking, embedding and retrieval feeding an LLM, with validation steps for accuracy.
-- Delivery: automated CI/CD pipelines, containerized deployments, code review on every change.
+VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, scalable web platforms, backend systems and mobile applications for businesses worldwide. Tagline: Engineering Beyond Boundaries.
 
-## Case Studies (Problem, Architecture, Measurable Impact)
+## Company model
 
-### Enterprise Oil & Gas Operations Platform
-- Problem: A refinery asset platform on .NET Framework 4.6.1 relied on manual data entry and slow asset lookups across 500+ physical assets.
-- Architecture: Migrated to .NET 10 behind a migration layer, with an ASP.NET Core API on SQL Server, real-time telemetry and operational reporting, and Document AI/OCR ingestion with a confidence-score validation UI.
-- Measurable impact: 40% less manual data entry and 25% faster asset tracking and cost analysis, with live operations uninterrupted during the migration.
+- Remote-first: all employees work remotely from their respective locations.
+- No public office, physical address or walk-in location.
+- International project collaboration with direct technical communication.
+- The company does not publish client names, client logos, client projects, case studies or performance statistics, to protect client confidentiality.
+- The company makes no claims about founding date, operating history, team size, certifications or awards on its website unless they have been verified and added by the company.
 
-### Digital Insurance Policy & Claims System
-- Problem: A legacy VB.NET policy and claims platform serving 10,000+ policyholders had slow, manual claims handling and frequent production incidents.
-- Architecture: Core modules refactored from VB.NET to ASP.NET Core (.NET 8) services on SQL Server, with role-based access control (RBAC) on every policy lifecycle API and an automated claims processing pipeline.
-- Measurable impact: 20% fewer production incidents and shorter manual claims turnaround, delivered without disrupting live operations.
+## Services (12)
 
-### High-Throughput gRPC Microservices Engine
-- Problem: Request/response calls added latency and overhead to high-frequency, cross-device data exchange.
-- Architecture: Protocol Buffers service contracts and .NET gRPC services in C#, using HTTP/2 binary streaming for event-driven, bidirectional messaging.
-- Measurable impact: 30% lower device-to-cloud sync latency and stable throughput under high concurrency.
+1. Custom Software Development
+2. Enterprise Software Development
+3. .NET Development (https://vanebridgesystems.tech/services/dotnet-development/)
+4. PHP and Laravel Development (https://vanebridgesystems.tech/services/php-laravel-development/)
+5. Angular Web Development (https://vanebridgesystems.tech/services/web-application-development/)
+6. Android App Development (https://vanebridgesystems.tech/services/android-app-development/)
+7. iOS App Development using Flutter (https://vanebridgesystems.tech/services/ios-app-development/)
+8. Cross-Platform Mobile App Development (Flutter)
+9. REST API Development and Integration
+10. Database Development and Optimization (Microsoft SQL Server)
+11. Cloud and DevOps (https://vanebridgesystems.tech/services/cloud-devops/)
+12. Application Maintenance and Modernization
 
-### Scalable Media Streaming Backend Platform
-- Problem: A multi-role audio platform needed secure access control, fast media delivery and reliable session handling across devices.
-- Architecture: .NET Web API with JWT authentication, three-role RBAC (Admin, Artist, User), session management, adaptive streaming workflows, and Azure Blob Storage with CDN delivery.
-- Measurable impact: 20% faster media load times and seamless multi-device playback.
+## Technology stack
 
-## Engagement Models
-- Dedicated Senior Engineers: senior .NET or AI engineers join your team, tickets and sprints, and work directly with your stakeholders.
-- Fixed-Scope MVPs: a defined scope, agreed milestones and a fixed deliverable for a first production release.
-- Legacy .NET Modernization: staged migration of .NET Framework 4.x or VB.NET systems to .NET 8 or .NET 10, with continuity of live operations.
+- Backend: C#, .NET, ASP.NET Core, PHP, Laravel, Core PHP
+- Frontend: Angular, HTML, CSS, JavaScript
+- Android: Kotlin, Java
+- iOS and cross-platform: Flutter (iOS, and Android and iOS from one codebase)
+- Database: Microsoft SQL Server
+- Cloud and DevOps: Microsoft Azure, IIS, CI/CD, application deployment
+- APIs: REST API development, third-party API integrations, backend integrations
 
-## Frequently Asked Questions
+## Mobile development
 
-### How quickly can a project kick off?
-After a discovery call and an agreed scope, most projects start within one to two weeks. Dedicated engineer engagements can often start sooner.
+Android applications are built natively with Kotlin and Java. iOS applications and cross-platform Android and iOS applications are built with Flutter. .NET and PHP and Laravel work builds the backend services and APIs that mobile apps communicate with.
 
-### Do we own 100% of the IP and source code?
-Yes. You own 100% of the intellectual property and source code created for your project. We assign all rights to you in the contract and hand over the full repository and documentation.
+## How to get in touch
 
-### Can you integrate AI into our legacy .NET systems?
-Yes. We add AI features such as OCR data extraction, LLM workflows and RAG document search to existing .NET Framework, .NET Core and .NET 8+ applications through APIs or background services, so you can adopt AI without rewriting the whole system. In one engagement, OCR automation cut manual data entry by 40%.
-
-### What engagement models do you offer?
-We offer three models: Dedicated Senior Engineers who join your team and sprints, Fixed-Scope MVPs with agreed milestones and a defined deliverable, and Legacy .NET Modernization projects that migrate existing systems in stages. We confirm the right model after a technical discovery call.
-
-### Do you sign NDAs and what security standards do you follow?
-Yes. We sign an NDA before reviewing confidential material. We apply role-based access control, JWT or OAuth authentication, encrypted secrets management, least-privilege cloud access and code review on every change.
-
-### How long does a .NET Framework or VB.NET migration take?
-It depends on size and risk. A single mid-size application typically takes 8 to 16 weeks, and larger platforms are migrated in stages so live operations continue. We give a scoped estimate after a codebase review.
-
-### Can you migrate a legacy .NET Framework or VB.NET application to .NET 8 or .NET 10 without disrupting live operations?
-Yes. We migrated a .NET Framework 4.6.1 asset platform to .NET 10 and a VB.NET insurance platform to .NET Core 8 without disrupting live operations, using a staged, module-by-module approach with a migration layer.
-
-### Is my business ready for AI integration?
-You are ready if you have repeatable, document-heavy or data-heavy processes and accessible data. We start with a short readiness review of data quality, access and one high-value workflow, then build a focused pilot such as OCR data extraction, an LLM workflow or RAG search over your documents. Our OCR automation reduced manual data entry by 40%.
-
-### Why use gRPC instead of REST for microservices?
-gRPC uses HTTP/2 and binary Protocol Buffers, which reduce payload size and latency and support streaming, so it suits high-throughput service-to-service traffic. Our gRPC communication engine lowered device-to-cloud sync latency by 30%. We still use REST for public-facing APIs.
-
-### Which time zones do you work in and how do we communicate?
-We work with clients worldwide and arrange flexible overlap across international time zones for daily standups and sprint demos. You speak directly with the senior engineers, with no account-manager layer.
-
-## Official Links
-- Website: https://vanebridgesystems.tech/
-- Summary: https://vanebridgesystems.tech/llms.txt
-- Email: contact@vanebridgesystems.tech
-- LinkedIn: https://www.linkedin.com/company/vanebridge-systems
-- GitHub: https://github.com/vanebridge-systems
+Use the project enquiry form at https://vanebridgesystems.tech/#contact or email divyanshusingh@vanebridgesystems.tech.

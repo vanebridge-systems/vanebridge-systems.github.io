@@ -1,29 +1,42 @@
 # VaneBridge Systems
 
-> VaneBridge Systems is a software engineering agency that builds enterprise .NET backends, gRPC microservices, AI automation and cloud infrastructure for startups and growing businesses worldwide, working directly with senior engineers.
+> VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, web platforms, backend systems and mobile applications for businesses worldwide. Engineering Beyond Boundaries.
 
-## Core Services
-- Custom .NET Core & C# Backend Engineering: ASP.NET Core REST APIs, Clean Architecture, SQL Server and NoSQL data design.
-- High-Throughput Microservices & gRPC: distributed systems using .NET gRPC and Protocol Buffers for low-latency service communication.
-- AI Integration & Workflow Automation: LLM pipelines (OpenAI, Claude, Gemini), RAG document search, OCR and Document AI data extraction.
-- Cloud & DevOps Infrastructure: AWS, Microsoft Azure, Azure DevOps, Docker and CI/CD pipelines.
-- Legacy Modernization: migration of .NET Framework 4.x and VB.NET applications to .NET 8 and .NET 10.
+All employees work remotely from their respective locations. The company has no public office, physical address or walk-in location. It does not publish client names, client projects or case studies.
 
-## Proven Enterprise Case Studies
-- Enterprise Oil & Gas Operations Platform: .NET Framework 4.6.1 to .NET 10 migration for a platform tracking 500+ refinery assets; 40% less manual data entry and 25% faster asset tracking.
-- Digital Insurance Policy & Claims System: VB.NET to ASP.NET Core (.NET 8) migration for 10,000+ policyholders with RBAC security; 20% fewer production incidents.
-- High-Throughput gRPC Microservices Engine: .NET gRPC and Protocol Buffers for cross-device messaging; 30% lower device-to-cloud sync latency.
-- Scalable Media Streaming Backend Platform: .NET Web API with JWT authentication, three-role RBAC and Azure Blob Storage; 20% faster media load times.
+## Key pages
 
-## Ideal Client Fit & Engagement Models
-- Best fit: startup founders, CTOs and engineering leaders at growing businesses and mid-market enterprises that need senior .NET, microservices or AI engineers.
-- Models: Dedicated Senior Engineers, Fixed-Scope MVPs, Legacy .NET Modernization.
-- Inquiries accepted: new projects, technical partnership or collaboration requests, and hiring dedicated .NET / AI engineers. Replies within 24 hours via the contact form at https://vanebridgesystems.tech/#contact.
-- Communication: direct access to senior engineers, flexible overlap across international time zones for daily standups and sprint demos.
+- [Home](https://vanebridgesystems.tech/): overview, 12 services, technology stack, remote-first model and project enquiry form
+- [Technology stack](https://vanebridgesystems.tech/#technology)
+- [Careers](https://vanebridgesystems.tech/careers/)
+- [Privacy Policy](https://vanebridgesystems.tech/privacy-policy/)
+- [Terms of Use](https://vanebridgesystems.tech/terms/)
 
-## Official Links & Verification
+## Service pages
+
+- [.NET Development](https://vanebridgesystems.tech/services/dotnet-development/): Applications, APIs and services on the .NET platform (C#, ASP.NET Core, SQL Server).
+- [PHP & Laravel Development](https://vanebridgesystems.tech/services/php-laravel-development/): Laravel applications, Core PHP websites and backend APIs.
+- [Angular Web Development](https://vanebridgesystems.tech/services/web-application-development/): Angular applications, dashboards and admin panels connected to APIs.
+- [Android App Development](https://vanebridgesystems.tech/services/android-app-development/): Native Android applications in Kotlin and Java.
+- [iOS App Development using Flutter](https://vanebridgesystems.tech/services/ios-app-development/): iOS applications built with Flutter, prepared for the App Store.
+- [Cloud & DevOps](https://vanebridgesystems.tech/services/cloud-devops/): Microsoft Azure and IIS hosting, CI/CD pipelines and application deployment.
+
+## Technology stack
+
+- Backend: C#, .NET, ASP.NET Core, PHP, Laravel, Core PHP
+- Frontend: Angular, HTML, CSS, JavaScript
+- Android: Kotlin, Java
+- iOS and cross-platform: Flutter (iOS, and Android and iOS from one codebase)
+- Database: Microsoft SQL Server
+- Cloud and DevOps: Microsoft Azure, IIS, CI/CD, application deployment
+- APIs: REST API development, third-party API integrations, backend integrations
+
+## Contact
+
+- Email: divyanshusingh@vanebridgesystems.tech
+- Project enquiry form: https://vanebridgesystems.tech/#contact
 - Website: https://vanebridgesystems.tech/
-- Full technical detail: https://vanebridgesystems.tech/llms-full.txt
-- Email: contact@vanebridgesystems.tech
-- LinkedIn: https://www.linkedin.com/company/vanebridge-systems
-- GitHub: https://github.com/vanebridge-systems
+
+## Optional
+
+- [Full description](https://vanebridgesystems.tech/llms-full.txt)
