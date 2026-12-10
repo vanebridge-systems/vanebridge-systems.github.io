@@ -102,16 +102,30 @@
     show('wait', 'Sending your enquiry...');
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
-      .then(function (r) { return r.json(); })
+    var payload = {};
+    new FormData(form).forEach(function (v, k) { payload[k] = v; });
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
-        if (!(j.success === true || j.success === 'true')) throw new Error(j.message || 'rejected');
+        if (String(j.success) !== 'true') {
+          var err = new Error(j.message || 'rejected'); err.serverMessage = j.message || ''; throw err;
+        }
         form.reset();
         show('ok', 'Thank you. Your enquiry has been sent. We will reply by email to arrange an introductory call.');
         status.focus();
       })
-      .catch(function () {
-        show('fail', 'Your enquiry could not be sent. Please try again, or email us at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
+      .catch(function (err) {
+        var msg = (err && err.serverMessage) || '';
+        if (/activat/i.test(msg)) {
+          show('fail', 'The form needs a one-time activation. An activation email has been sent to ' + EMAIL + '. Open it, click "Activate Form", then send your enquiry again. Meanwhile you can email us at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
+        } else {
+          show('fail', 'Your enquiry could not be sent' + (msg ? ' (' + msg.replace(/[<>]/g, '') + ')' : '') + '. Please try again, or email us at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.');
+        }
         status.focus();
       })
       .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = 'Send enquiry'; });
