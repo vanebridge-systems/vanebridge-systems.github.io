@@ -307,7 +307,7 @@
         Object.keys(rules).forEach(function (n) { setErr(n, ''); });
         if (window.__vbsAnalyticsLoaded) {
           window.gtag('event', 'contact_form_submit', { form_name: 'project_enquiry' });
-          window.gtag('event', 'generate_lead', { currency: 'USD', value: 0, method: 'Formspree' });
+          window.gtag('event', 'generate_lead', { method: 'Formspree' });
         }
         show('ok', MSG_OK);
         status.focus();
