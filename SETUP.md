@@ -1,7 +1,8 @@
 # VaneBridge Systems website: setup, testing and deployment
 
 Static website (HTML, CSS, vanilla JavaScript). No build step, no server code, no secrets.
-Official business email used everywhere: **divyanshusingh@vanebridgesystems.tech**
+Company mailboxes (all @vanebridgesystems.tech): contact@ (general), info@ (general information), sales@ (new project enquiries), projects@ (existing projects), support@, billing@, business@ (partnerships) and hr@ (careers). Each is shown on the site where it fits; the footer uses contact@.
+Company registration year shown on the site: **2022** (a fixed value, not the current year).
 
 ---
 
@@ -20,18 +21,18 @@ If the endpoint is missing, still contains a placeholder (`YOUR_ACTUAL_FORMSPREE
 
 ### 1.1 Create a Formspree account
 1. Go to https://formspree.io and choose **Sign up**.
-2. Sign up with `divyanshusingh@vanebridgesystems.tech` (recommended) and confirm the address from the email Formspree sends.
+2. Sign up with `sales@vanebridgesystems.tech` (recommended) and confirm the address from the email Formspree sends.
 
 ### 1.2 Create the "VaneBridge Project Enquiries" form
 (The form `xyejegze` already exists. Use these steps to check it or to create a replacement.)
 1. In the dashboard choose **New Form**.
 2. Name it **VaneBridge Project Enquiries**.
-3. Set the notification/recipient email to `divyanshusingh@vanebridgesystems.tech`.
+3. Set the notification/recipient email to `sales@vanebridgesystems.tech`.
 4. Create it and copy the form endpoint, which looks like `https://formspree.io/f/xxxxxxxx`.
 
 ### 1.3 Configure and verify the notification email
 1. Open the form in the Formspree dashboard, then its settings/notifications area.
-2. Confirm the recipient is `divyanshusingh@vanebridgesystems.tech`.
+2. Confirm the recipient is `sales@vanebridgesystems.tech`.
 3. Formspree sends a verification email to a new recipient address. Open it and click the confirmation link. Until the address is verified, notifications may not be delivered.
 4. Check the spam folder if the email does not arrive, and mark Formspree as "not spam".
 
@@ -54,7 +55,7 @@ Nothing else needs changing. The page script (`js/main.js`) reads this value.
 2. Fill in every required field, tick the Privacy Policy box and press **Send enquiry**.
 3. You should see the success message and the form should clear.
 4. Check the Formspree dashboard **Submissions** tab: the enquiry should appear.
-5. Check the inbox of `divyanshusingh@vanebridgesystems.tech` (and spam) for the notification.
+5. Check the inbox of `sales@vanebridgesystems.tech` (and spam) for the notification.
 6. Reply to the notification and confirm the reply goes to the visitor's email.
 
 ### 1.7 Troubleshooting failed submissions

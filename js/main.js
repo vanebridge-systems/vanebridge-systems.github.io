@@ -5,9 +5,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
-
-  /* Pause SMIL animation for reduced-motion users */
+    /* Pause SMIL animation for reduced-motion users */
   if (reduce) $$('svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
 
   /* Mobile navigation */
@@ -121,7 +119,7 @@
   /* Enquiry form (Formspree, AJAX) */
   var form = $('#enquiry'); if (!form) return;
   var status = $('#form-status'), btn = $('#submit-btn');
-  var EMAIL = 'divyanshusingh@vanebridgesystems.tech';
+  var EMAIL = 'sales@vanebridgesystems.tech';
   var BTN_TEXT = btn.textContent;
   var ENDPOINT = (cfg.form && typeof cfg.form.endpoint === 'string') ? cfg.form.endpoint.trim() : '';
   var ENDPOINT_OK = /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(ENDPOINT) && !/YOUR_ACTUAL/i.test(ENDPOINT);

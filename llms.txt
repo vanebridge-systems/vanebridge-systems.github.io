@@ -2,7 +2,7 @@
 
 > VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, web platforms, backend systems and mobile applications for businesses worldwide. Engineering Beyond Boundaries.
 
-All employees work remotely from their respective locations. The company has no public office, physical address or walk-in location. It does not publish client names, client projects or case studies.
+All employees work remotely from their respective locations. The company has no public office, physical address or walk-in location. The company was registered in 2022. It does not publish client names, client projects or case studies.
 
 ## Key pages
 
@@ -33,7 +33,14 @@ All employees work remotely from their respective locations. The company has no 
 
 ## Contact
 
-- Email: divyanshusingh@vanebridgesystems.tech
+- General enquiries: contact@vanebridgesystems.tech
+- General information: info@vanebridgesystems.tech
+- New project enquiries and sales: sales@vanebridgesystems.tech
+- Existing projects: projects@vanebridgesystems.tech
+- Support: support@vanebridgesystems.tech
+- Billing and invoices: billing@vanebridgesystems.tech
+- Business and partnerships: business@vanebridgesystems.tech
+- Careers: hr@vanebridgesystems.tech
 - Project enquiry form: https://vanebridgesystems.tech/#contact
 - Website: https://vanebridgesystems.tech/
 

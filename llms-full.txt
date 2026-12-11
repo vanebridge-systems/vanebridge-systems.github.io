@@ -1,7 +1,7 @@
 # VaneBridge Systems: full description
 
 Website: https://vanebridgesystems.tech/
-Contact: divyanshusingh@vanebridgesystems.tech
+Contact: contact@vanebridgesystems.tech
 
 ## Summary
 
@@ -13,7 +13,7 @@ VaneBridge Systems is a remote-first software engineering and digital solutions 
 - No public office, physical address or walk-in location.
 - International project collaboration with direct technical communication.
 - The company does not publish client names, client logos, client projects, case studies or performance statistics, to protect client confidentiality.
-- The company makes no claims about founding date, operating history, team size, certifications or awards on its website unless they have been verified and added by the company.
+- The company was registered in 2022. It makes no other claims about operating history, team size, certifications or awards on its website unless they have been verified and added by the company.
 
 ## Services (12)
 
@@ -46,4 +46,14 @@ Android applications are built natively with Kotlin and Java. iOS applications a
 
 ## How to get in touch
 
-Use the project enquiry form at https://vanebridgesystems.tech/#contact or email divyanshusingh@vanebridgesystems.tech.
+Use the project enquiry form at https://vanebridgesystems.tech/#contact or email sales@vanebridgesystems.tech for new project enquiries.
+
+Department mailboxes:
+- General enquiries: contact@vanebridgesystems.tech
+- General information: info@vanebridgesystems.tech
+- New project enquiries and sales: sales@vanebridgesystems.tech
+- Existing projects: projects@vanebridgesystems.tech
+- Support: support@vanebridgesystems.tech
+- Billing and invoices: billing@vanebridgesystems.tech
+- Business and partnerships: business@vanebridgesystems.tech
+- Careers: hr@vanebridgesystems.tech

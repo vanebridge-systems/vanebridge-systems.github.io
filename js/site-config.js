@@ -26,7 +26,10 @@
  *              experience: "Short, accurate description.", linkedin: "https://www.linkedin.com/in/username/", photo: "" }
  */
 window.VANEBRIDGE_CONFIG = {
-  credibility: [],
+  credibility: [
+    // Company operating history: registration year confirmed by the company.
+    { type: "company", text: "VaneBridge Systems was registered in 2022." }
+  ],
   team: [],
   careers: { openings: [] },
   form: {
