@@ -231,3 +231,13 @@ body{overflow-x:clip}
 @media(min-width:1500px){.wrap{max-width:76rem}.nav.wrap{max-width:84rem}}
 .mail-list{display:grid;gap:.7rem;margin:0}.mail-list dt{color:var(--slate-lt);font-size:.8rem;font-weight:500}.mail-list dd{margin:.1rem 0 0}.mail-list a{font-size:.95rem}
 @media print{.site-header,.menu-toggle,.cta-row,.form,.skip{display:none!important}body{color:#000}}
+
+/* Privacy preferences */
+.cookie-banner{position:fixed;z-index:1000;left:1rem;right:1rem;bottom:1rem;max-width:64rem;margin-inline:auto;padding:1.1rem 1.25rem;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(15,23,42,.22);display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
+.cookie-banner[hidden]{display:none}
+.cookie-copy{max-width:42rem}.cookie-copy strong{display:block;margin-bottom:.2rem}.cookie-copy p{font-size:.9rem;color:#475569;line-height:1.5}
+.cookie-actions{display:flex;gap:.55rem;flex-wrap:wrap;flex-shrink:0}
+.cookie-reject{background:#fff;color:var(--ink);border-color:var(--line)}
+.cookie-reject:hover{background:var(--soft);border-color:#CBD5E1}
+.cookie-settings{display:inline-flex;margin:1rem 0 0;padding:0;border:0;background:transparent;color:#CBD5E1;font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer}
+@media(max-width:640px){.cookie-banner{left:.65rem;right:.65rem;bottom:.65rem;display:block;padding:1rem}.cookie-actions{margin-top:.85rem}.cookie-actions .btn{flex:1}}

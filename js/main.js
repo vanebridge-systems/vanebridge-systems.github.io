@@ -116,6 +116,108 @@
     if (qp) Array.prototype.some.call(typeSel.options, function (o) { if (o.text === qp) { typeSel.value = o.value || o.text; return true; } });
   }
 
+
+  /* Privacy-first Google Analytics 4: analytics stays off until explicit opt-in. */
+  var GA_ID = 'G-70CEG7P8QT';
+  var analyticsChoice = null;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+
+  function loadAnalytics() {
+    if (window.__vbsAnalyticsLoaded) return;
+    window.__vbsAnalyticsLoaded = true;
+    window.gtag('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(gaScript);
+  }
+
+  function saveAnalyticsChoice(choice) {
+    analyticsChoice = choice;
+    try { window.localStorage.setItem('vbs_analytics_consent', choice); }
+    catch (e) { /* If storage is unavailable, do not enable analytics persistently. */ }
+    if (choice === 'accepted') loadAnalytics();
+    else window.gtag('consent', 'update', {
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    var banner = document.getElementById('vbs-cookie-banner');
+    if (banner) banner.hidden = true;
+  }
+
+  try {
+    var savedChoice = window.localStorage.getItem('vbs_analytics_consent');
+    if (savedChoice === 'accepted') { analyticsChoice = savedChoice; loadAnalytics(); }
+    else if (savedChoice === 'rejected') analyticsChoice = savedChoice;
+  } catch (e) { /* No stored choice: show the consent prompt and keep analytics off. */ }
+
+  if (!analyticsChoice) {
+    var banner = document.createElement('section');
+    banner.id = 'vbs-cookie-banner';
+    banner.className = 'cookie-banner';
+    banner.setAttribute('aria-label', 'Analytics preferences');
+    banner.innerHTML = '<div class="cookie-copy"><strong>Privacy preferences</strong><p>We use optional Google Analytics to understand how visitors use this website and improve it. Analytics stays off unless you choose to allow it. Read our <a href="/privacy-policy/">Privacy Policy</a>.</p></div><div class="cookie-actions"><button type="button" class="btn btn-sm" data-vbs-consent="accept">Accept analytics</button><button type="button" class="btn btn-sm btn-ghost cookie-reject" data-vbs-consent="reject">Reject</button></div>';
+    document.body.appendChild(banner);
+    banner.addEventListener('click', function (e) {
+      var choice = e.target.closest('[data-vbs-consent]');
+      if (choice) saveAnalyticsChoice(choice.getAttribute('data-vbs-consent') === 'accept' ? 'accepted' : 'rejected');
+    });
+  }
+
+  /* Keep a visible way to change the analytics choice after the banner is dismissed. */
+  var footer = $('.site-footer .foot');
+  if (footer && !$('#vbs-cookie-settings')) {
+    var settings = document.createElement('button');
+    settings.type = 'button';
+    settings.id = 'vbs-cookie-settings';
+    settings.className = 'cookie-settings';
+    settings.textContent = 'Cookie settings';
+    settings.addEventListener('click', function () {
+      var banner = $('#vbs-cookie-banner');
+      if (!banner) {
+        banner = document.createElement('section');
+        banner.id = 'vbs-cookie-banner';
+        banner.className = 'cookie-banner';
+        banner.setAttribute('aria-label', 'Analytics preferences');
+        banner.innerHTML = '<div class="cookie-copy"><strong>Privacy preferences</strong><p>We use optional Google Analytics to understand how visitors use this website and improve it. Analytics stays off unless you choose to allow it. Read our <a href="/privacy-policy/">Privacy Policy</a>.</p></div><div class="cookie-actions"><button type="button" class="btn btn-sm" data-vbs-consent="accept">Accept analytics</button><button type="button" class="btn btn-sm btn-ghost cookie-reject" data-vbs-consent="reject">Reject</button></div>';
+        document.body.appendChild(banner);
+        banner.addEventListener('click', function (e) {
+          var choice = e.target.closest('[data-vbs-consent]');
+          if (choice) saveAnalyticsChoice(choice.getAttribute('data-vbs-consent') === 'accept' ? 'accepted' : 'rejected');
+        });
+      }
+      banner.hidden = false;
+    });
+    var footerText = footer.querySelector('p');
+    if (footerText) footerText.insertAdjacentElement('beforebegin', settings);
+    else footer.appendChild(settings);
+  }
+
+  /* Outbound contact links are tracked only when analytics consent is active. */
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href]');
+    if (!link || !window.__vbsAnalyticsLoaded) return;
+    var href = link.getAttribute('href') || '';
+    if (/^mailto:/i.test(href)) window.gtag('event', 'email_click', { link_url: href });
+    else if (/wa\.me\//i.test(href) || /whatsapp\.com/i.test(href)) window.gtag('event', 'whatsapp_click', { link_url: href });
+  });
+
   /* Enquiry form (Formspree, AJAX) */
   var form = $('#enquiry'); if (!form) return;
   var status = $('#form-status'), btn = $('#submit-btn');
@@ -203,6 +305,10 @@
         }
         form.reset();
         Object.keys(rules).forEach(function (n) { setErr(n, ''); });
+        if (window.__vbsAnalyticsLoaded) {
+          window.gtag('event', 'contact_form_submit', { form_name: 'project_enquiry' });
+          window.gtag('event', 'generate_lead', { method: 'Formspree' });
+        }
         show('ok', MSG_OK);
         status.focus();
       })
