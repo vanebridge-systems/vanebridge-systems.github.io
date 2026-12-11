@@ -5,7 +5,7 @@ Contact: contact@vanebridgesystems.tech
 
 ## Summary
 
-VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, scalable web platforms, backend systems and mobile applications for businesses worldwide. Tagline: Engineering Beyond Boundaries.
+VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, AI-powered applications and AI API integrations, scalable web platforms, backend systems and mobile applications for businesses worldwide. Tagline: Engineering Beyond Boundaries.
 
 ## Company model
 
@@ -15,7 +15,7 @@ VaneBridge Systems is a remote-first software engineering and digital solutions 
 - The company does not publish client names, client logos, client projects, case studies or performance statistics, to protect client confidentiality.
 - The company was registered in 2022. It makes no other claims about operating history, team size, certifications or awards on its website unless they have been verified and added by the company.
 
-## Services (12)
+## Services (13)
 
 1. Custom Software Development
 2. Enterprise Software Development
@@ -29,6 +29,11 @@ VaneBridge Systems is a remote-first software engineering and digital solutions 
 10. Database Development and Optimization (Microsoft SQL Server)
 11. Cloud and DevOps (https://vanebridgesystems.tech/services/cloud-devops/)
 12. Application Maintenance and Modernization
+13. AI Application Development and AI API Integration (https://vanebridgesystems.tech/services/ai-application-development/)
+
+## AI engineering approach
+
+VaneBridge Systems offers AI-powered application development and AI API integration. AI tools used in the development process are applied only where permitted, appropriate and beneficial. Developers remain responsible for architecture, implementation, code review, testing and quality. For projects with strict security, confidentiality, privacy, regulatory or client-specific requirements, an AI-free manual development workflow is available. The specific AI providers, models and integration arrangements are selected only after project requirements and client approvals are understood.
 
 ## Technology stack
 

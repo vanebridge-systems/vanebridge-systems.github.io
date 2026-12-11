@@ -1,18 +1,19 @@
 # VaneBridge Systems
 
-> VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, web platforms, backend systems and mobile applications for businesses worldwide. Engineering Beyond Boundaries.
+> VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, AI-powered applications and AI API integrations, web platforms, backend systems and mobile applications for businesses worldwide. Engineering Beyond Boundaries.
 
 All employees work remotely from their respective locations. The company has no public office, physical address or walk-in location. The company was registered in 2022. It does not publish client names, client projects or case studies.
 
 ## Key pages
 
-- [Home](https://vanebridgesystems.tech/): overview, 12 services, technology stack, remote-first model and project enquiry form
+- [Home](https://vanebridgesystems.tech/): overview, 13 services, technology stack, remote-first model and project enquiry form
 - [Technology stack](https://vanebridgesystems.tech/#technology)
 - [Careers](https://vanebridgesystems.tech/careers/)
 - [Privacy Policy](https://vanebridgesystems.tech/privacy-policy/)
 - [Terms of Use](https://vanebridgesystems.tech/terms/)
 
 ## Service pages
+- [AI Application Development & AI API Integration](https://vanebridgesystems.tech/services/ai-application-development/): AI-powered business application features and AI API integration, with human-led engineering and client-approved tools.
 
 - [.NET Development](https://vanebridgesystems.tech/services/dotnet-development/): Applications, APIs and services on the .NET platform (C#, ASP.NET Core, SQL Server).
 - [PHP & Laravel Development](https://vanebridgesystems.tech/services/php-laravel-development/): Laravel applications, Core PHP websites and backend APIs.
@@ -20,6 +21,13 @@ All employees work remotely from their respective locations. The company has no 
 - [Android App Development](https://vanebridgesystems.tech/services/android-app-development/): Native Android applications in Kotlin and Java.
 - [iOS App Development using Flutter](https://vanebridgesystems.tech/services/ios-app-development/): iOS applications built with Flutter, prepared for the App Store.
 - [Cloud & DevOps](https://vanebridgesystems.tech/services/cloud-devops/): Microsoft Azure and IIS hosting, CI/CD pipelines and application deployment.
+
+## AI engineering approach
+
+- AI tools are used in development only where permitted, appropriate and beneficial.
+- Developers remain responsible for architecture, implementation, code review, testing and quality.
+- An AI-free manual development workflow is available for projects with strict security, confidentiality, privacy, regulatory or client-specific requirements.
+- AI service scope includes AI-powered application development and AI API integration; specific providers and models are selected only after requirements and client approval.
 
 ## Technology stack
 

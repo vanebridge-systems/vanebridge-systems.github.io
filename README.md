@@ -2,7 +2,7 @@
 
 Source for **https://vanebridgesystems.tech**, the website of VaneBridge Systems, a remote-first software engineering and mobile application development company. The company was registered in 2022.
 
-The site is static (HTML, CSS and vanilla JavaScript) with no build step. Technology and service claims on the site are kept in step with `llms.txt` and `llms-full.txt`.
+The site is static (HTML, CSS and vanilla JavaScript) with no build step. Technology and service claims on the site are kept in step with `llms.txt` and `llms-full.txt`. The service portfolio includes AI-powered application development and AI API integration; AI tools in the development workflow are used only where permitted, appropriate and beneficial, with an AI-free manual workflow available when client requirements call for it.
 
 ## Contact
 
@@ -22,7 +22,7 @@ The site is static (HTML, CSS and vanilla JavaScript) with no build step. Techno
 ```
 .
 ├── index.html                  Home page (services, mobile, capabilities, technology, remote-first, contact form)
-├── services/<slug>/index.html  Six service pages
+├── services/<slug>/index.html  Seven service pages, including AI application development
 ├── careers/ privacy-policy/ terms/
 ├── css/style.css               Styles (responsive)
 ├── js/main.js                  Navigation, form validation and submission
