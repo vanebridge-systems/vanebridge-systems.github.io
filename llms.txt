@@ -2,7 +2,7 @@
 
 > VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, AI-powered applications and AI API integrations, web platforms, backend systems and mobile applications for businesses worldwide. Engineering Beyond Boundaries.
 
-All employees work remotely from their respective locations. The company has no public office, physical address or walk-in location. The company was registered in 2022. It does not publish client names, client projects or case studies.
+All employees work remotely from their respective locations. The company has no public office, physical address or walk-in location. The company was registered in 2022. It does not disclose client identities or confidential client information. Where appropriate, it may publish anonymized descriptions of individual engineering experience that do not imply VaneBridge ownership of or a client engagement for the original work.
 
 ## Key pages
 
@@ -11,6 +11,10 @@ All employees work remotely from their respective locations. The company has no 
 - [Careers](https://vanebridgesystems.tech/careers/)
 - [Privacy Policy](https://vanebridgesystems.tech/privacy-policy/)
 - [Terms of Use](https://vanebridgesystems.tech/terms/)
+
+## Engineering experience
+
+- [Enterprise Industrial Asset Management Platform — Anonymized Engineering Case Study](https://vanebridgesystems.tech/case-studies/industrial-asset-management-platform/): An anonymized account of individual engineering experience involving .NET, Onion Architecture, backend business logic, worklist and equipment workflows, scheduling, database engineering, server setup, deployment and production support. It is not represented as a VaneBridge-owned product or VaneBridge client delivery.
 
 ## Service pages
 - [AI Application Development & AI API Integration](https://vanebridgesystems.tech/services/ai-application-development/): AI-powered business application features and AI API integration, with human-led engineering and client-approved tools.
