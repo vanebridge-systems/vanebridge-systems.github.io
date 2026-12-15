@@ -5,7 +5,7 @@ Contact: contact@vanebridgesystems.tech
 
 ## Summary
 
-VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, AI-powered applications and AI API integrations, scalable web platforms, backend systems and mobile applications for businesses worldwide. Tagline: Engineering Beyond Boundaries.
+VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, AI-powered applications and AI API integrations, scalable web platforms, backend systems and mobile applications for businesses in the USA, UK and Europe. Tagline: Engineering Beyond Boundaries.
 
 ## Company model
 
@@ -14,6 +14,14 @@ VaneBridge Systems is a remote-first software engineering and digital solutions 
 - International project collaboration with direct technical communication.
 - The company does not disclose client identities, client logos or confidential client information. Where appropriate, it may publish anonymized descriptions of individual engineering experience that do not imply VaneBridge ownership of or a client engagement for the original work. No confidential screenshots, source code, production records or proprietary diagrams are published.
 - The company was registered in 2022. It makes no other claims about operating history, team size, certifications or awards on its website unless they have been verified and added by the company.
+
+## International market pages
+
+- USA: https://vanebridgesystems.tech/usa/custom-software-development/ — custom business applications, backend APIs, integrations and modernization.
+- UK: https://vanebridgesystems.tech/uk/software-development-partner/ — remote software development partnership, defined workstreams, collaboration and handover.
+- Europe: https://vanebridgesystems.tech/europe/enterprise-software-saas-development/ — enterprise software, SaaS product development, integrations and region-specific discovery.
+
+These pages describe remote-first service positioning. They do not claim local offices, regulatory certifications, guaranteed compliance or client outcomes.
 
 ## Anonymized engineering experience
 
