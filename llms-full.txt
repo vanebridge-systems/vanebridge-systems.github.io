@@ -12,8 +12,15 @@ VaneBridge Systems is a remote-first software engineering and digital solutions 
 - Remote-first: all employees work remotely from their respective locations.
 - No public office, physical address or walk-in location.
 - International project collaboration with direct technical communication.
-- The company does not publish client names, client logos, client projects, case studies or performance statistics, to protect client confidentiality.
+- The company does not disclose client identities, client logos or confidential client information. Where appropriate, it may publish anonymized descriptions of individual engineering experience that do not imply VaneBridge ownership of or a client engagement for the original work. No confidential screenshots, source code, production records or proprietary diagrams are published.
 - The company was registered in 2022. It makes no other claims about operating history, team size, certifications or awards on its website unless they have been verified and added by the company.
+
+## Anonymized engineering experience
+
+### Enterprise Industrial Asset Management Platform
+URL: https://vanebridgesystems.tech/case-studies/industrial-asset-management-platform/
+
+This page is an anonymized account of individual engineering experience, not a VaneBridge-owned product or a VaneBridge client engagement. The described scope includes application planning, Onion Architecture, .NET and ASP.NET Core backend development, business logic, worklist management, equipment management, scheduling workflows, database engineering, server setup, deployment and production support. Employer and client identities are intentionally omitted. The page does not disclose proprietary implementation details, credentials, internal URLs, source code, production records or confidential diagrams. No performance metrics or client outcomes are claimed.
 
 ## Services (13)
 
