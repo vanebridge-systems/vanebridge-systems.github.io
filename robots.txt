@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Public machine-readable company information
+# https://vanebridgesystems.tech/llms.txt
+# https://vanebridgesystems.tech/llms-full.txt
+
 Sitemap: https://vanebridgesystems.tech/sitemap.xml
