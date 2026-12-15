@@ -1,6 +1,6 @@
 # VaneBridge Systems
 
-> VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, AI-powered applications and AI API integrations, web platforms, backend systems and mobile applications for businesses worldwide. Engineering Beyond Boundaries.
+> VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, AI-powered applications and AI API integrations, web platforms, backend systems and mobile applications for businesses in the USA, UK and Europe. Engineering Beyond Boundaries.
 
 All employees work remotely from their respective locations. The company has no public office, physical address or walk-in location. The company was registered in 2022. It does not disclose client identities or confidential client information. Where appropriate, it may publish anonymized descriptions of individual engineering experience that do not imply VaneBridge ownership of or a client engagement for the original work.
 
@@ -11,6 +11,12 @@ All employees work remotely from their respective locations. The company has no 
 - [Careers](https://vanebridgesystems.tech/careers/)
 - [Privacy Policy](https://vanebridgesystems.tech/privacy-policy/)
 - [Terms of Use](https://vanebridgesystems.tech/terms/)
+
+## Market pages
+
+- [Custom Software Development for US Businesses](https://vanebridgesystems.tech/usa/custom-software-development/): business applications, backend APIs, integrations and modernization.
+- [Software Development Partner for UK Businesses](https://vanebridgesystems.tech/uk/software-development-partner/): remote engineering workstreams, collaboration and handover.
+- [Enterprise Software & SaaS Development for Europe](https://vanebridgesystems.tech/europe/enterprise-software-saas-development/): enterprise applications, SaaS products, integrations and project-specific regional requirements.
 
 ## Engineering experience
 
