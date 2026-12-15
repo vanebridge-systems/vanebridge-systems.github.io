@@ -17,6 +17,7 @@ All employees work remotely from their respective locations. The company has no 
 - [Enterprise Industrial Asset Management Platform — Anonymized Engineering Case Study](https://vanebridgesystems.tech/case-studies/industrial-asset-management-platform/): An anonymized account of individual engineering experience involving .NET, Onion Architecture, backend business logic, worklist and equipment workflows, scheduling, database engineering, server setup, deployment and production support. It is not represented as a VaneBridge-owned product or VaneBridge client delivery.
 
 ## Service pages
+- [SaaS & MVP Development](https://vanebridgesystems.tech/services/saas-mvp-development/): SaaS application development and MVP software development, including multi-tenant architecture, APIs, integrations and cloud deployment for businesses in the USA, UK and Europe.
 - [AI Application Development & AI API Integration](https://vanebridgesystems.tech/services/ai-application-development/): AI-powered business application features and AI API integration, with human-led engineering and client-approved tools.
 
 - [.NET Development](https://vanebridgesystems.tech/services/dotnet-development/): Applications, APIs and services on the .NET platform (C#, ASP.NET Core, SQL Server).

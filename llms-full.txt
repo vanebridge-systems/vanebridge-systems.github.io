@@ -22,7 +22,7 @@ URL: https://vanebridgesystems.tech/case-studies/industrial-asset-management-pla
 
 This page is an anonymized account of individual engineering experience, not a VaneBridge-owned product or a VaneBridge client engagement. The described scope includes application planning, Onion Architecture, .NET and ASP.NET Core backend development, business logic, worklist management, equipment management, scheduling workflows, database engineering, server setup, deployment and production support. Employer and client identities are intentionally omitted. The page does not disclose proprietary implementation details, credentials, internal URLs, source code, production records or confidential diagrams. No performance metrics or client outcomes are claimed.
 
-## Services (13)
+## Services (14)
 
 1. Custom Software Development
 2. Enterprise Software Development
@@ -37,6 +37,7 @@ This page is an anonymized account of individual engineering experience, not a V
 11. Cloud and DevOps (https://vanebridgesystems.tech/services/cloud-devops/)
 12. Application Maintenance and Modernization
 13. AI Application Development and AI API Integration (https://vanebridgesystems.tech/services/ai-application-development/)
+14. SaaS and MVP Development (https://vanebridgesystems.tech/services/saas-mvp-development/)
 
 ## AI engineering approach
 
