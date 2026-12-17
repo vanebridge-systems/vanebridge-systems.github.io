@@ -1,5 +1,7 @@
 # VaneBridge Systems: full description
 
+Official company name: VaneBridge Systems. “Vane Bridge Systems” is an alternate search/name variant; use “VaneBridge Systems” in published references.
+
 Website: https://vanebridgesystems.tech/
 Contact: contact@vanebridgesystems.tech
 
@@ -11,7 +13,7 @@ VaneBridge Systems is a remote-first software engineering and digital solutions 
 
 - Remote-first: all employees work remotely from their respective locations.
 - No public office, physical address or walk-in location.
-- International project collaboration with direct technical communication.
+- International project collaboration with direct technical communication, with meeting windows and overlap agreed for each engagement. Engineering leadership has experience collaborating with teams working in the US Eastern Time zone.
 - The company does not disclose client identities, client logos or confidential client information. Where appropriate, it may publish anonymized descriptions of individual engineering experience that do not imply VaneBridge ownership of or a client engagement for the original work. No confidential screenshots, source code, production records or proprietary diagrams are published.
 - The company was registered in 2022. It makes no other claims about operating history, team size, certifications or awards on its website unless they have been verified and added by the company.
 
@@ -49,7 +51,7 @@ This page is an anonymized account of individual engineering experience, not a V
 
 ## AI engineering approach
 
-VaneBridge Systems offers AI-powered application development and AI API integration. AI tools used in the development process are applied only where permitted, appropriate and beneficial. Developers remain responsible for architecture, implementation, code review, testing and quality. For projects with strict security, confidentiality, privacy, regulatory or client-specific requirements, an AI-free manual development workflow is available. The specific AI providers, models and integration arrangements are selected only after project requirements and client approvals are understood.
+VaneBridge Systems offers AI-powered application development and AI API integration. Across the delivery team, developers use approved AI coding agents to assist code quality reviews, security checks, coding-standard checks and architecture reviews. AI-assisted workflows can also support testing, deployment preparation, release checks and Jira ticket automation where appropriate and authorized. Human developers verify generated changes and remain responsible for architecture, implementation, decisions, approvals, testing and software quality. AI tools are used only where permitted, appropriate and beneficial. For projects with strict security, confidentiality, privacy, regulatory or client-specific requirements, an AI-free manual development workflow is available. For projects with strict security, confidentiality, privacy, regulatory or client-specific requirements, an AI-free manual development workflow is available. The specific AI providers, models and integration arrangements are selected only after project requirements and client approvals are understood.
 
 ## Technology stack
 
