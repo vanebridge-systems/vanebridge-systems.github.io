@@ -1,5 +1,7 @@
 # VaneBridge Systems
 
+Official company name: VaneBridge Systems. The spelling “Vane Bridge Systems” is an alternate search/name variant; use “VaneBridge Systems” in published references.
+
 > VaneBridge Systems is a remote-first software engineering and digital solutions company delivering custom software, enterprise applications, AI-powered applications and AI API integrations, web platforms, backend systems and mobile applications for businesses in the USA, UK and Europe. Engineering Beyond Boundaries.
 
 All employees work remotely from their respective locations. The company has no public office, physical address or walk-in location. The company was registered in 2022. It does not disclose client identities or confidential client information. Where appropriate, it may publish anonymized descriptions of individual engineering experience that do not imply VaneBridge ownership of or a client engagement for the original work.
@@ -35,8 +37,9 @@ All employees work remotely from their respective locations. The company has no 
 
 ## AI engineering approach
 
-- AI tools are used in development only where permitted, appropriate and beneficial.
-- Developers remain responsible for architecture, implementation, code review, testing and quality.
+- Across the delivery team, developers use approved AI coding agents to assist code quality reviews, security checks, coding-standard checks and architecture reviews.
+- AI-assisted workflows can also support testing, deployment preparation, release checks and Jira ticket automation where appropriate and authorized.
+- Human developers verify generated changes and remain responsible for architecture, implementation, approvals, testing and software quality.
 - An AI-free manual development workflow is available for projects with strict security, confidentiality, privacy, regulatory or client-specific requirements.
 - AI service scope includes AI-powered application development and AI API integration; specific providers and models are selected only after requirements and client approval.
 
