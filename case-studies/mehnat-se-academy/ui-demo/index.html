@@ -1,0 +1,3609 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-device="ios" data-orientation="portrait">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MehnatSe Student 2.0 — Complete Cross-Platform Adaptive Flutter UI</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS: CRISP DAYLIGHT LIGHT & HIGH-CONTRAST MIDNIGHT DARK
+       ========================================================================= */
+    :root,
+    [data-theme="light"] {
+      --stage-bg: #E2E8F0;
+      --stage-card: #FFFFFF;
+      --stage-border: #CBD5E1;
+
+      --browser-chrome: #DEE1E6;
+      --browser-tab-active: #FFFFFF;
+      --browser-tab-inactive: #CFD4DC;
+      --browser-omnibox: #F1F3F4;
+
+      --bg-app: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F1F5F9;
+      --bg-glass: rgba(255, 255, 255, 0.94);
+      --border-subtle: #E2E8F0;
+      --border-strong: rgba(79, 70, 229, 0.30);
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --primary-soft: rgba(79, 70, 229, 0.10);
+
+      --accent-teal: #0D9488;
+      --accent-teal-soft: rgba(13, 148, 136, 0.12);
+      --accent-amber: #F59E0B;
+      --accent-amber-text: #B45309;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --accent-rose: #E11D48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.12);
+
+      --shadow-card: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+      --chassis-ring: #0F172A;
+    }
+
+    [data-theme="dark"] {
+      --stage-bg: #050810;
+      --stage-card: #111827;
+      --stage-border: rgba(255, 255, 255, 0.12);
+
+      --browser-chrome: #1E2430;
+      --browser-tab-active: #0F1522;
+      --browser-tab-inactive: #161B26;
+      --browser-omnibox: #262E3D;
+
+      --bg-app: #090D16;
+      --bg-card: #111827;
+      --bg-elevated: #1E293B;
+      --bg-glass: rgba(17, 24, 39, 0.94);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(99, 102, 241, 0.42);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --primary: #6366F1;
+      --primary-hover: #818CF8;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+
+      --accent-teal: #14B8A6;
+      --accent-teal-soft: rgba(20, 184, 166, 0.16);
+      --accent-amber: #FBBF24;
+      --accent-amber-text: #FCD34D;
+      --accent-amber-soft: rgba(251, 191, 36, 0.16);
+      --accent-rose: #FB7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.16);
+
+      --shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.55);
+      --chassis-ring: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--stage-bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 14px 28px;
+      gap: 14px;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* =========================================================================
+       2. TOP CONTROL BAR (DEVICE SWITCHER + 9-SCREEN JUMP BAR + THEME TOGGLE)
+       ========================================================================= */
+    .control-bar {
+      width: 100%;
+      max-width: 1280px;
+      background-color: var(--stage-card);
+      border: 1px solid var(--stage-border);
+      border-radius: 20px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .control-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4F46E5, #7C3AED);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .device-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      background-color: var(--bg-elevated);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .device-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .device-tab-btn.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.35);
+    }
+
+    .right-toggles {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #orientationBtn {
+      display: none;
+    }
+
+    [data-device="tablet"] #orientationBtn {
+      display: inline-flex;
+    }
+
+    .control-row-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .screen-jump-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .jump-pill {
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .jump-pill.active {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .viewport-spec-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: var(--bg-elevated);
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* =========================================================================
+       3. ADAPTIVE DEVICE CHASSIS STAGE
+       ========================================================================= */
+    .stage-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: auto;
+      padding: 4px 0 16px;
+    }
+
+    .device-chassis {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    [data-device="ios"] .device-chassis {
+      width: 390px;
+      height: 844px;
+      border-radius: 48px;
+      box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.42), 0 0 0 11px var(--chassis-ring), 0 0 0 13px rgba(148, 163, 184, 0.28);
+    }
+
+    [data-device="android"] .device-chassis {
+      width: 390px;
+      height: 844px;
+      border-radius: 36px;
+      box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.42), 0 0 0 9px var(--chassis-ring), 0 0 0 11px rgba(148, 163, 184, 0.28);
+    }
+
+    [data-device="tablet"][data-orientation="portrait"] .device-chassis {
+      width: 820px;
+      height: 1024px;
+      border-radius: 34px;
+      box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.42), 0 0 0 12px var(--chassis-ring), 0 0 0 14px rgba(148, 163, 184, 0.28);
+    }
+
+    [data-device="tablet"][data-orientation="landscape"] .device-chassis {
+      width: 1024px;
+      height: 768px;
+      border-radius: 34px;
+      box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.42), 0 0 0 12px var(--chassis-ring), 0 0 0 14px rgba(148, 163, 184, 0.28);
+    }
+
+    [data-device="desktop"] .device-chassis {
+      width: 1280px;
+      height: 820px;
+      border-radius: 16px;
+      border: 1px solid var(--stage-border);
+      box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 430px) {
+      [data-device="ios"] .device-chassis,
+      [data-device="android"] .device-chassis {
+        width: 100%;
+        max-width: 390px;
+        height: 810px;
+      }
+    }
+
+    /* =========================================================================
+       4. PLATFORM-SPECIFIC TOP CHROME (iOS / ANDROID / TABLET / CHROME WEB)
+       ========================================================================= */
+    .platform-header {
+      display: none;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+
+    [data-device="ios"] .header-ios {
+      display: flex;
+      height: 46px;
+      padding: 10px 24px 4px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--bg-app);
+    }
+
+    .dynamic-island {
+      width: 114px;
+      height: 25px;
+      background-color: #050810;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+
+    .island-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #10B981;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    .island-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #CBD5E1;
+    }
+
+    [data-device="android"] .header-android {
+      display: flex;
+      height: 40px;
+      padding: 8px 20px 4px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--bg-app);
+      position: relative;
+    }
+
+    .punch-hole {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: #050810;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    [data-device="tablet"] .header-tablet {
+      display: flex;
+      height: 32px;
+      padding: 0 22px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      background-color: var(--bg-app);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    [data-device="desktop"] .header-chrome {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--browser-chrome);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .chrome-tab-strip {
+      height: 38px;
+      padding: 6px 14px 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 8px 10px 2px;
+    }
+
+    .win-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .chrome-tab {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 10px 10px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chrome-tab.active {
+      background-color: var(--browser-tab-active);
+      color: var(--text-primary);
+    }
+
+    .chrome-tab.inactive {
+      background-color: var(--browser-tab-inactive);
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+      border-radius: 8px;
+      height: 28px;
+    }
+
+    .chrome-toolbar {
+      height: 44px;
+      background-color: var(--browser-tab-active);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chrome-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .chrome-icon-btn:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    .chrome-omnibox {
+      flex: 1;
+      height: 30px;
+      border-radius: 999px;
+      background-color: var(--browser-omnibox);
+      border: 1px solid var(--border-subtle);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .chrome-bookmarks {
+      height: 28px;
+      background-color: var(--browser-tab-active);
+      border-top: 1px solid var(--border-subtle);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      overflow-x: auto;
+    }
+
+    .bookmark-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .bookmark-item:hover {
+      color: var(--primary);
+    }
+
+    /* =========================================================================
+       5. ADAPTIVE APP SHELL (SIDEBAR RAIL + VIEWPORT + LOGIN STATE)
+       ========================================================================= */
+    .app-shell {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .adaptive-sidebar {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-subtle);
+      padding: 14px 10px;
+      flex-shrink: 0;
+    }
+
+    [data-device="tablet"] .adaptive-sidebar {
+      display: flex;
+      width: 88px;
+      align-items: center;
+    }
+
+    [data-device="desktop"] .adaptive-sidebar {
+      display: flex;
+      width: 240px;
+    }
+
+    /* Hide sidebar and bottom nav cleanly when viewing Login screen */
+    .app-shell.is-auth-mode .adaptive-sidebar,
+    .app-shell.is-auth-mode .bottom-nav-mobile {
+      display: none !important;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    [data-device="tablet"] .sidebar-brand {
+      justify-content: center;
+      padding: 4px 0 12px;
+    }
+
+    [data-device="tablet"] .sidebar-brand-text,
+    [data-device="tablet"] .side-nav-label,
+    [data-device="tablet"] .sidebar-footer-card {
+      display: none;
+    }
+
+    .side-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .side-nav-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    [data-device="tablet"] .side-nav-btn {
+      flex-direction: column;
+      gap: 4px;
+      padding: 9px 4px;
+      font-size: 10px;
+    }
+
+    [data-device="tablet"] .side-nav-btn .rail-label {
+      display: block !important;
+    }
+
+    .rail-label {
+      display: none;
+    }
+
+    .side-nav-btn:hover {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .side-nav-btn.active {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .sidebar-footer-card {
+      padding: 11px;
+      border-radius: 15px;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-viewport {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      position: relative;
+    }
+
+    .app-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen-view {
+      display: none;
+      padding: 14px 18px 98px;
+    }
+
+    [data-device="tablet"] .screen-view,
+    [data-device="desktop"] .screen-view {
+      padding: 20px 24px 36px;
+    }
+
+    .screen-view.active {
+      display: block;
+    }
+
+    /* =========================================================================
+       6. SHARED UI UTILITIES
+       ========================================================================= */
+    .stack-16 > * + * { margin-top: 16px; }
+    .stack-12 > * + * { margin-top: 12px; }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .secondary-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .app-toast {
+      display: none;
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid rgba(99, 102, 241, 0.55);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      white-space: nowrap;
+    }
+
+    .app-toast.visible {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       7. SCREEN 1: LOGIN & OTP AUTHENTICATION
+       ========================================================================= */
+    .login-layout {
+      min-height: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    [data-device="tablet"][data-orientation="landscape"] .login-layout,
+    [data-device="desktop"] .login-layout {
+      grid-template-columns: 1.15fr 1fr;
+      max-width: 980px;
+      margin: 24px auto;
+      gap: 28px;
+    }
+
+    .login-hero-panel {
+      border-radius: 26px;
+      padding: 24px;
+      background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 60%, #0D9488 100%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .otp-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .otp-box {
+      width: 100%;
+      height: 48px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+    }
+
+    .otp-box:focus {
+      border-color: var(--primary);
+    }
+
+    .form-field {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-field:focus {
+      border-color: var(--primary);
+    }
+
+    /* =========================================================================
+       8. SCREEN 2: HOME DASHBOARD
+       ========================================================================= */
+    .home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .home-adaptive-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    [data-device="desktop"] .home-adaptive-grid {
+      grid-template-columns: 1.65fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .home-right-rail {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    [data-device="desktop"] .home-right-rail {
+      display: flex;
+    }
+
+    .hero-live-card {
+      border-radius: 24px;
+      padding: 20px;
+      background: linear-gradient(135deg, #4F46E5 0%, #6D28D9 60%, #7C3AED 100%);
+      color: #FFFFFF;
+      box-shadow: 0 14px 30px -8px rgba(79, 70, 229, 0.48);
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #E11D48;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .live-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      animation: pulseDot 1.2s infinite;
+    }
+
+    .courses-adaptive-list {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    [data-device="tablet"] .courses-adaptive-list,
+    [data-device="desktop"] .courses-adaptive-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow-x: visible;
+    }
+
+    .course-mini-card {
+      min-width: 230px;
+      padding: 14px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    [data-device="tablet"] .course-mini-card,
+    [data-device="desktop"] .course-mini-card {
+      min-width: 0;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    [data-device="tablet"] .bento-grid,
+    [data-device="desktop"] .bento-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .bento-tile {
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       9. SCREEN 3, 4 & 5: EXPLORE COURSES, CHECKOUT & MY PURCHASED COURSES
+       ========================================================================= */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    [data-device="tablet"] .catalog-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    [data-device="desktop"] .catalog-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .catalog-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .catalog-banner {
+      padding: 16px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    [data-device="tablet"] .checkout-grid,
+    [data-device="desktop"] .checkout-grid {
+      grid-template-columns: 1.25fr 1fr;
+      max-width: 960px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .pay-method-tile {
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .pay-method-tile.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    /* =========================================================================
+       9B. UPCOMING BATCH BANNERS, ADS & DEDICATED PAYMENT GATEWAY STYLES
+       ========================================================================= */
+    .upcoming-promo-banner {
+      border-radius: 22px;
+      padding: 16px 18px;
+      background: linear-gradient(125deg, #0F172A 0%, #1E1B4B 55%, #0F766E 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ad-spotlight-card {
+      border-radius: 20px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(79, 70, 229, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ad-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background-color: var(--accent-amber-soft);
+      color: var(--accent-amber-text);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .gateway-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    [data-device="tablet"] .gateway-layout,
+    [data-device="desktop"] .gateway-layout {
+      grid-template-columns: 1.35fr 1fr;
+      max-width: 1040px;
+      margin: 0 auto;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .gateway-method-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .gateway-method-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .gw-tab-btn {
+      padding: 10px 8px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+    }
+
+    .gw-tab-btn.active {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .gw-panel {
+      display: none;
+    }
+
+    .gw-panel.active {
+      display: block;
+    }
+
+    .virtual-card-preview {
+      border-radius: 18px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #1E293B 0%, #312E81 55%, #0F766E 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+      margin-bottom: 12px;
+    }
+
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .bank-option-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bank-option-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       10. SCREEN 6: COURSE INSIDE (CLASSES, RECORDED VIDEOS & PDF NOTES)
+       ========================================================================= */
+    .segmented-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 5px;
+      border-radius: 16px;
+    }
+
+    .seg-tab-btn {
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .seg-tab-btn.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .course-subview {
+      display: none;
+    }
+
+    .course-subview.active {
+      display: block;
+    }
+
+    .video-workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    [data-device="tablet"][data-orientation="landscape"] .video-workspace-grid,
+    [data-device="desktop"] .video-workspace-grid {
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .video-player-box {
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 30%, #1E293B 0%, #090D16 100%);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #FFFFFF;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 225px;
+    }
+
+    [data-device="desktop"] .video-player-box {
+      min-height: 310px;
+    }
+
+    .lecture-row {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 15px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .lecture-row.playing {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    [data-device="tablet"] .pdf-grid,
+    [data-device="desktop"] .pdf-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* =========================================================================
+       11. SCREEN 7, 8 & 9: LIVE ROOM, MOCK TESTS & ANALYTICS
+       ========================================================================= */
+    .live-adaptive-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    [data-device="tablet"][data-orientation="landscape"] .live-adaptive-layout,
+    [data-device="desktop"] .live-adaptive-layout {
+      grid-template-columns: 1.65fr 1fr;
+      gap: 18px;
+    }
+
+    .studio-stage {
+      position: relative;
+      height: 245px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 25%, #1E293B 0%, #090D16 100%);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      padding: 16px;
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    [data-device="desktop"] .studio-stage {
+      height: 410px;
+    }
+
+    .instructor-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #4F46E5, #0D9488);
+      border: 2px solid #2DD4BF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .eq-pill {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(9, 13, 22, 0.92);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: -10px;
+      height: 20px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #2DD4BF;
+      animation: eqAnim 0.7s ease-in-out infinite;
+    }
+
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+
+    .floating-emoji {
+      position: absolute;
+      bottom: 44px;
+      font-size: 24px;
+      pointer-events: none;
+      z-index: 20;
+      animation: floatUp 1.5s ease-out forwards;
+    }
+
+    .controls-dock {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .ctrl-btn {
+      padding: 10px 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ctrl-btn.is-on {
+      background-color: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .ctrl-btn.hand-raised {
+      background-color: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber-text);
+    }
+
+    .ctrl-btn.leave-btn {
+      background-color: #E11D48;
+      border-color: #E11D48;
+      color: #FFFFFF;
+    }
+
+    .chat-messages {
+      height: 135px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    [data-device="desktop"] .chat-messages {
+      height: 365px;
+    }
+
+    .chat-bubble {
+      font-size: 12px;
+      line-height: 1.4;
+      background-color: var(--bg-elevated);
+      padding: 8px 11px;
+      border-radius: 12px;
+    }
+
+    /* Modals (Quiz + PDF Reader + Enrollment Success) */
+    .modal-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.78);
+      z-index: 75;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88%;
+      overflow-y: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .quiz-opt-btn.correct {
+      background-color: var(--accent-teal-soft);
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.wrong {
+      background-color: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+      font-weight: 700;
+    }
+
+    /* Analytics Bars */
+    .analytics-adaptive-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    [data-device="tablet"] .analytics-adaptive-grid,
+    [data-device="desktop"] .analytics-adaptive-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .bars-container {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 110px;
+      padding-top: 14px;
+    }
+
+    .day-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .day-bar {
+      width: 100%;
+      border-radius: 8px 8px 4px 4px;
+      background-color: var(--primary-soft);
+    }
+
+    .day-col.selected .day-bar {
+      background-color: var(--primary);
+    }
+
+    .day-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       12. MOBILE BOTTOM NAVIGATION (5 TABS: HOME, COURSES, MY BATCH, TESTS, STATS)
+       ========================================================================= */
+    .bottom-nav-mobile {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    [data-device="ios"] .bottom-nav-mobile,
+    [data-device="android"] .bottom-nav-mobile {
+      display: grid;
+    }
+
+    [data-device="ios"] .bottom-nav-mobile {
+      height: 82px;
+      padding: 8px 6px 22px;
+    }
+
+    [data-device="android"] .bottom-nav-mobile {
+      height: 76px;
+      padding: 8px 6px 12px;
+    }
+
+    [data-device="ios"] .ios-home-bar {
+      display: block;
+    }
+
+    .ios-home-bar {
+      display: none;
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--text-primary);
+      opacity: 0.28;
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    [data-device="android"] .nav-item.active .nav-pill {
+      background-color: var(--primary-soft);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    @keyframes eqAnim {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.85); opacity: 1; }
+      100% { transform: translateY(-130px) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       TOP MULTI-DEVICE, 9-PAGE JUMP BAR & THEME SWITCHER
+       ========================================================================= -->
+  <header class="control-bar">
+    <div class="control-row-top">
+      <div class="brand-cluster">
+        <div class="brand-badge-icon">M</div>
+        <div>
+          <div class="brand-title">MehnatSe Student 2.0 — Complete Adaptive Flutter UI</div>
+          <div class="brand-sub">Auth • Courses Store • Checkout • Purchased Batches • Videos &amp; PDFs • LiveKit</div>
+        </div>
+      </div>
+
+      <div class="device-tabs" role="tablist">
+        <button class="device-tab-btn active" data-dev="ios" onclick="setDevice('ios')">
+          <span>iOS Mobile</span>
+        </button>
+        <button class="device-tab-btn" data-dev="android" onclick="setDevice('android')">
+          <span>Android Mobile</span>
+        </button>
+        <button class="device-tab-btn" data-dev="tablet" onclick="setDevice('tablet')">
+          <span>Tablet / iPad</span>
+        </button>
+        <button class="device-tab-btn" data-dev="desktop" onclick="setDevice('desktop')">
+          <span>Chrome / Laptop</span>
+        </button>
+      </div>
+
+      <div class="right-toggles">
+        <button id="orientationBtn" class="pill-action-btn" onclick="toggleOrientation()">
+          <span id="orientationText">Landscape</span>
+        </button>
+        <button class="pill-action-btn" onclick="toggleTheme()">
+          <span id="stageThemeIcon">🌙</span>
+          <span id="stageThemeText">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="control-row-bottom">
+      <div class="screen-jump-group">
+        <button class="jump-pill" data-jump="login" onclick="showScreen('login')">1. Login / OTP</button>
+        <button class="jump-pill active" data-jump="home" onclick="showScreen('home')">2. Home</button>
+        <button class="jump-pill" data-jump="courses" onclick="showScreen('courses')">3. Explore Courses</button>
+        <button class="jump-pill" data-jump="checkout" onclick="showScreen('checkout')">4. Course Purchase</button>
+        <button class="jump-pill" data-jump="payment-gateway" onclick="openPaymentGateway()">4b. Payment Gateway</button>
+        <button class="jump-pill" data-jump="my-courses" onclick="showScreen('my-courses')">5. Purchased Courses</button>
+        <button class="jump-pill" data-jump="course-detail" onclick="showScreen('course-detail')">6. Course Inside (Classes, Video &amp; PDF)</button>
+        <button class="jump-pill" data-jump="live-room" onclick="showScreen('live-room')">7. Live Class</button>
+        <button class="jump-pill" data-jump="tests" onclick="showScreen('tests')">8. Mock Tests</button>
+        <button class="jump-pill" data-jump="analytics" onclick="showScreen('analytics')">9. Analytics</button>
+      </div>
+      <div id="viewportSpecBadge" class="viewport-spec-badge">iPhone 15 Pro • 390 × 844 • Cupertino</div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       ADAPTIVE MULTI-DEVICE CHASSIS STAGE
+       ========================================================================= -->
+  <div class="stage-wrapper">
+    <div class="device-chassis">
+
+      <!-- iOS Status Bar -->
+      <div class="platform-header header-ios">
+        <span>9:41</span>
+        <div class="dynamic-island">
+          <span class="island-dot"></span>
+          <span class="island-tag">MEHNATSE</span>
+        </div>
+        <span>5G • 100%</span>
+      </div>
+
+      <!-- Android Status Bar -->
+      <div class="platform-header header-android">
+        <span>9:41</span>
+        <div class="punch-hole"></div>
+        <span>5G • 100%</span>
+      </div>
+
+      <!-- Tablet Status Bar -->
+      <div class="platform-header header-tablet">
+        <span>9:41 AM • Sun Dec 13</span>
+        <span style="color: var(--primary);">MehnatSe Tablet Adaptive View (NavigationRail)</span>
+        <span>Wi-Fi • 100%</span>
+      </div>
+
+      <!-- Chrome Laptop Browser Chrome -->
+      <div class="platform-header header-chrome">
+        <div class="chrome-tab-strip">
+          <div class="window-dots">
+            <span class="win-dot" style="background: #FF5F56;"></span>
+            <span class="win-dot" style="background: #FFBD2E;"></span>
+            <span class="win-dot" style="background: #27C93F;"></span>
+          </div>
+          <div class="chrome-tab active" onclick="showScreen('home')">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #4F46E5;"></span>
+            <span>MehnatSe Student 2.0 — Learning Portal</span>
+            <span style="opacity: 0.5; margin-left: 6px;">✕</span>
+          </div>
+          <div class="chrome-tab inactive" onclick="showScreen('course-detail')">
+            <span>Course Workspace: Videos &amp; PDFs</span>
+          </div>
+          <div class="chrome-tab inactive" onclick="showScreen('live-room')">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #E11D48;"></span>
+            <span>LiveKit Studio</span>
+          </div>
+        </div>
+
+        <div class="chrome-toolbar">
+          <div style="display: flex; gap: 6px;">
+            <button class="chrome-icon-btn" onclick="showScreen('home')">←</button>
+            <button class="chrome-icon-btn" onclick="showScreen('courses')">→</button>
+            <button class="chrome-icon-btn" onclick="triggerToast('🔄 Synced latest Flutter Web state')">↻</button>
+          </div>
+          <div class="chrome-omnibox">
+            <div style="display: flex; align-items: center; gap: 7px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span id="chromeUrlText" style="font-family: ui-monospace, monospace; font-size: 12px;">https://student.mehnatse.in/dashboard</span>
+            </div>
+            <span style="font-size: 11px; color: var(--text-muted);">☆</span>
+          </div>
+          <div style="width: 28px; height: 28px; border-radius: 50%; background: #4F46E5; color: #FFF; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;">AS</div>
+        </div>
+
+        <div class="chrome-bookmarks">
+          <button class="bookmark-item" onclick="showScreen('login')">🔐 Login / OTP</button>
+          <button class="bookmark-item" onclick="showScreen('home')">🏠 Dashboard</button>
+          <button class="bookmark-item" onclick="showScreen('courses')">🛒 Explore Courses</button>
+          <button class="bookmark-item" onclick="openPaymentGateway()">💳 Payment Gateway</button>
+          <button class="bookmark-item" onclick="showScreen('my-courses')">🎓 Purchased Courses</button>
+          <button class="bookmark-item" onclick="showScreen('course-detail')">🎬 Videos &amp; PDFs Inside</button>
+          <button class="bookmark-item" onclick="showScreen('live-room')">🔴 Live Class</button>
+          <button class="bookmark-item" onclick="showScreen('tests')">📝 Mock Tests</button>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           MAIN ADAPTIVE APP SHELL
+           ===================================================================== -->
+      <div id="appShell" class="app-shell">
+
+        <!-- Left Navigation Rail (Tablet) / Full Sidebar (Chrome Desktop) -->
+        <aside class="adaptive-sidebar">
+          <div style="width: 100%;">
+            <div class="sidebar-brand">
+              <div class="brand-badge-icon" style="width: 34px; height: 34px; font-size: 15px;">M</div>
+              <div class="sidebar-brand-text">
+                <div style="font-size: 14px; font-weight: 800;">MehnatSe</div>
+                <div style="font-size: 10px; font-weight: 700; color: var(--primary);">STUDENT 2.0</div>
+              </div>
+            </div>
+
+            <nav class="side-nav-list">
+              <button class="side-nav-btn active" data-nav="home" onclick="showScreen('home')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span class="side-nav-label">Home Dashboard</span>
+                <span class="rail-label">Home</span>
+              </button>
+
+              <button class="side-nav-btn" data-nav="courses" onclick="showScreen('courses')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span class="side-nav-label">Explore Courses</span>
+                <span class="rail-label">Store</span>
+              </button>
+
+              <button class="side-nav-btn" data-nav="my-courses" onclick="showScreen('my-courses')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span class="side-nav-label">My Purchased Courses</span>
+                <span class="rail-label">My Batch</span>
+              </button>
+
+              <button class="side-nav-btn" data-nav="live-room" onclick="showScreen('live-room')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <span class="side-nav-label">Live Classes</span>
+                <span class="rail-label">Live</span>
+              </button>
+
+              <button class="side-nav-btn" data-nav="tests" onclick="showScreen('tests')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span class="side-nav-label">Mock Tests</span>
+                <span class="rail-label">Tests</span>
+              </button>
+
+              <button class="side-nav-btn" data-nav="analytics" onclick="showScreen('analytics')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span class="side-nav-label">Analytics &amp; Profile</span>
+                <span class="rail-label">Stats</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="sidebar-footer-card">
+            <div style="font-size: 12px; font-weight: 700;">Aarav Sharma</div>
+            <div style="font-size: 10px; color: var(--text-secondary);">3 Active Batches • 🔥 14d Streak</div>
+            <button class="secondary-btn" style="width: 100%; padding: 7px;" onclick="showScreen('login')">Sign Out / Login View</button>
+          </div>
+        </aside>
+
+        <!-- Toast Banner -->
+        <div id="appToast" class="app-toast" role="status">
+          <span id="toastText">Notification</span>
+        </div>
+
+        <!-- Scrollable Multi-Screen Content -->
+        <main id="appViewport" class="app-viewport">
+
+          <!-- =================================================================
+               SCREEN 1: LOGIN & OTP AUTHENTICATION
+               ================================================================= -->
+          <section id="screen-login" class="screen-view">
+            <div class="login-layout">
+              <div class="login-hero-panel">
+                <div>
+                  <span style="font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.2);">MEHNATSE STUDENT 2.0</span>
+                  <h1 style="font-size: 24px; font-weight: 800; margin-top: 12px; line-height: 1.25;">Crack Competitive Exams with Live Mentorship</h1>
+                  <p style="font-size: 12px; color: rgba(255,255,255,0.9); margin-top: 8px; line-height: 1.5;">
+                    Interactive LiveKit classrooms, HD recorded lectures, downloadable PDF notes, and All-India mock test series in one unified app.
+                  </p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: rgba(15,23,42,0.25); padding: 12px; border-radius: 16px;">
+                  <div><div style="font-size: 16px; font-weight: 800;">50K+</div><div style="font-size: 10px; opacity: 0.85;">Students</div></div>
+                  <div><div style="font-size: 16px; font-weight: 800;">450+</div><div style="font-size: 10px; opacity: 0.85;">HD Videos</div></div>
+                  <div><div style="font-size: 16px; font-weight: 800;">4.9 ★</div><div style="font-size: 10px; opacity: 0.85;">App Rating</div></div>
+                </div>
+              </div>
+
+              <div class="card" style="padding: 20px;">
+                <div class="stack-16">
+                  <div>
+                    <h2 style="font-size: 19px; font-weight: 800;">Welcome Back, Student</h2>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-top: 2px;">Sign in to access your purchased batches &amp; live classes</p>
+                  </div>
+
+                  <div class="segmented-tabs" style="grid-template-columns: repeat(2, 1fr);">
+                    <button id="authTabOtp" class="seg-tab-btn active" onclick="switchAuthTab('otp')">Mobile OTP</button>
+                    <button id="authTabEmail" class="seg-tab-btn" onclick="switchAuthTab('email')">Email &amp; Password</button>
+                  </div>
+
+                  <!-- Mobile OTP Form -->
+                  <div id="authFormOtp" class="stack-12">
+                    <div>
+                      <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 5px;">Mobile Number (+91)</label>
+                      <div style="display: flex; gap: 8px;">
+                        <input class="form-field" style="width: 62px; text-align: center; font-weight: 700;" value="+91" readonly />
+                        <input id="loginPhoneInput" class="form-field" type="tel" value="98765 43210" placeholder="Enter 10-digit number" />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px;">
+                        <span style="font-weight: 700; color: var(--text-secondary);">4-Digit Verification OTP</span>
+                        <button style="background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer;" onclick="triggerToast('📩 New OTP 4829 sent via SMS!')">Resend OTP</button>
+                      </div>
+                      <div class="otp-row">
+                        <input class="otp-box" maxlength="1" value="4" />
+                        <input class="otp-box" maxlength="1" value="8" />
+                        <input class="otp-box" maxlength="1" value="2" />
+                        <input class="otp-box" maxlength="1" value="9" />
+                      </div>
+                    </div>
+
+                    <button class="primary-btn" onclick="completeLogin()">Verify OTP &amp; Continue →</button>
+                  </div>
+
+                  <!-- Email & Password Form -->
+                  <div id="authFormEmail" class="stack-12" style="display: none;">
+                    <div>
+                      <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 5px;">Student Email</label>
+                      <input class="form-field" type="email" value="aarav.sharma@mehnatse.in" />
+                    </div>
+                    <div>
+                      <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 5px;">Password</label>
+                      <input class="form-field" type="password" value="••••••••••••" />
+                    </div>
+                    <button class="primary-btn" onclick="completeLogin()">Sign In to Dashboard →</button>
+                  </div>
+
+                  <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+                    <button class="secondary-btn" style="width: 100%;" onclick="completeLogin()">⚡ One-Click Demo Student Login (Aarav Sharma)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SCREEN 2: HOME DASHBOARD
+               ================================================================= -->
+          <section id="screen-home" class="screen-view active">
+            <div class="stack-16">
+              <div class="home-header">
+                <div>
+                  <div style="font-size: 12px; color: var(--text-secondary);">Namaste, Aarav Sharma 👋</div>
+                  <h1 style="font-size: 20px; font-weight: 800; margin-top: 2px;">Ready to Master Today?</h1>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <button style="padding: 6px 11px; border-radius: 999px; background: var(--accent-amber-soft); border: 1px solid rgba(245,158,11,0.35); color: var(--accent-amber-text); font-size: 12px; font-weight: 800; cursor: pointer;" onclick="triggerToast('🔥 14-Day Study Streak Active!')">🔥 14d</button>
+                  <button class="icon-circle-btn" onclick="showScreen('login')" title="Login Screen">🔐</button>
+                </div>
+              </div>
+
+              <div class="home-adaptive-grid">
+                <div class="stack-16">
+                  <!-- Live Class Hero Card -->
+                  <div class="hero-live-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                      <span class="live-badge"><span class="live-pulse"></span> LIVE CLASS NOW</span>
+                      <span style="font-size: 11px; font-weight: 700; background: rgba(15,23,42,0.35); padding: 4px 10px; border-radius: 999px;">● 248 Watching</span>
+                    </div>
+                    <h2 style="font-size: 18px; font-weight: 800; line-height: 1.3;">Computer Architecture &amp; 3-Address Instructions</h2>
+                    <p style="font-size: 12px; opacity: 0.9; margin: 4px 0 14px;">Prof. R.K. Sharma • Computer Anudeshak Complete Batch</p>
+                    <button style="padding: 11px 18px; border-radius: 13px; border: none; background: #FFFFFF; color: #3730A3; font-size: 13px; font-weight: 800; cursor: pointer;" onclick="showScreen('live-room')">Join Live Classroom →</button>
+                  </div>
+
+                  <!-- Upcoming Course & Batch Promo Banner -->
+                  <div class="upcoming-promo-banner">
+                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;">
+                      <span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(20, 184, 166, 0.25); color: #5EEAD4; border: 1px solid rgba(94, 234, 212, 0.4);">UPCOMING BATCH • STARTS JAN 05, 2027</span>
+                      <span style="font-size: 11px; font-weight: 800; color: #FCD34D;">EARLY BIRD 40% OFF</span>
+                    </div>
+                    <div style="font-size: 16px; font-weight: 800; line-height: 1.3;">Full-Stack AI &amp; Cloud Engineering Cohort 2027</div>
+                    <p style="font-size: 11px; color: #CBD5E1; line-height: 1.45;">Live weekend studio mentorship, 160+ recorded modules, architectural PDF playbooks &amp; capstone cloud labs.</p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px;">
+                      <button style="padding: 9px 14px; border-radius: 12px; border: none; background: #4F46E5; color: #FFF; font-size: 12px; font-weight: 700; cursor: pointer;" onclick="startCheckout('fullstack2027')">Pre-Book Seat • ₹2,499 →</button>
+                      <button style="padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #FFF; font-size: 12px; font-weight: 600; cursor: pointer;" onclick="openCourseInside('fullstack2027', 'videos')">View Batch Syllabus</button>
+                    </div>
+                  </div>
+
+                  <!-- Sponsored / Featured Batch Ad Card -->
+                  <div class="ad-spotlight-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <span class="ad-pill">★ FEATURED AD • SCHOLARSHIP</span>
+                      <span style="font-size: 11px; font-weight: 700; color: var(--primary);">Up to 75% Merit Waiver</span>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                      <div style="max-width: 360px;">
+                        <div style="font-size: 14px; font-weight: 800;">Weekend Live Doubt &amp; All-India Test Series Batch</div>
+                        <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">24 weekly mock tests + live faculty doubt clinics + rank analytics.</div>
+                      </div>
+                      <button class="secondary-btn" style="background: var(--primary); color: #FFF; border-color: var(--primary);" onclick="openPaymentGateway('weekendTestBatch', 999)">Claim Offer ₹999</button>
+                    </div>
+                  </div>
+
+                  <!-- My Purchased Courses Quick Strip -->
+                  <div>
+                    <div class="section-row">
+                      <h3 class="section-title">My Purchased Courses</h3>
+                      <button class="section-link" onclick="showScreen('my-courses')">All Purchased →</button>
+                    </div>
+                    <div id="homePurchasedStrip" class="courses-adaptive-list"></div>
+                  </div>
+
+                  <!-- Quick Tools Bento Grid -->
+                  <div>
+                    <div class="section-row">
+                      <h3 class="section-title">Quick Learning Access</h3>
+                    </div>
+                    <div class="bento-grid">
+                      <button class="card bento-tile" onclick="openCourseInside('anudeshak', 'videos')">
+                        <div style="width: 36px; height: 36px; border-radius: 11px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800;">▶</div>
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">Recorded Videos</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">120+ HD Lectures</div>
+                        </div>
+                      </button>
+
+                      <button class="card bento-tile" onclick="openCourseInside('anudeshak', 'pdfs')">
+                        <div style="width: 36px; height: 36px; border-radius: 11px; background: var(--accent-teal-soft); color: var(--accent-teal); display: flex; align-items: center; justify-content: center; font-weight: 800;">📄</div>
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">PDF Study Notes</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">85 Class PDFs</div>
+                        </div>
+                      </button>
+
+                      <button class="card bento-tile" onclick="showScreen('courses')">
+                        <div style="width: 36px; height: 36px; border-radius: 11px; background: var(--accent-amber-soft); color: var(--accent-amber-text); display: flex; align-items: center; justify-content: center; font-weight: 800;">🛒</div>
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">Explore Batches</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">Enroll New Course</div>
+                        </div>
+                      </button>
+
+                      <button class="card bento-tile" onclick="showScreen('tests')">
+                        <div style="width: 36px; height: 36px; border-radius: 11px; background: var(--accent-rose-soft); color: var(--accent-rose); display: flex; align-items: center; justify-content: center; font-weight: 800;">⚡</div>
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">Mock Tests</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">Daily Rank Sprint</div>
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Rail on Laptop View -->
+                <div class="home-right-rail">
+                  <div class="card" style="padding: 16px;">
+                    <div class="section-row">
+                      <span class="section-title">Recommended New Batch</span>
+                      <span style="font-size: 11px; font-weight: 700; color: var(--accent-teal);">50% OFF</span>
+                    </div>
+                    <div style="font-size: 14px; font-weight: 800;">GATE CS &amp; IT 2027 Rankers Batch</div>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin: 4px 0 12px;">180+ Recorded Videos • 110 PDF Notes • Live Doubt Sessions</p>
+                    <button class="primary-btn" onclick="startCheckout('gate2027')">Enroll Now • ₹2,999 →</button>
+                  </div>
+
+                  <div class="card" style="padding: 16px;">
+                    <div class="section-title" style="margin-bottom: 10px;">Today's Live Class Schedule</div>
+                    <div class="stack-12">
+                      <div style="padding: 10px; border-radius: 12px; background: var(--bg-elevated); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                          <div style="font-size: 12px; font-weight: 700;">3-Address Instructions</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">Computer Anudeshak Batch</div>
+                        </div>
+                        <button style="padding: 5px 10px; border-radius: 8px; border: none; background: #E11D48; color: #FFF; font-size: 10px; font-weight: 800; cursor: pointer;" onclick="showScreen('live-room')">JOIN</button>
+                      </div>
+                      <div style="padding: 10px; border-radius: 12px; background: var(--bg-elevated); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                          <div style="font-size: 12px; font-weight: 700;">Dynamic Programming DP-2</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">08:30 PM • DSA Mastery</div>
+                        </div>
+                        <span style="font-size: 10px; font-weight: 700; color: var(--primary);">08:30 PM</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SCREEN 3: EXPLORE COURSES CATALOG
+               ================================================================= -->
+          <section id="screen-courses" class="screen-view">
+            <div class="stack-16">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+                <div>
+                  <h2 style="font-size: 20px; font-weight: 800;">Explore Courses &amp; Upcoming Batches</h2>
+                  <p style="font-size: 12px; color: var(--text-secondary);">Live classes + structured recorded videos + downloadable PDFs</p>
+                </div>
+                <button class="secondary-btn" onclick="showScreen('my-courses')">🎓 My Purchased (<span id="purchasedCountPill">3</span>)</button>
+              </div>
+
+              <!-- Upcoming Batch Promotional Banner on Explore Page -->
+              <div class="upcoming-promo-banner">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+                  <span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(245, 158, 11, 0.25); color: #FCD34D;">NEW BATCH ANNOUNCEMENT</span>
+                  <span style="font-size: 11px; font-weight: 700; color: #5EEAD4;">Admissions Open for Jan 2027</span>
+                </div>
+                <div style="font-size: 15px; font-weight: 800;">Full-Stack AI &amp; Cloud Engineering Cohort 2027 — Early Bird Offer</div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                  <span style="font-size: 11px; color: #CBD5E1;">Includes LiveKit Cohort Classes, HD Recordings, PDF Architecture Guides &amp; Mock Labs.</span>
+                  <button style="padding: 8px 14px; border-radius: 11px; border: none; background: #10B981; color: #052E16; font-size: 12px; font-weight: 800; cursor: pointer;" onclick="startCheckout('fullstack2027')">Enroll at ₹2,499 →</button>
+                </div>
+              </div>
+
+              <div class="filter-row">
+                <button class="filter-chip active" onclick="filterCatalog('all', this)">All Batches</button>
+                <button class="filter-chip" onclick="filterCatalog('cs', this)">Computer Science</button>
+                <button class="filter-chip" onclick="filterCatalog('aiml', this)">AI &amp; Data Science</button>
+                <button class="filter-chip" onclick="filterCatalog('govt', this)">Govt Exams</button>
+              </div>
+
+              <div id="catalogGrid" class="catalog-grid"></div>
+
+              <!-- Sponsored Batch Ad Strip at Bottom of Catalog -->
+              <div class="ad-spotlight-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="ad-pill">SPONSORED BATCH AD</span>
+                  <span style="font-size: 11px; font-weight: 700; color: var(--accent-teal);">Limited Early Seats</span>
+                </div>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                  <div>
+                    <div style="font-size: 14px; font-weight: 800;">Weekend Live Doubt &amp; Test Series Batch</div>
+                    <div style="font-size: 11px; color: var(--text-secondary);">Fast-track revision with weekly live mentor rooms &amp; PDF formula banks.</div>
+                  </div>
+                  <button class="primary-btn" style="width: auto; padding: 9px 16px;" onclick="openPaymentGateway('weekendTestBatch', 999)">Proceed to Gateway →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SCREEN 4: COURSE PURCHASE & CHECKOUT
+               ================================================================= -->
+                  <button class="primary-btn" onclick="openPaymentGateway()">Proceed to Payment Gateway →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SCREEN 4B: DEDICATED PAYMENT GATEWAY (UPI, CARD, NET BANKING, WALLET/EMI)
+               ================================================================= -->
+          <section id="screen-payment-gateway" class="screen-view">
+            <div class="stack-16">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <button class="icon-circle-btn" onclick="showScreen('checkout')">←</button>
+                  <div>
+                    <div style="font-size: 11px; font-weight: 800; color: var(--accent-teal);">MEHNATSE SECURE PAY • 256-BIT SSL</div>
+                    <h2 style="font-size: 19px; font-weight: 800;">Payment Gateway</h2>
+                  </div>
+                </div>
+                <span style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--accent-teal-soft); color: var(--accent-teal);">🛡 PCI-DSS Verified</span>
+              </div>
+
+              <div class="gateway-layout">
+                <!-- Left Column: Payment Method Selector & Forms -->
+                <div class="card" style="padding: 16px;">
+                  <div class="stack-16">
+                    <div>
+                      <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">Choose Payment Method</div>
+                      <div class="gateway-method-tabs">
+                        <button id="gwTabUpi" class="gw-tab-btn active" onclick="switchGatewayMethod('upi')">
+                          <span>⚡</span>
+                          <span>UPI / QR</span>
+                        </button>
+                        <button id="gwTabCard" class="gw-tab-btn" onclick="switchGatewayMethod('card')">
+                          <span>💳</span>
+                          <span>Card</span>
+                        </button>
+                        <button id="gwTabNetbanking" class="gw-tab-btn" onclick="switchGatewayMethod('netbanking')">
+                          <span>🏦</span>
+                          <span>Net Banking</span>
+                        </button>
+                        <button id="gwTabWallet" class="gw-tab-btn" onclick="switchGatewayMethod('wallet')">
+                          <span>👛</span>
+                          <span>Wallet / EMI</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- 1. UPI Panel -->
+                    <div id="gwPanelUpi" class="gw-panel active">
+                      <div class="stack-12">
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                          <button class="secondary-btn" onclick="setUpiPreset('aarav.sharma@okaxis')">GPay (@okaxis)</button>
+                          <button class="secondary-btn" onclick="setUpiPreset('aarav@ybl')">PhonePe (@ybl)</button>
+                          <button class="secondary-btn" onclick="setUpiPreset('aarav@paytm')">Paytm (@paytm)</button>
+                        </div>
+                        <div>
+                          <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 5px;">Enter UPI ID / VPA</label>
+                          <input id="gwUpiInput" class="form-field" value="aarav.sharma@okaxis" placeholder="yourname@upi" />
+                        </div>
+                        <div style="padding: 12px; border-radius: 14px; background: var(--bg-elevated); border: 1px dashed var(--border-strong); display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                          <div>
+                            <div style="font-size: 12px; font-weight: 700;">Scan Dynamic QR Code</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Auto-verifies payment in &lt; 3 seconds</div>
+                          </div>
+                          <div style="width: 52px; height: 52px; border-radius: 10px; background: #FFFFFF; color: #0F172A; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid var(--primary);">QR PAY</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 2. Credit / Debit Card Panel -->
+                    <div id="gwPanelCard" class="gw-panel">
+                      <div class="stack-12">
+                        <div class="virtual-card-preview">
+                          <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.85;">DEBIT / CREDIT CARD</span>
+                            <span id="cardBrandBadge" style="font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,0.18);">VISA / RUPAY</span>
+                          </div>
+                          <div id="cardPreviewNumber" style="font-family: ui-monospace, monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; margin: 10px 0;">4532 •••• •••• 8814</div>
+                          <div style="display: flex; justify-content: space-between; font-size: 11px;">
+                            <span id="cardPreviewHolder">AARAV SHARMA</span>
+                            <span id="cardPreviewExpiry">EXP 09/29</span>
+                          </div>
+                        </div>
+
+                        <div>
+                          <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 5px;">Card Number</label>
+                          <input id="gwCardNumber" class="form-field" value="4532 8910 2345 8814" maxlength="19" oninput="syncCardPreview()" />
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                          <div>
+                            <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 5px;">Expiry (MM/YY)</label>
+                            <input id="gwCardExpiry" class="form-field" value="09/29" maxlength="5" oninput="syncCardPreview()" />
+                          </div>
+                          <div>
+                            <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 5px;">CVV / CVC</label>
+                            <input id="gwCardCvv" class="form-field" type="password" value="742" maxlength="4" />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label style="font-size: 11px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 5px;">Cardholder Name</label>
+                          <input id="gwCardHolder" class="form-field" value="AARAV SHARMA" oninput="syncCardPreview()" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 3. Net Banking Panel -->
+                    <div id="gwPanelNetbanking" class="gw-panel">
+                      <div class="stack-12">
+                        <div style="font-size: 12px; font-weight: 700; color: var(--text-secondary);">Select Your Bank for Secure Net Banking Redirect:</div>
+                        <div class="bank-grid" id="netbankingGrid">
+                          <button type="button" class="bank-option-btn selected" onclick="selectBank(this, 'State Bank of India (SBI)')">
+                            <span>🏦 SBI</span><span>●</span>
+                          </button>
+                          <button type="button" class="bank-option-btn" onclick="selectBank(this, 'HDFC Bank NetBanking')">
+                            <span>🏛 HDFC Bank</span><span>○</span>
+                          </button>
+                          <button type="button" class="bank-option-btn" onclick="selectBank(this, 'ICICI Bank NetBanking')">
+                            <span>🏢 ICICI Bank</span><span>○</span>
+                          </button>
+                          <button type="button" class="bank-option-btn" onclick="selectBank(this, 'Axis Bank NetBanking')">
+                            <span>🏦 Axis Bank</span><span>○</span>
+                          </button>
+                          <button type="button" class="bank-option-btn" onclick="selectBank(this, 'Kotak Mahindra Bank')">
+                            <span>🏛 Kotak Bank</span><span>○</span>
+                          </button>
+                          <button type="button" class="bank-option-btn" onclick="selectBank(this, 'Punjab National Bank (PNB)')">
+                            <span>🏦 PNB</span><span>○</span>
+                          </button>
+                        </div>
+                        <div id="selectedBankNotice" style="font-size: 11px; font-weight: 600; color: var(--primary);">Selected Bank: State Bank of India (SBI)</div>
+                      </div>
+                    </div>
+
+                    <!-- 4. Wallets & EMI Panel -->
+                    <div id="gwPanelWallet" class="gw-panel">
+                      <div class="stack-12">
+                        <div class="pay-method-tile selected" onclick="selectPayMethod(this)">
+                          <div>
+                            <div style="font-size: 13px; font-weight: 700;">Paytm / Amazon Pay Wallet</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Instant 1-tap wallet checkout • Cashback eligible</div>
+                          </div>
+                          <span style="font-weight: 800; color: var(--primary);">●</span>
+                        </div>
+                        <div class="pay-method-tile" onclick="selectPayMethod(this)">
+                          <div>
+                            <div style="font-size: 13px; font-weight: 700;">3-Month No-Cost EMI</div>
+                            <div style="font-size: 11px; color: var(--text-secondary);">Zero extra interest on eligible cards</div>
+                          </div>
+                          <span style="color: var(--text-muted);">○</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Order Summary & Pay Action -->
+                <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px;">
+                  <div>
+                    <span style="font-size: 10px; font-weight: 800; color: var(--primary); text-transform: uppercase;">Order Summary</span>
+                    <div id="gwCourseName" style="font-size: 15px; font-weight: 800; margin-top: 4px;">GATE CS &amp; IT 2027 Rankers Complete Batch</div>
+                    <div id="gwCourseSub" style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">Student: Aarav Sharma (+91 98765 43210)</div>
+                  </div>
+
+                  <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px;" class="stack-12">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                      <span style="color: var(--text-secondary);">Course Price</span>
+                      <span id="gwSubtotal">₹2,999</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--accent-teal);">
+                      <span>Promo Discount</span>
+                      <span id="gwDiscount">- ₹300</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                      <span style="color: var(--text-secondary);">Gateway &amp; GST</span>
+                      <span style="color: var(--accent-teal); font-weight: 700;">FREE (₹0)</span>
+                    </div>
+                    <div style="border-top: 1px solid var(--border-subtle); padding-top: 10px; display: flex; justify-content: space-between; font-size: 17px; font-weight: 800;">
+                      <span>Amount to Pay</span>
+                      <span id="gwPayableAmount" style="color: var(--primary);">₹2,699</span>
+                    </div>
+                  </div>
+
+                  <div id="gwProcessingBanner" style="display: none; padding: 10px 12px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700;">
+                    ⏳ Authorizing payment securely with bank gateway...
+                  </div>
+
+                  <button id="gwPayNowBtn" class="primary-btn" onclick="processGatewayPayment()">Complete Secure Payment →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SCREEN 5: MY PURCHASED COURSES
+               ================================================================= -->
+          <section id="screen-my-courses" class="screen-view">
+            <div class="stack-16">
+              <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+                <div>
+                  <h2 style="font-size: 20px; font-weight: 800;">My Purchased Courses</h2>
+                  <p style="font-size: 12px; color: var(--text-secondary);">Tap any enrolled course to open its Classes, Recorded Videos &amp; PDFs</p>
+                </div>
+                <button class="primary-btn" style="width: auto;" onclick="showScreen('courses')">+ Enroll More Courses</button>
+              </div>
+
+              <div id="purchasedCoursesGrid" class="catalog-grid"></div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SCREEN 6: COURSE INSIDE (CLASSES, RECORDED VIDEOS & PDF NOTES)
+               ================================================================= -->
+          <section id="screen-course-detail" class="screen-view">
+            <div class="stack-16">
+              <!-- Top Bar with Course Switcher -->
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <button class="icon-circle-btn" onclick="showScreen('my-courses')">←</button>
+                  <div>
+                    <div style="font-size: 11px; font-weight: 700; color: var(--accent-teal);">ENROLLED COURSE WORKSPACE</div>
+                    <h2 id="insideCourseTitle" style="font-size: 17px; font-weight: 800;">Computer Anudeshak Complete Batch 2026</h2>
+                  </div>
+                </div>
+
+                <!-- Switch Between Purchased Courses Dynamically -->
+                <select id="courseSwitcherSelect" class="form-field" style="width: auto; max-width: 260px; font-weight: 700; font-size: 12px;" onchange="openCourseInside(this.value)"></select>
+              </div>
+
+              <!-- Course Progress Summary Card -->
+              <div class="card" style="padding: 14px 16px;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                  <span id="insideInstructorMeta" style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">Mentor: Prof. R.K. Sharma • Validity: Dec 2027</span>
+                  <span id="insideProgressText" style="font-size: 12px; font-weight: 800; color: var(--primary);">68% Completed (42/62 Lectures)</span>
+                </div>
+                <div class="progress-track">
+                  <div id="insideProgressBar" class="progress-fill" style="width: 68%; background: linear-gradient(90deg, #4F46E5, #0D9488);"></div>
+                </div>
+              </div>
+
+              <!-- 3 Inner Segmented Tabs: Live & Upcoming Classes | Recorded Videos | PDF Notes -->
+              <div class="segmented-tabs">
+                <button id="cTabClasses" class="seg-tab-btn" onclick="switchCourseInnerTab('classes')">🔴 Live &amp; Classes</button>
+                <button id="cTabVideos" class="seg-tab-btn active" onclick="switchCourseInnerTab('videos')">🎬 Recorded Videos</button>
+                <button id="cTabPdfs" class="seg-tab-btn" onclick="switchCourseInnerTab('pdfs')">📄 PDF Notes</button>
+              </div>
+
+              <!-- SUBVIEW A: CLASSES (LIVE + UPCOMING SCHEDULE) -->
+              <div id="subview-classes" class="course-subview">
+                <div id="insideClassesContainer" class="stack-12"></div>
+              </div>
+
+              <!-- SUBVIEW B: RECORDED VIDEOS (BUILT-IN VIDEO PLAYER + CHAPTER LIST) -->
+              <div id="subview-videos" class="course-subview active">
+                <div class="video-workspace-grid">
+                  <!-- Interactive Video Player Stage -->
+                  <div class="video-player-box">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                      <span style="font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(79,70,229,0.5); border: 1px solid rgba(129,140,248,0.5);">1080p HD • RECORDED</span>
+                      <button id="speedToggleBtn" style="padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #FFF; font-size: 11px; font-weight: 700; cursor: pointer;" onclick="cycleVideoSpeed()">Speed: 1.0x</button>
+                    </div>
+
+                    <div style="text-align: center; padding: 18px 8px;">
+                      <button id="videoPlayPauseBtn" style="width: 58px; height: 58px; border-radius: 50%; border: none; background: #4F46E5; color: #FFF; font-size: 20px; cursor: pointer; box-shadow: 0 0 28px rgba(79,70,229,0.7);" onclick="toggleVideoPlayback()">❚❚</button>
+                      <div id="playerActiveTitle" style="font-size: 14px; font-weight: 800; margin-top: 12px;">Lecture 01: C &amp; C++ Pointers, References &amp; Stack Frame</div>
+                      <div id="playerActiveSub" style="font-size: 11px; color: #94A3B8; margin-top: 3px;">Playing • Module 1 • Attached PDF Available</div>
+                    </div>
+
+                    <div>
+                      <div style="display: flex; justify-content: space-between; font-size: 10px; color: #CBD5E1; margin-bottom: 5px;">
+                        <span id="playerTimeElapsed">18:42</span>
+                        <span id="playerTimeTotal">46:15</span>
+                      </div>
+                      <div class="progress-track" style="height: 6px; background: rgba(255,255,255,0.2);">
+                        <div class="progress-fill" style="width: 42%; background: #2DD4BF;"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Recorded Video Lecture List -->
+                  <div class="stack-12">
+                    <div class="section-row" style="margin-bottom: 4px;">
+                      <span class="section-title">Course Recorded Lectures</span>
+                      <span id="videoCountBadge" style="font-size: 11px; font-weight: 700; color: var(--primary);">4 Lectures</span>
+                    </div>
+                    <div id="insideVideosList" class="stack-12"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SUBVIEW C: PDF STUDY NOTES -->
+              <div id="subview-pdfs" class="course-subview">
+                <div class="stack-12">
+                  <div class="section-row" style="margin-bottom: 2px;">
+                    <span class="section-title">Downloadable PDF Notes &amp; DPPs</span>
+                    <span id="pdfCountBadge" style="font-size: 11px; font-weight: 700; color: var(--accent-teal);">4 PDFs</span>
+                  </div>
+                  <div id="insidePdfsGrid" class="pdf-grid"></div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SCREEN 7: LIVE CLASS ROOM (LIVEKIT)
+               ================================================================= -->
+          <section id="screen-live-room" class="screen-view">
+            <div class="stack-12">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <button class="icon-circle-btn" onclick="showScreen('home')">←</button>
+                  <div>
+                    <div style="font-size: 15px; font-weight: 800;">Live Classroom (LiveKit)</div>
+                    <div style="font-size: 11px; color: var(--text-secondary);">Prof. R.K. Sharma • 248 Watching</div>
+                  </div>
+                </div>
+                <span style="padding: 4px 10px; border-radius: 999px; background: var(--accent-teal-soft); color: var(--accent-teal); font-size: 10px; font-weight: 800;">● HD • WebRTC</span>
+              </div>
+
+              <div class="live-adaptive-layout">
+                <div class="stack-12">
+                  <div id="studioStage" class="studio-stage">
+                    <div style="background: rgba(15,23,42,0.8); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;">
+                      <span style="font-family: ui-monospace, monospace; font-size: 11px; color: #5EEAD4;">3-Address Code: t1 = a + b * c</span>
+                      <span style="font-size: 10px; font-weight: 700; color: #94A3B8;">SLIDE 14/22</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                      <div class="instructor-avatar">RK</div>
+                      <div class="eq-pill">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                      </div>
+                      <div style="font-size: 13px; font-weight: 700; margin-top: 6px;">Prof. R.K. Sharma</div>
+                      <div style="font-size: 10px; color: #94A3B8;">Explaining TAC Register Allocation</div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                      <span style="font-size: 10px; color: #CBD5E1; background: rgba(15,23,42,0.7); padding: 4px 9px; border-radius: 999px;">React Live</span>
+                      <div style="display: flex; gap: 4px; background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px;">
+                        <button style="background:none;border:none;font-size:17px;cursor:pointer;" onclick="spawnEmoji('🔥')">🔥</button>
+                        <button style="background:none;border:none;font-size:17px;cursor:pointer;" onclick="spawnEmoji('👏')">👏</button>
+                        <button style="background:none;border:none;font-size:17px;cursor:pointer;" onclick="spawnEmoji('❤️')">❤️</button>
+                        <button style="background:none;border:none;font-size:17px;cursor:pointer;" onclick="spawnEmoji('💡')">💡</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="card controls-dock">
+                    <button id="micCtrlBtn" class="ctrl-btn" onclick="toggleMic()">
+                      <span>🎙️</span>
+                      <span id="micCtrlLabel">Muted</span>
+                    </button>
+                    <button id="camCtrlBtn" class="ctrl-btn" onclick="toggleCam()">
+                      <span>📹</span>
+                      <span id="camCtrlLabel">Cam Off</span>
+                    </button>
+                    <button id="handCtrlBtn" class="ctrl-btn" onclick="toggleHand()">
+                      <span>✋</span>
+                      <span id="handCtrlLabel">Raise Hand</span>
+                    </button>
+                    <button class="ctrl-btn leave-btn" onclick="showScreen('home')">
+                      <span>✕</span>
+                      <span>Leave</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="card" style="padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+                  <div style="display: flex; justify-content: space-between;">
+                    <span style="font-size: 13px; font-weight: 700;">Live Doubt Chat</span>
+                    <span style="font-size: 11px; font-weight: 600; color: var(--accent-teal);">248 Active</span>
+                  </div>
+
+                  <div id="chatMessages" class="chat-messages">
+                    <div class="chat-bubble"><strong style="color: var(--primary);">Ananya V:</strong> Sir, does multiplication precedence create t1 = b * c first?</div>
+                    <div class="chat-bubble"><strong style="color: var(--accent-teal);">TA Mentor:</strong> Yes! t1 = b * c is evaluated first, then t2 = a + t1.</div>
+                  </div>
+
+                  <form style="display: flex; gap: 8px;" onsubmit="sendLiveChat(event)">
+                    <input id="chatInput" class="form-field" style="padding: 9px 12px;" placeholder="Ask a doubt in live chat..." autocomplete="off" />
+                    <button type="submit" class="primary-btn" style="width: auto; padding: 0 15px;">Send</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SCREEN 8: MOCK TESTS
+               ================================================================= -->
+          <section id="screen-tests" class="screen-view">
+            <div class="stack-16">
+              <div>
+                <h2 style="font-size: 20px; font-weight: 800;">Practice &amp; Mock Tests</h2>
+                <p style="font-size: 12px; color: var(--text-secondary);">Timed tests with instant solutions and XP rewards</p>
+              </div>
+
+              <div class="catalog-grid">
+                <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+                  <div style="display: flex; justify-content: space-between;">
+                    <span style="font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: var(--primary-soft); color: var(--primary);">PROGRAMMING</span>
+                    <span style="font-size: 11px; font-weight: 700; color: var(--accent-amber-text);">⚡ +120 XP</span>
+                  </div>
+                  <div style="font-size: 15px; font-weight: 700;">C++ Pointers, Memory &amp; STL Mastery</div>
+                  <div style="font-size: 12px; color: var(--text-secondary);">📝 25 Qs • ⏱️ 30 Mins • 🎯 89% Avg</div>
+                  <button class="primary-btn" onclick="openQuizModal('C++ Pointers & STL Mastery')">Start Test →</button>
+                </div>
+
+                <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+                  <div style="display: flex; justify-content: space-between;">
+                    <span style="font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: var(--accent-teal-soft); color: var(--accent-teal);">AI &amp; ML</span>
+                    <span style="font-size: 11px; font-weight: 700; color: var(--accent-amber-text);">⚡ +180 XP</span>
+                  </div>
+                  <div style="font-size: 15px; font-weight: 700;">Neural Networks &amp; Transformers Sprint</div>
+                  <div style="font-size: 12px; color: var(--text-secondary);">📝 20 Qs • ⏱️ 25 Mins • 🎯 82% Avg</div>
+                  <button class="primary-btn" onclick="openQuizModal('Neural Networks & Transformers')">Start Test →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================================
+               SCREEN 9: ANALYTICS & PROFILE
+               ================================================================= -->
+          <section id="screen-analytics" class="screen-view">
+            <div class="analytics-adaptive-grid">
+              <div class="stack-16">
+                <div class="card" style="padding: 16px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 11px;">
+                      <div style="width: 46px; height: 46px; border-radius: 15px; background: linear-gradient(135deg, #4F46E5, #0D9488); color: #FFF; font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center;">AS</div>
+                      <div>
+                        <div style="font-size: 16px; font-weight: 800;">Aarav Sharma</div>
+                        <div style="font-size: 11px; color: var(--text-secondary);">Level 14 • 4,820 XP • 3 Active Batches</div>
+                      </div>
+                    </div>
+                    <span style="padding: 4px 10px; border-radius: 999px; background: var(--accent-amber-soft); color: var(--accent-amber-text); font-size: 11px; font-weight: 800;">🏆 #18</span>
+                  </div>
+                </div>
+
+                <div class="card" style="padding: 16px; display: flex; align-items: center; gap: 16px;">
+                  <div style="position: relative; width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="84" height="84" viewBox="0 0 36 36" style="transform: rotate(-90deg);">
+                      <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--bg-elevated)" stroke-width="3.6" />
+                      <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--accent-teal)" stroke-width="3.6" stroke-dasharray="84, 100" stroke-linecap="round" />
+                    </svg>
+                    <span style="position: absolute; font-size: 16px; font-weight: 800;">84%</span>
+                  </div>
+                  <div>
+                    <div style="font-size: 15px; font-weight: 800;">Overall Test Accuracy</div>
+                    <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;">1,240 Questions Solved • +5.2% vs Last Week</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stack-16">
+                <div class="card" style="padding: 16px;">
+                  <div class="section-row" style="margin-bottom: 4px;">
+                    <span class="section-title">Weekly Study Hours</span>
+                    <span id="selectedDayLabel" style="font-size: 12px; font-weight: 700; color: var(--primary);">Thu • 4.2 hrs</span>
+                  </div>
+                  <div class="bars-container" id="weeklyChart">
+                    <button class="day-col" onclick="selectStudyDay(this, 'Mon • 2.4 hrs')"><div class="day-bar" style="height: 44%;"></div><span class="day-lbl">Mon</span></button>
+                    <button class="day-col" onclick="selectStudyDay(this, 'Tue • 3.1 hrs')"><div class="day-bar" style="height: 58%;"></div><span class="day-lbl">Tue</span></button>
+                    <button class="day-col" onclick="selectStudyDay(this, 'Wed • 2.8 hrs')"><div class="day-bar" style="height: 52%;"></div><span class="day-lbl">Wed</span></button>
+                    <button class="day-col selected" onclick="selectStudyDay(this, 'Thu • 4.2 hrs')"><div class="day-bar" style="height: 82%;"></div><span class="day-lbl">Thu</span></button>
+                    <button class="day-col" onclick="selectStudyDay(this, 'Fri • 3.6 hrs')"><div class="day-bar" style="height: 68%;"></div><span class="day-lbl">Fri</span></button>
+                    <button class="day-col" onclick="selectStudyDay(this, 'Sat • 4.8 hrs')"><div class="day-bar" style="height: 94%;"></div><span class="day-lbl">Sat</span></button>
+                    <button class="day-col" onclick="selectStudyDay(this, 'Sun • 2.5 hrs')"><div class="day-bar" style="height: 48%;"></div><span class="day-lbl">Sun</span></button>
+                  </div>
+                </div>
+
+                <div class="card" style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;">
+                  <div>
+                    <div style="font-size: 13px; font-weight: 700;">Account &amp; Theme</div>
+                    <div style="font-size: 11px; color: var(--text-secondary);">Switch theme or return to Login screen</div>
+                  </div>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="secondary-btn" onclick="toggleTheme()">Theme</button>
+                    <button class="secondary-btn" onclick="showScreen('login')">Sign Out</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- ===================================================================
+             MODAL 1: PDF READER PREVIEW DRAWER
+             =================================================================== -->
+        <div id="pdfReaderModal" class="modal-overlay" role="dialog" aria-modal="true">
+          <div class="modal-sheet">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div>
+                <span style="font-size: 10px; font-weight: 800; color: var(--accent-teal); text-transform: uppercase;">PDF Study Notes Reader</span>
+                <h3 id="pdfModalTitle" style="font-size: 15px; font-weight: 800; margin-top: 2px;">Lecture 01: C &amp; C++ Pointers Handwritten Notes</h3>
+              </div>
+              <button class="icon-circle-btn" onclick="closeModal('pdfReaderModal')">✕</button>
+            </div>
+
+            <div id="pdfModalContent" style="padding: 14px; border-radius: 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); font-size: 12px; line-height: 1.6; color: var(--text-primary);"></div>
+
+            <div style="display: flex; gap: 8px;">
+              <button class="secondary-btn" style="flex: 1;" onclick="triggerToast('📥 PDF saved to Offline Downloads!')">⬇ Download PDF</button>
+              <button class="primary-btn" style="flex: 1;" onclick="closeModal('pdfReaderModal')">Done Reading</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             MODAL 2: COURSE PURCHASE SUCCESS CONFIRMATION
+             =================================================================== -->
+        <div id="purchaseSuccessModal" class="modal-overlay" role="dialog" aria-modal="true">
+          <div class="modal-sheet" style="text-align: center;">
+            <div style="font-size: 40px;">🎉</div>
+            <h3 style="font-size: 18px; font-weight: 800;">Course Unlocked Successfully!</h3>
+            <p id="purchasedSuccessText" style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;"></p>
+            <button id="goToPurchasedCourseBtn" class="primary-btn">Open Classes, Videos &amp; PDFs →</button>
+            <button class="secondary-btn" style="width: 100%;" onclick="closeModal('purchaseSuccessModal'); showScreen('my-courses');">View All Purchased Courses</button>
+          </div>
+        </div>
+
+        <!-- ===================================================================
+             MODAL 3: INTERACTIVE 3-QUESTION QUIZ
+             =================================================================== -->
+        <div id="quizModal" class="modal-overlay" role="dialog" aria-modal="true">
+          <div class="modal-sheet">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <div>
+                <div id="quizSubjectTitle" style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase;">Mock Test</div>
+                <div id="quizStepLabel" style="font-size: 15px; font-weight: 800; margin-top: 2px;">Question 1 of 3</div>
+              </div>
+              <button class="icon-circle-btn" onclick="closeModal('quizModal')">✕</button>
+            </div>
+
+            <div id="quizActiveView" class="stack-12">
+              <p id="quizPromptText" style="font-size: 13px; font-weight: 600; line-height: 1.45;"></p>
+              <div id="quizOptionsBox" class="stack-12"></div>
+              <div id="quizFeedbackBox" style="display: none; padding: 10px 12px; border-radius: 12px; background: var(--bg-elevated); font-size: 11px; line-height: 1.45; color: var(--text-secondary);"></div>
+              <button id="quizNextBtn" class="primary-btn" style="display: none;" onclick="advanceQuiz()">Next Question →</button>
+            </div>
+
+            <div id="quizScoreView" style="display: none; text-align: center; padding: 12px 0;">
+              <div style="font-size: 36px; margin-bottom: 8px;">🏆</div>
+              <div style="font-size: 18px; font-weight: 800;">Assessment Complete!</div>
+              <p id="quizFinalScoreText" style="font-size: 13px; color: var(--text-secondary); margin: 6px 0 16px;"></p>
+              <button class="primary-btn" onclick="closeModal('quizModal')">Back to Mock Tests</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Bottom Navigation Bar (5 Tabs) -->
+        <nav class="bottom-nav-mobile" aria-label="Mobile Navigation">
+          <button class="nav-item active" data-nav="home" onclick="showScreen('home')">
+            <span class="nav-pill">🏠</span>
+            <span>Home</span>
+          </button>
+
+          <button class="nav-item" data-nav="courses" onclick="showScreen('courses')">
+            <span class="nav-pill">🛒</span>
+            <span>Courses</span>
+          </button>
+
+          <button class="nav-item" data-nav="my-courses" onclick="showScreen('my-courses')">
+            <span class="nav-pill">🎓</span>
+            <span>My Batch</span>
+          </button>
+
+          <button class="nav-item" data-nav="tests" onclick="showScreen('tests')">
+            <span class="nav-pill">📝</span>
+            <span>Tests</span>
+          </button>
+
+          <button class="nav-item" data-nav="analytics" onclick="showScreen('analytics')">
+            <span class="nav-pill">📊</span>
+            <span>Stats</span>
+          </button>
+        </nav>
+
+        <div class="ios-home-bar" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. COURSE DATABASE (PURCHASED + CATALOG + VIDEOS + PDFS + CLASSES)
+       ========================================================================= */
+    var coursesData = {
+      anudeshak: {
+        id: 'anudeshak',
+        category: 'cs',
+        title: 'Computer Anudeshak Complete Batch 2026',
+        instructor: 'Prof. R.K. Sharma',
+        gradient: 'linear-gradient(135deg, #4F46E5, #7C3AED)',
+        mrp: 4999,
+        price: 2499,
+        purchased: true,
+        progress: 68,
+        validity: 'Valid till Dec 2027',
+        videoStats: '42 / 62 Videos',
+        pdfStats: '28 / 45 PDFs',
+        classes: [
+          { title: 'Computer Architecture & 3-Address Instructions', time: 'LIVE NOW • 248 Watching', status: 'live' },
+          { title: 'Operating System Deadlocks & Banker’s Algorithm', time: 'Tomorrow • 07:00 PM', status: 'upcoming' },
+          { title: 'DBMS Normalization (1NF to BCNF) Live Doubt Clinic', time: 'Wed, 16 Dec • 06:30 PM', status: 'upcoming' }
+        ],
+        videos: [
+          { title: 'Lec 01: C & C++ Pointers, Memory & Stack Frames', duration: '46:15', module: 'Module 1: Programming', watched: true },
+          { title: 'Lec 02: Dynamic Memory Allocation (malloc vs new)', duration: '52:10', module: 'Module 1: Programming', watched: true },
+          { title: 'Lec 03: CPU Instruction Pipeline & Hazards', duration: '41:30', module: 'Module 2: Architecture', watched: false },
+          { title: 'Lec 04: Cache Mapping Techniques (Direct & Set-Associative)', duration: '49:05', module: 'Module 2: Architecture', watched: false }
+        ],
+        pdfs: [
+          { title: 'Module 01: C/C++ Pointers Handwritten Class Notes', pages: '34 Pages', size: '4.2 MB', summary: 'Complete pointer arithmetic diagrams, call-by-reference stack traces, dangling pointer fixes, and 25 solved GATE/Anudeshak MCQs.' },
+          { title: 'Computer Architecture Formula & Register Cheat Sheet', pages: '18 Pages', size: '2.1 MB', summary: 'Quick revision sheet covering 0/1/2/3-address instruction formats, pipeline speedup equations, and cache hit-ratio numericals.' },
+          { title: 'Daily Practice Problem (DPP-04) with Step Solutions', pages: '22 Pages', size: '3.0 MB', summary: '50 curated objective questions on Memory Management & Paging with detailed step-by-step explanations.' }
+        ]
+      },
+      dsa: {
+        id: 'dsa',
+        category: 'cs',
+        title: 'DSA & System Design Placement Bootcamp',
+        instructor: 'Er. Vikramaditya Sen',
+        gradient: 'linear-gradient(135deg, #0D9488, #0284C7)',
+        mrp: 3999,
+        price: 1999,
+        purchased: true,
+        progress: 74,
+        validity: 'Valid till Nov 2027',
+        videoStats: '58 / 80 Videos',
+        pdfStats: '36 / 50 PDFs',
+        classes: [
+          { title: 'Dynamic Programming on Trees & Graphs', time: 'Today • 08:30 PM', status: 'upcoming' },
+          { title: 'Designing Scalable Rate Limiters & Load Balancers', time: 'Thu, 17 Dec • 08:00 PM', status: 'upcoming' }
+        ],
+        videos: [
+          { title: 'Lec 01: Recursion Tree & Master Theorem Complexity', duration: '38:40', module: 'Module 1: Foundations', watched: true },
+          { title: 'Lec 02: Binary Search on Answer Pattern (10 Problems)', duration: '55:20', module: 'Module 2: Searching', watched: true },
+          { title: 'Lec 03: Dijkstra, Bellman-Ford & Floyd-Warshall', duration: '61:15', module: 'Module 3: Graphs', watched: false }
+        ],
+        pdfs: [
+          { title: 'Top 75 Blind LeetCode Patterns Annotated PDF', pages: '64 Pages', size: '6.8 MB', summary: 'Sliding window, two pointers, monotonic stack, and graph BFS/DFS templates in C++ and Java.' },
+          { title: 'System Design High-Level Architecture Blueprints', pages: '29 Pages', size: '5.1 MB', summary: 'Consistent hashing, sharding, Redis caching strategies, and CAP theorem trade-offs.' }
+        ]
+      },
+      aiml: {
+        id: 'aiml',
+        category: 'aiml',
+        title: 'Python, Machine Learning & GenAI Masterclass',
+        instructor: 'Dr. Neha Kulkarni',
+        gradient: 'linear-gradient(135deg, #D97706, #E11D48)',
+        mrp: 4499,
+        price: 2199,
+        purchased: true,
+        progress: 45,
+        validity: 'Valid till Oct 2027',
+        videoStats: '27 / 60 Videos',
+        pdfStats: '19 / 40 PDFs',
+        classes: [
+          { title: 'Transformer Attention Mechanism & LLM Fine-Tuning', time: 'Fri, 18 Dec • 07:30 PM', status: 'upcoming' }
+        ],
+        videos: [
+          { title: 'Lec 01: NumPy Vectorization & Linear Algebra Intuition', duration: '44:00', module: 'Module 1: Math & Python', watched: true },
+          { title: 'Lec 02: Gradient Descent, Backprop & Optimizers', duration: '50:45', module: 'Module 2: Deep Learning', watched: false }
+        ],
+        pdfs: [
+          { title: 'Backpropagation Matrix Calculus Derivation Notes', pages: '21 Pages', size: '2.7 MB', summary: 'Step-by-step partial derivatives for loss functions, Adam optimizer update rules, and batch normalization.' }
+        ]
+      },
+      gate2027: {
+        id: 'gate2027',
+        category: 'cs',
+        title: 'GATE CS & IT 2027 Rankers Complete Batch',
+        instructor: 'Prof. R.K. Sharma & Team',
+        gradient: 'linear-gradient(135deg, #3730A3, #0D9488)',
+        mrp: 5999,
+        price: 2999,
+        purchased: false,
+        progress: 0,
+        validity: '18 Months Validity',
+        videoStats: '180+ HD Videos',
+        pdfStats: '110+ PDF Notes',
+        classes: [
+          { title: 'Orientation & Compiler Design Live Kickoff', time: 'Starts Tomorrow • 06:00 PM', status: 'upcoming' }
+        ],
+        videos: [
+          { title: 'Demo Lec 01: Theory of Computation — DFA & NFA Design', duration: '48:10', module: 'Module 1: TOC', watched: false },
+          { title: 'Demo Lec 02: Operating Systems Process Synchronization', duration: '53:25', module: 'Module 2: OS', watched: false }
+        ],
+        pdfs: [
+          { title: 'GATE CS 2027 Complete Syllabus & Weightage Guide PDF', pages: '26 Pages', size: '3.4 MB', summary: 'Last 15 years subject-wise marks distribution and high-yield topic roadmap.' }
+        ]
+      },
+      ssc2026: {
+        id: 'ssc2026',
+        category: 'govt',
+        title: 'SSC CGL & State Govt Complete Selection Batch',
+        instructor: 'Manish Tiwari & Faculty',
+        gradient: 'linear-gradient(135deg, #059669, #2563EB)',
+        mrp: 3499,
+        price: 1499,
+        purchased: false,
+        progress: 0,
+        validity: '12 Months Validity',
+        videoStats: '150+ HD Videos',
+        pdfStats: '95+ Bilingual PDFs',
+        classes: [
+          { title: 'Quantitative Aptitude — Percentage & Ratio Speed Tricks', time: 'Today • 09:00 PM', status: 'upcoming' }
+        ],
+        videos: [
+          { title: 'Demo Lec 01: Vedic Math & Calculation Speed Boosters', duration: '39:50', module: 'Module 1: Quant', watched: false }
+        ],
+        pdfs: [
+          { title: '500 Most Repeated Govt Exam GK & Current Affairs PDF', pages: '48 Pages', size: '4.9 MB', summary: 'Bilingual one-liners, static GK tables, and monthly quiz capsule.' }
+        ]
+      },
+      fullstack2027: {
+        id: 'fullstack2027',
+        category: 'aiml',
+        title: 'Full-Stack AI & Cloud Engineering Cohort 2027',
+        instructor: 'Siddharth Verma & Cloud Architects',
+        gradient: 'linear-gradient(135deg, #0F766E, #4F46E5)',
+        mrp: 4999,
+        price: 2499,
+        purchased: false,
+        progress: 0,
+        validity: 'Starts Jan 05, 2027 • 12 Months',
+        videoStats: '160+ Cohort Modules',
+        pdfStats: '90+ Cloud Playbook PDFs',
+        classes: [
+          { title: 'Cohort Kickoff: LLM Agents, RAG Pipelines & Kubernetes', time: 'Jan 05, 2027 • 07:00 PM', status: 'upcoming' }
+        ],
+        videos: [
+          { title: 'Preview 01: System Architecture for AI-Native SaaS Apps', duration: '44:20', module: 'Module 1: Architecture', watched: false }
+        ],
+        pdfs: [
+          { title: 'Full-Stack AI & Cloud Deployment Blueprint PDF', pages: '38 Pages', size: '5.4 MB', summary: 'Docker, CI/CD, vector database indexing, and production observability checklists.' }
+        ]
+      },
+      weekendTestBatch: {
+        id: 'weekendTestBatch',
+        category: 'cs',
+        title: 'Weekend Live Doubt & All-India Test Series Batch',
+        instructor: 'MehnatSe Mentorship & Test Panel',
+        gradient: 'linear-gradient(135deg, #B45309, #4F46E5)',
+        mrp: 1999,
+        price: 999,
+        purchased: false,
+        progress: 0,
+        validity: '6 Months Validity',
+        videoStats: '24 Live Doubt Sessions',
+        pdfStats: '24 Solution PDFs',
+        classes: [
+          { title: 'Sunday Live Rank Sprint & Error Analysis Clinic', time: 'Every Sunday • 11:00 AM', status: 'upcoming' }
+        ],
+        videos: [
+          { title: 'Sample Clinic 01: Speed & Accuracy Tactics for Timed Tests', duration: '35:15', module: 'Test Strategy', watched: false }
+        ],
+        pdfs: [
+          { title: 'All-India Mock Test Formula & Shortcut Compendium PDF', pages: '32 Pages', size: '3.1 MB', summary: 'High-frequency question patterns and time-saving elimination techniques.' }
+        ]
+      }
+    };
+
+    var activeCheckoutCourseId = 'gate2027';
+    var couponApplied = true;
+    var activeInsideCourseId = 'anudeshak';
+    var videoSpeeds = ['1.0x', '1.25x', '1.5x', '2.0x'];
+    var speedIdx = 0;
+    var isVideoPlaying = true;
+
+    /* =========================================================================
+       2. RENDER CATALOG, PURCHASED COURSES & COURSE INSIDE WORKSPACE
+       ========================================================================= */
+    function renderAllCourseViews() {
+      var keys = Object.keys(coursesData);
+      var purchasedList = [];
+      for (var i = 0; i < keys.length; i++) {
+        if (coursesData[keys[i]].purchased) purchasedList.push(coursesData[keys[i]]);
+      }
+
+      document.getElementById('purchasedCountPill').textContent = purchasedList.length;
+
+      // 1. Render Home Purchased Strip
+      var homeStrip = document.getElementById('homePurchasedStrip');
+      homeStrip.innerHTML = '';
+      for (var h = 0; h < purchasedList.length; h++) {
+        var hc = purchasedList[h];
+        var mini = document.createElement('div');
+        mini.className = 'card course-mini-card';
+        mini.innerHTML =
+          '<div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;background:var(--accent-teal-soft);color:var(--accent-teal);">ENROLLED</span>' +
+              '<span style="font-size:12px;font-weight:800;">' + hc.progress + '%</span>' +
+            '</div>' +
+            '<div style="font-size:14px;font-weight:700;margin-top:8px;">' + hc.title + '</div>' +
+            '<div style="font-size:11px;color:var(--text-secondary);margin-top:3px;">' + hc.videoStats + ' • ' + hc.pdfStats + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:' + hc.progress + '%;background:var(--primary);"></div></div>' +
+            '<button class="primary-btn" style="padding:8px 12px;font-size:12px;" onclick="openCourseInside(\'' + hc.id + '\', \'videos\')">Open Videos &amp; PDFs →</button>' +
+          '</div>';
+        homeStrip.appendChild(mini);
+      }
+
+      // 2. Render Explore Catalog Grid
+      var catGrid = document.getElementById('catalogGrid');
+      catGrid.innerHTML = '';
+      for (var c = 0; c < keys.length; c++) {
+        var item = coursesData[keys[c]];
+        var card = document.createElement('div');
+        card.className = 'card catalog-card catalog-item';
+        card.setAttribute('data-cat', item.category);
+
+        var actionHtml = item.purchased
+          ? '<button class="primary-btn" style="background:var(--accent-teal);" onclick="openCourseInside(\'' + item.id + '\', \'videos\')">✓ Enrolled — Open Course →</button>'
+          : '<div style="display:flex;gap:8px;">' +
+              '<button class="secondary-btn" style="flex:1;" onclick="openCourseInside(\'' + item.id + '\', \'videos\')">Demo Syllabus</button>' +
+              '<button class="primary-btn" style="flex:1.3;" onclick="startCheckout(\'' + item.id + '\')">Buy ₹' + item.price.toLocaleString('en-IN') + '</button>' +
+            '</div>';
+
+        card.innerHTML =
+          '<div>' +
+            '<div class="catalog-banner" style="background:' + item.gradient + ';">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                '<span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,0.35);">LIVE + RECORDED + PDF</span>' +
+                '<span style="font-size:11px;font-weight:800;">4.9 ★</span>' +
+              '</div>' +
+              '<div style="font-size:15px;font-weight:800;margin-top:10px;line-height:1.3;">' + item.title + '</div>' +
+            '</div>' +
+            '<div style="padding:14px 16px 8px;">' +
+              '<div style="font-size:12px;color:var(--text-secondary);">By <strong>' + item.instructor + '</strong></div>' +
+              '<div style="display:flex;gap:10px;font-size:11px;font-weight:600;color:var(--text-muted);margin-top:6px;">' +
+                '<span>🎬 ' + item.videoStats + '</span>' +
+                '<span>📄 ' + item.pdfStats + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="padding:8px 16px 16px;">' +
+            '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:10px;">' +
+              '<span style="font-size:18px;font-weight:800;color:var(--text-primary);">₹' + item.price.toLocaleString('en-IN') + '</span>' +
+              '<span style="font-size:12px;text-decoration:line-through;color:var(--text-muted);">₹' + item.mrp.toLocaleString('en-IN') + '</span>' +
+            '</div>' +
+            actionHtml +
+          '</div>';
+        catGrid.appendChild(card);
+      }
+
+      // 3. Render My Purchased Courses Grid
+      var myGrid = document.getElementById('purchasedCoursesGrid');
+      myGrid.innerHTML = '';
+      for (var m = 0; m < purchasedList.length; m++) {
+        var pc = purchasedList[m];
+        var pCard = document.createElement('div');
+        pCard.className = 'card catalog-card';
+        pCard.innerHTML =
+          '<div>' +
+            '<div class="catalog-banner" style="background:' + pc.gradient + ';">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                '<span style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:#10B981;color:#FFF;">✓ ENROLLED</span>' +
+                '<span style="font-size:11px;font-weight:700;">' + pc.validity + '</span>' +
+              '</div>' +
+              '<div style="font-size:15px;font-weight:800;margin-top:10px;">' + pc.title + '</div>' +
+            '</div>' +
+            '<div style="padding:14px 16px;">' +
+              '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:6px;">' +
+                '<span>Course Completion</span><span>' + pc.progress + '%</span>' +
+              '</div>' +
+              '<div class="progress-track" style="margin-bottom:12px;"><div class="progress-fill" style="width:' + pc.progress + '%;background:var(--primary);"></div></div>' +
+              '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;">' +
+                '<button class="secondary-btn" style="padding:7px 4px;font-size:11px;" onclick="openCourseInside(\'' + pc.id + '\', \'classes\')">🔴 Classes</button>' +
+                '<button class="secondary-btn" style="padding:7px 4px;font-size:11px;" onclick="openCourseInside(\'' + pc.id + '\', \'videos\')">🎬 Videos</button>' +
+                '<button class="secondary-btn" style="padding:7px 4px;font-size:11px;" onclick="openCourseInside(\'' + pc.id + '\', \'pdfs\')">📄 PDFs</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="padding:0 16px 16px;">' +
+            '<button class="primary-btn" onclick="openCourseInside(\'' + pc.id + '\', \'videos\')">Open Course Content →</button>' +
+          '</div>';
+        myGrid.appendChild(pCard);
+      }
+
+      // 4. Populate Course Inside Switcher Dropdown
+      var selectEl = document.getElementById('courseSwitcherSelect');
+      selectEl.innerHTML = '';
+      for (var s = 0; s < keys.length; s++) {
+        var opt = document.createElement('option');
+        opt.value = keys[s];
+        opt.textContent = (coursesData[keys[s]].purchased ? '✓ ' : 'Demo: ') + coursesData[keys[s]].title;
+        selectEl.appendChild(opt);
+      }
+      selectEl.value = activeInsideCourseId;
+    }
+
+    function filterCatalog(cat, btn) {
+      var chips = document.querySelectorAll('#screen-courses .filter-chip');
+      for (var i = 0; i < chips.length; i++) chips[i].classList.remove('active');
+      btn.classList.add('active');
+
+      var cards = document.querySelectorAll('.catalog-item');
+      for (var j = 0; j < cards.length; j++) {
+        var c = cards[j].getAttribute('data-cat');
+        cards[j].style.display = (cat === 'all' || c === cat) ? 'flex' : 'none';
+      }
+    }
+
+    /* =========================================================================
+       3. COURSE PURCHASE & CHECKOUT LOGIC
+       ========================================================================= */
+    function startCheckout(courseId) {
+      activeCheckoutCourseId = courseId;
+      var course = coursesData[courseId];
+      document.getElementById('checkoutCourseTitle').textContent = course.title;
+      document.getElementById('checkoutCourseMeta').textContent =
+        course.instructor + ' • ' + course.videoStats + ' • ' + course.pdfStats + ' • Live Classes';
+      updateCheckoutBill();
+      showScreen('checkout');
+    }
+
+    function applyCheckoutCoupon() {
+      var code = document.getElementById('couponInput').value.trim().toUpperCase();
+      couponApplied = code.length > 0;
+      document.getElementById('couponStatusMsg').textContent = couponApplied
+        ? '✅ Coupon ' + code + ' applied! Extra ₹300 discount unlocked.'
+        : 'Enter MEHNAT300 to get ₹300 off.';
+      updateCheckoutBill();
+    }
+
+    function updateCheckoutBill() {
+      var course = coursesData[activeCheckoutCourseId];
+      var discount = couponApplied ? 300 : 0;
+      var total = Math.max(499, course.price - discount);
+      document.getElementById('billMrp').textContent = '₹' + course.mrp.toLocaleString('en-IN');
+      document.getElementById('billOffer').textContent = '₹' + course.price.toLocaleString('en-IN');
+      document.getElementById('billCoupon').textContent = '- ₹' + discount;
+      document.getElementById('billTotal').textContent = '₹' + total.toLocaleString('en-IN');
+    }
+
+    function selectPayMethod(tile) {
+      var all = document.querySelectorAll('.pay-method-tile');
+      for (var i = 0; i < all.length; i++) {
+        all[i].classList.remove('selected');
+        all[i].lastElementChild.textContent = '○';
+        all[i].lastElementChild.style.color = 'var(--text-muted)';
+      }
+      tile.classList.add('selected');
+      tile.lastElementChild.textContent = '●';
+      tile.lastElementChild.style.color = 'var(--primary)';
+    }
+
+    function completeCoursePurchase() {
+      openPaymentGateway();
+    }
+
+    var selectedGatewayMethod = 'upi';
+    var selectedBankName = 'State Bank of India (SBI)';
+
+    function openPaymentGateway(courseId, customPrice) {
+      if (courseId && coursesData[courseId]) {
+        activeCheckoutCourseId = courseId;
+      }
+      var course = coursesData[activeCheckoutCourseId];
+      var basePrice = (typeof customPrice === 'number') ? customPrice : course.price;
+      var discount = couponApplied ? Math.min(300, Math.floor(basePrice * 0.1)) : 0;
+      var finalAmount = Math.max(299, basePrice - discount);
+
+      document.getElementById('gwCourseName').textContent = course.title;
+      document.getElementById('gwCourseSub').textContent = 'Instructor: ' + course.instructor + ' • ' + course.validity;
+      document.getElementById('gwSubtotal').textContent = '₹' + basePrice.toLocaleString('en-IN');
+      document.getElementById('gwDiscount').textContent = '- ₹' + discount.toLocaleString('en-IN');
+      document.getElementById('gwPayableAmount').textContent = '₹' + finalAmount.toLocaleString('en-IN');
+      document.getElementById('gwProcessingBanner').style.display = 'none';
+      document.getElementById('gwPayNowBtn').disabled = false;
+      document.getElementById('gwPayNowBtn').textContent = 'Pay ₹' + finalAmount.toLocaleString('en-IN') + ' Securely →';
+      syncCardPreview();
+      showScreen('payment-gateway');
+    }
+
+    function switchGatewayMethod(method) {
+      selectedGatewayMethod = method;
+      var map = {
+        upi: { tab: 'gwTabUpi', panel: 'gwPanelUpi' },
+        card: { tab: 'gwTabCard', panel: 'gwPanelCard' },
+        netbanking: { tab: 'gwTabNetbanking', panel: 'gwPanelNetbanking' },
+        wallet: { tab: 'gwTabWallet', panel: 'gwPanelWallet' }
+      };
+      var keys = Object.keys(map);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        document.getElementById(map[k].tab).classList.toggle('active', k === method);
+        document.getElementById(map[k].panel).classList.toggle('active', k === method);
+      }
+    }
+
+    function setUpiPreset(vpa) {
+      document.getElementById('gwUpiInput').value = vpa;
+      triggerToast('⚡ Selected UPI ID: ' + vpa);
+    }
+
+    function syncCardPreview() {
+      var rawNum = (document.getElementById('gwCardNumber').value || '4532 8910 2345 8814').trim();
+      var holder = (document.getElementById('gwCardHolder').value || 'AARAV SHARMA').toUpperCase();
+      var expiry = (document.getElementById('gwCardExpiry').value || '09/29').trim();
+
+      document.getElementById('cardPreviewNumber').textContent = rawNum || '•••• •••• •••• ••••';
+      document.getElementById('cardPreviewHolder').textContent = holder || 'STUDENT NAME';
+      document.getElementById('cardPreviewExpiry').textContent = 'EXP ' + (expiry || 'MM/YY');
+
+      var badge = document.getElementById('cardBrandBadge');
+      if (rawNum.indexOf('5') === 0 || rawNum.indexOf('2') === 0) {
+        badge.textContent = 'MASTERCARD';
+      } else if (rawNum.indexOf('6') === 0) {
+        badge.textContent = 'RUPAY';
+      } else {
+        badge.textContent = 'VISA';
+      }
+    }
+
+    function selectBank(btn, bankLabel) {
+      selectedBankName = bankLabel;
+      var btns = document.querySelectorAll('#netbankingGrid .bank-option-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('selected');
+        btns[i].lastElementChild.textContent = '○';
+      }
+      btn.classList.add('selected');
+      btn.lastElementChild.textContent = '●';
+      document.getElementById('selectedBankNotice').textContent = 'Selected Bank: ' + bankLabel;
+    }
+
+    function processGatewayPayment() {
+      var banner = document.getElementById('gwProcessingBanner');
+      var payBtn = document.getElementById('gwPayNowBtn');
+      payBtn.disabled = true;
+      banner.style.display = 'block';
+
+      if (selectedGatewayMethod === 'netbanking') {
+        banner.textContent = '🏦 Connecting to ' + selectedBankName + ' secure portal...';
+      } else if (selectedGatewayMethod === 'card') {
+        banner.textContent = '💳 Verifying card & 3D-Secure OTP authorization...';
+      } else if (selectedGatewayMethod === 'wallet') {
+        banner.textContent = '👛 Authorizing wallet / EMI transaction...';
+      } else {
+        banner.textContent = '⚡ Waiting for UPI collect approval (' + document.getElementById('gwUpiInput').value + ')...';
+      }
+
+      setTimeout(function () {
+        var course = coursesData[activeCheckoutCourseId];
+        course.purchased = true;
+        course.progress = 10;
+        renderAllCourseViews();
+        banner.style.display = 'none';
+        payBtn.disabled = false;
+
+        document.getElementById('purchasedSuccessText').textContent =
+          'Payment confirmed via ' + selectedGatewayMethod.toUpperCase() + '! "' + course.title + '" is now unlocked in your Purchased Courses.';
+        document.getElementById('goToPurchasedCourseBtn').onclick = function () {
+          closeModal('purchaseSuccessModal');
+          openCourseInside(course.id, 'videos');
+        };
+        document.getElementById('purchaseSuccessModal').classList.add('open');
+      }, 650);
+    }
+
+    /* =========================================================================
+       4. COURSE INSIDE WORKSPACE (CLASSES, RECORDED VIDEOS & PDF READER)
+       ========================================================================= */
+    function openCourseInside(courseId, innerTab) {
+      activeInsideCourseId = courseId;
+      var course = coursesData[courseId];
+
+      document.getElementById('courseSwitcherSelect').value = courseId;
+      document.getElementById('insideCourseTitle').textContent = course.title;
+      document.getElementById('insideInstructorMeta').textContent =
+        'Mentor: ' + course.instructor + ' • ' + course.validity;
+      document.getElementById('insideProgressText').textContent =
+        course.progress + '% Completed (' + course.videoStats + ')';
+      document.getElementById('insideProgressBar').style.width = course.progress + '%';
+
+      // Render Classes Tab
+      var classesBox = document.getElementById('insideClassesContainer');
+      classesBox.innerHTML = '';
+      for (var i = 0; i < course.classes.length; i++) {
+        var cls = course.classes[i];
+        var isLive = cls.status === 'live';
+        var row = document.createElement('div');
+        row.className = 'card';
+        row.style.padding = '14px 16px';
+        row.style.display = 'flex';
+        row.style.justifyContent = 'space-between';
+        row.style.alignItems = 'center';
+        row.style.gap = '10px';
+        row.innerHTML =
+          '<div>' +
+            '<span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;background:' + (isLive ? 'var(--accent-rose-soft)' : 'var(--primary-soft)') + ';color:' + (isLive ? 'var(--accent-rose)' : 'var(--primary)') + ';">' + cls.time + '</span>' +
+            '<div style="font-size:14px;font-weight:700;margin-top:6px;">' + cls.title + '</div>' +
+          '</div>' +
+          (isLive
+            ? '<button class="primary-btn" style="width:auto;background:#E11D48;" onclick="showScreen(\'live-room\')">Join Live →</button>'
+            : '<button class="secondary-btn" onclick="triggerToast(\'🔔 Reminder set for this class!\')">🔔 Remind Me</button>');
+        classesBox.appendChild(row);
+      }
+
+      // Render Recorded Videos Tab
+      var videosBox = document.getElementById('insideVideosList');
+      videosBox.innerHTML = '';
+      document.getElementById('videoCountBadge').textContent = course.videos.length + ' Lectures';
+
+      for (var v = 0; v < course.videos.length; v++) {
+        (function (idx) {
+          var vid = course.videos[idx];
+          var vBtn = document.createElement('button');
+          vBtn.className = 'lecture-row' + (idx === 0 ? ' playing' : '');
+          vBtn.innerHTML =
+            '<div style="display:flex;align-items:center;gap:10px;">' +
+              '<div style="width:32px;height:32px;border-radius:10px;background:var(--primary-soft);color:var(--primary);font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">▶</div>' +
+              '<div>' +
+                '<div style="font-size:12px;font-weight:700;">' + vid.title + '</div>' +
+                '<div style="font-size:11px;color:var(--text-secondary);">' + vid.module + ' • ' + vid.duration + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span style="font-size:11px;font-weight:800;color:' + (vid.watched ? 'var(--accent-teal)' : 'var(--text-muted)') + ';">' + (vid.watched ? '✓ Watched' : 'Play') + '</span>';
+
+          vBtn.onclick = function () {
+            var allRows = videosBox.querySelectorAll('.lecture-row');
+            for (var r = 0; r < allRows.length; r++) allRows[r].classList.remove('playing');
+            vBtn.classList.add('playing');
+            document.getElementById('playerActiveTitle').textContent = vid.title;
+            document.getElementById('playerActiveSub').textContent = 'Playing • ' + vid.module;
+            document.getElementById('playerTimeTotal').textContent = vid.duration;
+            triggerToast('🎬 Playing: ' + vid.title);
+          };
+          videosBox.appendChild(vBtn);
+        })(v);
+      }
+
+      if (course.videos.length > 0) {
+        document.getElementById('playerActiveTitle').textContent = course.videos[0].title;
+        document.getElementById('playerActiveSub').textContent = 'Playing • ' + course.videos[0].module;
+        document.getElementById('playerTimeTotal').textContent = course.videos[0].duration;
+      }
+
+      // Render PDF Study Notes Tab
+      var pdfGrid = document.getElementById('insidePdfsGrid');
+      pdfGrid.innerHTML = '';
+      document.getElementById('pdfCountBadge').textContent = course.pdfs.length + ' PDFs';
+
+      for (var p = 0; p < course.pdfs.length; p++) {
+        (function (pdfItem) {
+          var pCard = document.createElement('div');
+          pCard.className = 'card';
+          pCard.style.padding = '14px 16px';
+          pCard.style.display = 'flex';
+          pCard.style.flexDirection = 'column';
+          pCard.style.justifyContent = 'space-between';
+          pCard.style.gap = '10px';
+          pCard.innerHTML =
+            '<div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                '<span style="font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;background:var(--accent-rose-soft);color:var(--accent-rose);">PDF NOTES</span>' +
+                '<span style="font-size:11px;color:var(--text-muted);">' + pdfItem.pages + ' • ' + pdfItem.size + '</span>' +
+              '</div>' +
+              '<div style="font-size:14px;font-weight:700;margin-top:8px;">' + pdfItem.title + '</div>' +
+              '<p style="font-size:11px;color:var(--text-secondary);margin-top:4px;line-height:1.45;">' + pdfItem.summary + '</p>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;">' +
+              '<button class="primary-btn" style="flex:1;padding:9px;" onclick="openPdfReader(\'' + pdfItem.title.replace(/'/g, "\\'") + '\', \'' + pdfItem.summary.replace(/'/g, "\\'") + '\')">👁 Preview PDF</button>' +
+              '<button class="secondary-btn" onclick="triggerToast(\'📥 Downloaded: ' + pdfItem.title.replace(/'/g, "\\'") + '\')">⬇</button>' +
+            '</div>';
+          pdfGrid.appendChild(pCard);
+        })(course.pdfs[p]);
+      }
+
+      showScreen('course-detail');
+      if (innerTab) switchCourseInnerTab(innerTab);
+    }
+
+    function switchCourseInnerTab(tabName) {
+      document.getElementById('cTabClasses').classList.toggle('active', tabName === 'classes');
+      document.getElementById('cTabVideos').classList.toggle('active', tabName === 'videos');
+      document.getElementById('cTabPdfs').classList.toggle('active', tabName === 'pdfs');
+
+      document.getElementById('subview-classes').classList.toggle('active', tabName === 'classes');
+      document.getElementById('subview-videos').classList.toggle('active', tabName === 'videos');
+      document.getElementById('subview-pdfs').classList.toggle('active', tabName === 'pdfs');
+    }
+
+    function toggleVideoPlayback() {
+      isVideoPlaying = !isVideoPlaying;
+      document.getElementById('videoPlayPauseBtn').textContent = isVideoPlaying ? '❚❚' : '▶';
+    }
+
+    function cycleVideoSpeed() {
+      speedIdx = (speedIdx + 1) % videoSpeeds.length;
+      document.getElementById('speedToggleBtn').textContent = 'Speed: ' + videoSpeeds[speedIdx];
+    }
+
+    function openPdfReader(title, summary) {
+      document.getElementById('pdfModalTitle').textContent = title;
+      document.getElementById('pdfModalContent').innerHTML =
+        '<strong>Page 1 — Key Concepts &amp; Summary:</strong><br/>' + summary +
+        '<br/><br/><strong>Page 2 — Important Exam Formula Box:</strong><br/>' +
+        '• Time Complexity Analysis &amp; Space Optimization Rules<br/>' +
+        '• Memory Address Calculation: Base + (Index × Element_Size)<br/>' +
+        '• Solved Previous Year Questions (2022–2026) included in full download.';
+      document.getElementById('pdfReaderModal').classList.add('open');
+    }
+
+    /* =========================================================================
+       5. AUTH, NAVIGATION, DEVICE SWITCHER & INTERACTIVE WIDGETS
+       ========================================================================= */
+    function switchAuthTab(mode) {
+      document.getElementById('authTabOtp').classList.toggle('active', mode === 'otp');
+      document.getElementById('authTabEmail').classList.toggle('active', mode === 'email');
+      document.getElementById('authFormOtp').style.display = mode === 'otp' ? 'block' : 'none';
+      document.getElementById('authFormEmail').style.display = mode === 'email' ? 'block' : 'none';
+    }
+
+    function completeLogin() {
+      triggerToast('✅ Welcome back, Aarav Sharma!');
+      showScreen('home');
+    }
+
+    var deviceLabels = {
+      ios: 'iPhone 15 Pro • 390 × 844 • Cupertino Adaptive',
+      android: 'Pixel 8 Pro • 390 × 844 • Material 3 Pill Nav',
+      tablet: 'iPad Air / Galaxy Tab • 820 × 1024 • NavigationRail',
+      desktop: 'Chrome Laptop Browser • 1280 × 820 • Responsive Web'
+    };
+
+    function setDevice(deviceId) {
+      document.documentElement.setAttribute('data-device', deviceId);
+      var tabs = document.querySelectorAll('.device-tab-btn');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].classList.toggle('active', tabs[i].getAttribute('data-dev') === deviceId);
+      }
+      updateSpecBadge();
+    }
+
+    function toggleOrientation() {
+      var htmlEl = document.documentElement;
+      var curr = htmlEl.getAttribute('data-orientation') || 'portrait';
+      var next = curr === 'portrait' ? 'landscape' : 'portrait';
+      htmlEl.setAttribute('data-orientation', next);
+      document.getElementById('orientationText').textContent = next === 'portrait' ? 'Landscape' : 'Portrait';
+      updateSpecBadge();
+    }
+
+    function updateSpecBadge() {
+      var dev = document.documentElement.getAttribute('data-device') || 'ios';
+      var orient = document.documentElement.getAttribute('data-orientation') || 'portrait';
+      var badge = document.getElementById('viewportSpecBadge');
+      if (dev === 'tablet') {
+        badge.textContent = orient === 'portrait'
+          ? 'iPad / Tab • 820 × 1024 Portrait • NavigationRail'
+          : 'iPad / Tab • 1024 × 768 Landscape • Split Workspace';
+      } else {
+        badge.textContent = deviceLabels[dev];
+      }
+    }
+
+    var screenUrls = {
+      login: 'https://student.mehnatse.in/auth/login',
+      home: 'https://student.mehnatse.in/dashboard',
+      courses: 'https://student.mehnatse.in/courses/explore',
+      checkout: 'https://student.mehnatse.in/checkout/enroll',
+      'payment-gateway': 'https://student.mehnatse.in/pay/gateway-secure',
+      'my-courses': 'https://student.mehnatse.in/student/purchased-courses',
+      'course-detail': 'https://student.mehnatse.in/course/workspace/videos-pdfs',
+      'live-room': 'https://student.mehnatse.in/classroom/livekit-hd',
+      tests: 'https://student.mehnatse.in/assessments/mock-tests',
+      analytics: 'https://student.mehnatse.in/student/analytics'
+    };
+
+    function showScreen(screenId) {
+      var screens = document.querySelectorAll('.screen-view');
+      for (var i = 0; i < screens.length; i++) {
+        screens[i].classList.toggle('active', screens[i].id === 'screen-' + screenId);
+      }
+
+      var shell = document.getElementById('appShell');
+      shell.classList.toggle('is-auth-mode', screenId === 'login');
+
+      var viewport = document.getElementById('appViewport');
+      if (viewport) viewport.scrollTop = 0;
+
+      var activeNavTarget = (screenId === 'course-detail')
+        ? 'my-courses'
+        : ((screenId === 'checkout' || screenId === 'payment-gateway') ? 'courses' : screenId);
+      var navItems = document.querySelectorAll('[data-nav]');
+      for (var j = 0; j < navItems.length; j++) {
+        navItems[j].classList.toggle('active', navItems[j].getAttribute('data-nav') === activeNavTarget);
+      }
+
+      var jumpPills = document.querySelectorAll('.jump-pill');
+      for (var k = 0; k < jumpPills.length; k++) {
+        jumpPills[k].classList.toggle('active', jumpPills[k].getAttribute('data-jump') === screenId);
+      }
+
+      var urlEl = document.getElementById('chromeUrlText');
+      if (urlEl && screenUrls[screenId]) {
+        urlEl.textContent = screenUrls[screenId];
+      }
+    }
+
+    function toggleTheme() {
+      var htmlEl = document.documentElement;
+      var nextTheme = (htmlEl.getAttribute('data-theme') || 'light') === 'light' ? 'dark' : 'light';
+      htmlEl.setAttribute('data-theme', nextTheme);
+      document.getElementById('stageThemeIcon').textContent = nextTheme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('stageThemeText').textContent = nextTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    var toastTimer = null;
+    function triggerToast(message) {
+      var toast = document.getElementById('appToast');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('visible');
+      }, 2400);
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    /* LiveKit Controls */
+    var micEnabled = false, camEnabled = false, handRaised = false;
+    function spawnEmoji(emoji) {
+      var stage = document.getElementById('studioStage');
+      var el = document.createElement('span');
+      el.className = 'floating-emoji';
+      el.textContent = emoji;
+      el.style.right = (24 + Math.floor(Math.random() * 90)) + 'px';
+      stage.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1550);
+    }
+    function toggleMic() {
+      micEnabled = !micEnabled;
+      document.getElementById('micCtrlBtn').classList.toggle('is-on', micEnabled);
+      document.getElementById('micCtrlLabel').textContent = micEnabled ? 'Mic Live' : 'Muted';
+    }
+    function toggleCam() {
+      camEnabled = !camEnabled;
+      document.getElementById('camCtrlBtn').classList.toggle('is-on', camEnabled);
+      document.getElementById('camCtrlLabel').textContent = camEnabled ? 'Cam On' : 'Cam Off';
+    }
+    function toggleHand() {
+      handRaised = !handRaised;
+      document.getElementById('handCtrlBtn').classList.toggle('hand-raised', handRaised);
+      document.getElementById('handCtrlLabel').textContent = handRaised ? 'Raised!' : 'Raise Hand';
+      if (handRaised) spawnEmoji('✋');
+    }
+    function sendLiveChat(event) {
+      event.preventDefault();
+      var input = document.getElementById('chatInput');
+      var text = input.value.trim();
+      if (!text) return;
+      var list = document.getElementById('chatMessages');
+      var bubble = document.createElement('div');
+      bubble.className = 'chat-bubble';
+      bubble.innerHTML = '<strong style="color: var(--primary);">You:</strong> ';
+      var span = document.createElement('span');
+      span.textContent = text;
+      bubble.appendChild(span);
+      list.appendChild(bubble);
+      list.scrollTop = list.scrollHeight;
+      input.value = '';
+    }
+
+    /* Quiz Logic */
+    var quizBank = [
+      {
+        q: 'In 3-Address Code generation for "x = a + b * c", which instruction is emitted first?',
+        options: ['t1 = a + b', 't1 = b * c', 'x = a + c'],
+        correct: 1,
+        explanation: 'Multiplication has higher precedence than addition, so t1 = b * c executes first.'
+      },
+      {
+        q: 'Which C++ smart pointer guarantees exclusive ownership with zero reference-counting overhead?',
+        options: ['std::shared_ptr', 'std::unique_ptr', 'std::weak_ptr'],
+        correct: 1,
+        explanation: 'std::unique_ptr enforces single ownership and cleans up automatically.'
+      },
+      {
+        q: 'What is the time complexity of Scaled Dot-Product Self-Attention for sequence length N?',
+        options: ['O(N)', 'O(N log N)', 'O(N²)'],
+        correct: 2,
+        explanation: 'Pairwise dot products across N tokens take O(N²) time.'
+      }
+    ];
+    var currentQ = 0, quizScore = 0, questionAnswered = false;
+    function openQuizModal(title) {
+      currentQ = 0; quizScore = 0;
+      document.getElementById('quizSubjectTitle').textContent = title;
+      document.getElementById('quizActiveView').style.display = 'block';
+      document.getElementById('quizScoreView').style.display = 'none';
+      document.getElementById('quizModal').classList.add('open');
+      renderQuizStep();
+    }
+    function renderQuizStep() {
+      questionAnswered = false;
+      var item = quizBank[currentQ];
+      document.getElementById('quizStepLabel').textContent = 'Question ' + (currentQ + 1) + ' of ' + quizBank.length;
+      document.getElementById('quizPromptText').textContent = item.q;
+      document.getElementById('quizFeedbackBox').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+      var box = document.getElementById('quizOptionsBox');
+      box.innerHTML = '';
+      for (var i = 0; i < item.options.length; i++) {
+        (function (idx) {
+          var btn = document.createElement('button');
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = String.fromCharCode(65 + idx) + '. ' + item.options[idx];
+          btn.onclick = function () { selectQuizOption(idx, btn); };
+          box.appendChild(btn);
+        })(i);
+      }
+    }
+    function selectQuizOption(idx, clickedBtn) {
+      if (questionAnswered) return;
+      questionAnswered = true;
+      var item = quizBank[currentQ];
+      var allBtns = document.querySelectorAll('#quizOptionsBox .quiz-opt-btn');
+      allBtns[item.correct].classList.add('correct');
+      var fb = document.getElementById('quizFeedbackBox');
+      if (idx === item.correct) { quizScore++; fb.textContent = '✅ Correct! ' + item.explanation; }
+      else { clickedBtn.classList.add('wrong'); fb.textContent = '❌ Incorrect. ' + item.explanation; }
+      fb.style.display = 'block';
+      document.getElementById('quizNextBtn').style.display = 'block';
+    }
+    function advanceQuiz() {
+      if (currentQ < quizBank.length - 1) { currentQ++; renderQuizStep(); }
+      else {
+        document.getElementById('quizActiveView').style.display = 'none';
+        document.getElementById('quizScoreView').style.display = 'block';
+        document.getElementById('quizFinalScoreText').textContent = 'Score: ' + quizScore + ' / ' + quizBank.length + ' • +' + (quizScore * 40) + ' XP';
+      }
+    }
+
+    function selectStudyDay(colBtn, labelText) {
+      document.getElementById('selectedDayLabel').textContent = labelText;
+      var cols = document.querySelectorAll('#weeklyChart .day-col');
+      for (var i = 0; i < cols.length; i++) cols[i].classList.remove('selected');
+      colBtn.classList.add('selected');
+    }
+
+    // Initialize dynamic course views on load
+    renderAllCourseViews();
+    openCourseInside('anudeshak', 'videos');
+    showScreen('home');
+  </script>
+</body>
+</html>
