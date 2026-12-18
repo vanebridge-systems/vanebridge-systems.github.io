@@ -98,8 +98,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 12px 14px 28px;
-      gap: 14px;
+      padding: 14px 16px 32px;
+      gap: 16px;
       overflow-x: hidden;
     }
 
@@ -116,11 +116,11 @@
       background-color: var(--stage-card);
       border: 1px solid var(--stage-border);
       border-radius: 20px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       z-index: 100;
     }
 
@@ -129,19 +129,20 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
+      min-width: 0;
     }
 
     .brand-badge-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #4F46E5, #7C3AED);
       color: #FFFFFF;
       font-weight: 800;
@@ -150,18 +151,21 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.30);
     }
 
     .brand-title {
       font-size: 15px;
       font-weight: 800;
       color: var(--text-primary);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
     }
 
     .brand-sub {
       font-size: 11px;
       color: var(--text-muted);
+      margin-top: 1px;
     }
 
     .device-tabs {
@@ -179,7 +183,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 10px;
       border: none;
       background: transparent;
@@ -187,6 +191,12 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .device-tab-btn:hover:not(.active) {
+      color: var(--text-primary);
+      background-color: var(--primary-soft);
     }
 
     .device-tab-btn.active {
@@ -200,6 +210,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .pill-action-btn {
@@ -215,6 +226,11 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .pill-action-btn:hover {
+      border-color: var(--primary);
     }
 
     #orientationBtn {
@@ -230,19 +246,21 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
+      gap: 10px;
+      padding-top: 10px;
       border-top: 1px solid var(--border-subtle);
     }
 
     .screen-jump-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
+      flex: 1;
+      min-width: 240px;
     }
 
     .jump-pill {
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 9px;
       border: 1px solid var(--border-subtle);
       background-color: var(--bg-elevated);
@@ -250,6 +268,13 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .jump-pill:hover:not(.active) {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
 
     .jump-pill.active {
@@ -264,9 +289,10 @@
       font-weight: 600;
       color: var(--text-muted);
       background-color: var(--bg-elevated);
-      padding: 5px 10px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: 9px;
       border: 1px solid var(--border-subtle);
+      white-space: nowrap;
     }
 
     /* =========================================================================
@@ -274,11 +300,13 @@
        ========================================================================= */
     .stage-wrapper {
       width: 100%;
+      max-width: 1360px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       overflow-x: auto;
-      padding: 4px 0 16px;
+      padding: 16px 16px 28px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .device-chassis {
@@ -290,6 +318,7 @@
       position: relative;
       transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
       flex-shrink: 0;
+      margin: 0 auto;
     }
 
     [data-device="ios"] .device-chassis {
@@ -334,6 +363,9 @@
         width: 100%;
         max-width: 390px;
         height: 810px;
+      }
+      .stage-wrapper {
+        padding: 12px 6px 24px;
       }
     }
 
@@ -551,6 +583,7 @@
       display: flex;
       overflow: hidden;
       position: relative;
+      min-height: 0;
     }
 
     .adaptive-sidebar {
@@ -665,6 +698,7 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
       position: relative;
+      min-width: 0;
     }
 
     .app-viewport::-webkit-scrollbar {
@@ -748,6 +782,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      transition: background-color 0.15s ease;
     }
 
     .primary-btn:hover {
@@ -1059,6 +1094,7 @@
       max-width: 960px;
       margin: 0 auto;
       gap: 20px;
+      align-items: start;
     }
 
     .pay-method-tile {
@@ -1070,6 +1106,7 @@
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
     .pay-method-tile.selected {
@@ -1565,21 +1602,15 @@
     .bottom-nav-mobile {
       display: none;
       position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 30;
-      min-height: 68px;
-      padding: 7px 8px;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      align-items: center;
-      gap: 4px;
-      background: var(--bg-glass);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, .16);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      grid-template-columns: repeat(5, 1fr);
     }
 
     [data-device="ios"] .bottom-nav-mobile,
@@ -1588,126 +1619,63 @@
     }
 
     [data-device="ios"] .bottom-nav-mobile {
-      bottom: 12px;
-      padding-bottom: 8px;
+      height: 82px;
+      padding: 8px 6px 22px;
     }
 
     [data-device="android"] .bottom-nav-mobile {
-      bottom: 10px;
+      height: 76px;
+      padding: 8px 6px 12px;
     }
 
-    [data-device="ios"] .ios-home-bar { display: block; }
+    [data-device="ios"] .ios-home-bar {
+      display: block;
+    }
 
     .ios-home-bar {
       display: none;
       position: absolute;
-      bottom: 5px;
+      bottom: 7px;
       left: 50%;
       transform: translateX(-50%);
-      width: 104px;
-      height: 4px;
+      width: 134px;
+      height: 5px;
       border-radius: 999px;
-      background: var(--text-primary);
-      opacity: .24;
+      background-color: var(--text-primary);
+      opacity: 0.28;
       z-index: 35;
       pointer-events: none;
     }
 
     .nav-item {
-      min-width: 0;
-      min-height: 52px;
-      padding: 5px 2px;
-      border: 0;
-      border-radius: 15px;
-      background: transparent;
-      color: var(--text-muted);
+      background: none;
+      border: none;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
+      color: var(--text-muted);
       font-size: 10px;
-      line-height: 1.1;
-      font-weight: 650;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color .18s ease, color .18s ease, transform .18s ease;
-    }
-
-    .nav-item svg {
-      width: 20px;
-      height: 20px;
-      display: block;
-      flex: 0 0 auto;
-      stroke: currentColor;
     }
 
     .nav-pill {
-      width: 42px;
-      height: 27px;
+      padding: 4px 12px;
       border-radius: 999px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background-color .18s ease, width .18s ease;
     }
 
     .nav-item.active {
       color: var(--primary);
-      font-weight: 800;
+      font-weight: 700;
     }
 
-    .nav-item.active .nav-pill {
-      width: 48px;
-      background: var(--primary-soft);
-    }
-
-    .nav-item:focus-visible,
-    .side-nav-btn:focus-visible {
-      outline: 2px solid var(--primary);
-      outline-offset: 2px;
-    }
-
-    .side-nav-list { gap: 7px; }
-
-    .side-nav-btn {
-      min-height: 46px;
-      border-radius: 14px;
-      transition: background-color .18s ease, color .18s ease;
-    }
-
-    [data-device="desktop"] .side-nav-btn.active {
-      box-shadow: inset 3px 0 0 var(--primary);
-    }
-
-    [data-device="tablet"] .side-nav-btn.active {
-      background: var(--primary-soft);
-    }
-
-    @media (max-width: 430px) {
-      .bottom-nav-mobile {
-        left: 8px;
-        right: 8px;
-        gap: 1px;
-        padding-inline: 5px;
-      }
-      .nav-item { font-size: 9px; }
-      .nav-pill { width: 38px; }
-      .nav-item.active .nav-pill { width: 43px; }
-    }
-
-    /* Keep the mobile navigation constrained to the handset even if an outer
-       preview/iframe changes the containing block used for absolute layout. */
-    [data-device="ios"] .bottom-nav-mobile,
-    [data-device="android"] .bottom-nav-mobile {
-      left: 50%;
-      right: auto;
-      width: min(366px, calc(100% - 24px));
-      max-width: calc(100% - 24px);
-      transform: translateX(-50%);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .nav-item, .nav-pill, .side-nav-btn { transition: none; }
+    [data-device="android"] .nav-item.active .nav-pill {
+      background-color: var(--primary-soft);
     }
 
     @keyframes pulseDot {
@@ -1724,6 +1692,18 @@
       0% { transform: translateY(0) scale(0.85); opacity: 1; }
       100% { transform: translateY(-130px) scale(1.3); opacity: 0; }
     }
+  
+    /* Keep the mobile navigation constrained to the handset even if an outer
+       preview/iframe changes the containing block used for absolute layout. */
+    [data-device="ios"] .bottom-nav-mobile,
+    [data-device="android"] .bottom-nav-mobile {
+      left: 50%;
+      right: auto;
+      width: min(366px, calc(100% - 24px));
+      max-width: calc(100% - 24px);
+      transform: translateX(-50%);
+    }
+
   </style>
 </head>
 <body>
@@ -2212,6 +2192,101 @@
           <!-- =================================================================
                SCREEN 4: COURSE PURCHASE & CHECKOUT
                ================================================================= -->
+          <section id="screen-checkout" class="screen-view">
+            <div class="stack-16">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <button class="icon-circle-btn" onclick="showScreen('courses')">←</button>
+                  <div>
+                    <h2 style="font-size: 19px; font-weight: 800;">Course Purchase &amp; Checkout</h2>
+                    <p style="font-size: 12px; color: var(--text-secondary);">Apply coupon, choose payment preference &amp; confirm enrollment</p>
+                  </div>
+                </div>
+                <span style="font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary);">🔒 Safe &amp; Instant Unlock</span>
+              </div>
+
+              <div class="checkout-grid">
+                <!-- Left Column: Selected Course, Coupon & Payment Preview -->
+                <div class="card" style="padding: 18px;">
+                  <div class="stack-16">
+                    <div style="padding: 14px; border-radius: 16px; background: var(--bg-elevated); border: 1px solid var(--border-subtle);">
+                      <span style="font-size: 10px; font-weight: 800; color: var(--accent-teal); letter-spacing: 0.05em;">SELECTED BATCH</span>
+                      <div id="checkoutCourseTitle" style="font-size: 16px; font-weight: 800; margin-top: 4px; color: var(--text-primary);">GATE CS &amp; IT 2027 Rankers Complete Batch</div>
+                      <div id="checkoutCourseMeta" style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Prof. R.K. Sharma &amp; Team • 180+ HD Videos • 110+ PDF Notes • Live Classes</div>
+                    </div>
+
+                    <!-- Coupon Input Row -->
+                    <div>
+                      <label style="font-size: 12px; font-weight: 700; color: var(--text-primary); display: block; margin-bottom: 6px;">Have a Coupon Code?</label>
+                      <div style="display: flex; gap: 8px;">
+                        <input id="couponInput" class="form-field" value="MEHNAT300" placeholder="Enter coupon (e.g. MEHNAT300)" style="font-weight: 700; text-transform: uppercase;" />
+                        <button type="button" class="secondary-btn" style="padding: 0 18px; border-color: var(--primary); color: var(--primary);" onclick="applyCheckoutCoupon()">Apply</button>
+                      </div>
+                      <div id="couponStatusMsg" style="font-size: 11px; font-weight: 600; color: var(--accent-teal); margin-top: 6px;">✅ Coupon MEHNAT300 applied! Extra ₹300 discount unlocked.</div>
+                    </div>
+
+                    <!-- Payment Preview Selector Tiles -->
+                    <div class="stack-12">
+                      <div style="font-size: 13px; font-weight: 800;">Preferred Payment Method</div>
+
+                      <div class="pay-method-tile selected" onclick="selectPayMethod(this)">
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">⚡ UPI (GPay / PhonePe / Paytm)</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">Zero fees • Instant batch activation</div>
+                        </div>
+                        <span style="font-weight: 800; color: var(--primary);">●</span>
+                      </div>
+
+                      <div class="pay-method-tile" onclick="selectPayMethod(this)">
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">💳 Debit / Credit Card</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">Visa, Mastercard &amp; RuPay supported</div>
+                        </div>
+                        <span style="color: var(--text-muted);">○</span>
+                      </div>
+
+                      <div class="pay-method-tile" onclick="selectPayMethod(this)">
+                        <div>
+                          <div style="font-size: 13px; font-weight: 700;">🏦 Net Banking</div>
+                          <div style="font-size: 11px; color: var(--text-secondary);">SBI, HDFC, ICICI, Axis &amp; 40+ banks</div>
+                        </div>
+                        <span style="color: var(--text-muted);">○</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: Price Breakdown & CTA -->
+                <div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+                  <div style="font-size: 15px; font-weight: 800;">Price Breakdown</div>
+
+                  <div class="stack-12" style="font-size: 13px;">
+                    <div style="display: flex; justify-content: space-between;">
+                      <span style="color: var(--text-secondary);">Batch MRP</span>
+                      <span id="billMrp" style="text-decoration: line-through; color: var(--text-muted);">₹5,999</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                      <span style="color: var(--text-secondary);">Offer Price</span>
+                      <span id="billOffer" style="font-weight: 700;">₹2,999</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; color: var(--accent-teal);">
+                      <span>Coupon Discount</span>
+                      <span id="billCoupon" style="font-weight: 700;">- ₹300</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                      <span style="color: var(--text-secondary);">GST &amp; Platform Fee</span>
+                      <span style="color: var(--accent-teal); font-weight: 700;">FREE (₹0)</span>
+                    </div>
+                    <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px; display: flex; justify-content: space-between; font-size: 18px; font-weight: 800;">
+                      <span>Total Payable</span>
+                      <span id="billTotal" style="color: var(--primary);">₹2,699</span>
+                    </div>
+                  </div>
+
+                  <div style="padding: 10px 12px; border-radius: 12px; background: var(--bg-elevated); font-size: 11px; color: var(--text-secondary); line-height: 1.45;">
+                    🛡️ Includes full access to live classes, HD recorded lectures, downloadable PDF notes &amp; mock test series.
+                  </div>
+
                   <button class="primary-btn" onclick="openPaymentGateway()">Proceed to Payment Gateway →</button>
                 </div>
               </div>
@@ -2770,26 +2845,30 @@
         </div>
 
         <!-- Mobile Bottom Navigation Bar (5 Tabs) -->
-        <nav class="bottom-nav-mobile" aria-label="Student app navigation">
-          <button class="nav-item active" type="button" data-nav="home" aria-label="Home" aria-current="page" onclick="showScreen('home')">
-            <span class="nav-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
+        <nav class="bottom-nav-mobile" aria-label="Mobile Navigation">
+          <button class="nav-item active" data-nav="home" onclick="showScreen('home')">
+            <span class="nav-pill">🏠</span>
             <span>Home</span>
           </button>
-          <button class="nav-item" type="button" data-nav="courses" aria-label="Courses" onclick="showScreen('courses')">
-            <span class="nav-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M4 6h13M8 9h8M8 13h6"/></svg></span>
+
+          <button class="nav-item" data-nav="courses" onclick="showScreen('courses')">
+            <span class="nav-pill">🛒</span>
             <span>Courses</span>
           </button>
-          <button class="nav-item" type="button" data-nav="my-courses" aria-label="My Batch" onclick="showScreen('my-courses')">
-            <span class="nav-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="M5 11v5c4 3 10 3 14 0v-5M21 8v7"/></svg></span>
+
+          <button class="nav-item" data-nav="my-courses" onclick="showScreen('my-courses')">
+            <span class="nav-pill">🎓</span>
             <span>My Batch</span>
           </button>
-          <button class="nav-item" type="button" data-nav="tests" aria-label="Tests" onclick="showScreen('tests')">
-            <span class="nav-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><path d="M8 3v4M12 3v4M7 11h10M7 15h6"/></svg></span>
+
+          <button class="nav-item" data-nav="tests" onclick="showScreen('tests')">
+            <span class="nav-pill">📝</span>
             <span>Tests</span>
           </button>
-          <button class="nav-item" type="button" data-nav="analytics" aria-label="Progress" onclick="showScreen('analytics')">
-            <span class="nav-pill"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 3 6-7"/></svg></span>
-            <span>Progress</span>
+
+          <button class="nav-item" data-nav="analytics" onclick="showScreen('analytics')">
+            <span class="nav-pill">📊</span>
+            <span>Stats</span>
           </button>
         </nav>
 
@@ -3507,12 +3586,7 @@
         : ((screenId === 'checkout' || screenId === 'payment-gateway') ? 'courses' : screenId);
       var navItems = document.querySelectorAll('[data-nav]');
       for (var j = 0; j < navItems.length; j++) {
-        var isActiveNav = navItems[j].getAttribute('data-nav') === activeNavTarget;
-        navItems[j].classList.toggle('active', isActiveNav);
-        if (navItems[j].classList.contains('nav-item')) {
-          if (isActiveNav) navItems[j].setAttribute('aria-current', 'page');
-          else navItems[j].removeAttribute('aria-current');
-        }
+        navItems[j].classList.toggle('active', navItems[j].getAttribute('data-nav') === activeNavTarget);
       }
 
       var jumpPills = document.querySelectorAll('.jump-pill');
