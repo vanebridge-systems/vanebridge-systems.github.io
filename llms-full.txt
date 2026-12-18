@@ -32,6 +32,11 @@ URL: https://vanebridgesystems.tech/case-studies/industrial-asset-management-pla
 
 This page is an anonymized account of individual engineering experience, not a VaneBridge-owned product or a VaneBridge client engagement. The described scope includes application planning, Onion Architecture, .NET and ASP.NET Core backend development, business logic, worklist management, equipment management, scheduling workflows, database engineering, server setup, deployment and production support. Employer and client identities are intentionally omitted. The page does not disclose proprietary implementation details, credentials, internal URLs, source code, production records or confidential diagrams. No performance metrics or client outcomes are claimed.
 
+### Mehnat Se Academy — Student Learning App
+URL: https://vanebridgesystems.tech/case-studies/mehnat-se-academy/
+
+A VaneBridge Systems education-technology project showcase for a Flutter/Dart student learning application. The application areas include registration and login, course discovery and details, purchased-course views, video lessons, LiveKit live-class client integration and Razorpay payment flow integration points. The UI refresh applies a supplied Figma-inspired violet/yellow palette, shared Material 3 light/dark themes, a responsive home experience and updates to login/register accents and narrow-screen purchase UI while retaining existing course API widgets, navigation, filters and exam categories. The public repository contains the Flutter client, assets and design references. Backend source, database dumps/exports/backups, records, credentials, private API addresses and storage secrets are excluded. API host configuration is supplied at runtime/build time. Payment verification and LiveKit token issuance belong on trusted backend services. The supplied 18-screen Figma artboards are design references, not a claim that all 18 are separate implemented routes. Repository: https://github.com/vanebridge-systems/mehnatse-academy
+
 ## Services (14)
 
 1. Custom Software Development
