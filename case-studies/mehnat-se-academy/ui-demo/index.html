@@ -1695,6 +1695,17 @@
       .nav-item.active .nav-pill { width: 43px; }
     }
 
+    /* Keep the mobile navigation constrained to the handset even if an outer
+       preview/iframe changes the containing block used for absolute layout. */
+    [data-device="ios"] .bottom-nav-mobile,
+    [data-device="android"] .bottom-nav-mobile {
+      left: 50%;
+      right: auto;
+      width: min(366px, calc(100% - 24px));
+      max-width: calc(100% - 24px);
+      transform: translateX(-50%);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .nav-item, .nav-pill, .side-nav-btn { transition: none; }
     }
