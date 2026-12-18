@@ -3496,7 +3496,12 @@
         : ((screenId === 'checkout' || screenId === 'payment-gateway') ? 'courses' : screenId);
       var navItems = document.querySelectorAll('[data-nav]');
       for (var j = 0; j < navItems.length; j++) {
-        navItems[j].classList.toggle('active', navItems[j].getAttribute('data-nav') === activeNavTarget);
+        var isActiveNav = navItems[j].getAttribute('data-nav') === activeNavTarget;
+        navItems[j].classList.toggle('active', isActiveNav);
+        if (navItems[j].classList.contains('nav-item')) {
+          if (isActiveNav) navItems[j].setAttribute('aria-current', 'page');
+          else navItems[j].removeAttribute('aria-current');
+        }
       }
 
       var jumpPills = document.querySelectorAll('.jump-pill');
