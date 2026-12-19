@@ -209,13 +209,20 @@
     else footer.appendChild(settings);
   }
 
-  /* Outbound contact links are tracked only when analytics consent is active. */
+  /* Contact intent events are tracked only after explicit analytics consent. */
   document.addEventListener('click', function (e) {
     var link = e.target.closest('a[href]');
     if (!link || !window.__vbsAnalyticsLoaded) return;
     var href = link.getAttribute('href') || '';
     if (/^mailto:/i.test(href)) window.gtag('event', 'email_click', { link_url: href });
-    else if (/wa\.me\//i.test(href) || /whatsapp\.com/i.test(href)) window.gtag('event', 'whatsapp_click', { link_url: href });
+    else if (/^tel:/i.test(href)) window.gtag('event', 'phone_click', { link_url: href });
+    else if (/wa\\.me\\//i.test(href) || /whatsapp\\.com/i.test(href)) window.gtag('event', 'whatsapp_click', { link_url: href });
+    if (/(^|\\/)#contact$/.test(href) || href.indexOf('#contact') !== -1) {
+      window.gtag('event', 'contact_cta_click', {
+        page_path: window.location.pathname,
+        cta_text: (link.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 80)
+      });
+    }
   });
 
   /* Enquiry form (Formspree, AJAX) */
@@ -228,6 +235,15 @@
   if (ENDPOINT_OK) form.setAttribute('action', ENDPOINT);
   else if (window.console) console.warn('VaneBridge: Formspree endpoint is not configured in js/site-config.js (form.endpoint).');
   var submitting = false;
+  var formStarted = false;
+  form.addEventListener('focusin', function () {
+    if (formStarted || !window.__vbsAnalyticsLoaded) return;
+    formStarted = true;
+    window.gtag('event', 'form_start', {
+      form_name: 'project_enquiry',
+      page_path: window.location.pathname
+    });
+  });
 
   var MSG_OK = 'Thank you for contacting VaneBridge Systems. Your enquiry has been submitted successfully. Our team will review your requirements and contact you by email.';
   var MSG_FAIL = 'We couldn\u2019t submit your enquiry right now. Please check your details and try again, or email us directly at <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
