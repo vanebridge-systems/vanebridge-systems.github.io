@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mehnat Se Academy Flutter App Case Study | VaneBridge</title>
-<meta name="description" content="See how VaneBridge Systems developed Mehnat Se Academy, a Flutter learning app with course discovery, video lessons and live-class integration.">
+<title>Flutter App Development Case Study | VaneBridge</title>
+<meta name="description" content="Flutter case study: Mehnat Se Academy’s responsive learning app with course discovery, video lessons and LiveKit integration.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://vanebridgesystems.tech/case-studies/mehnat-se-academy/">
 <meta name="theme-color" content="#0F172A">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="VaneBridge Systems">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Mehnat Se Academy | Flutter Student Learning App">
-<meta property="og:description" content="A Flutter-based student learning experience with course discovery, video lessons, live-class integration and payment flow integration points.">
+<meta property="og:title" content="Flutter App Development Case Study | VaneBridge Systems">
+<meta property="og:description" content="Mehnat Se Academy: a responsive Flutter learning app with course discovery, video lessons, LiveKit integration and payment flow integration points.">
 <meta property="og:url" content="https://vanebridgesystems.tech/case-studies/mehnat-se-academy/">
 <meta property="og:image" content="https://raw.githubusercontent.com/vanebridge-systems/mehnatse-academy/main/MehnatSeAcademy-main/assets/images/logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mehnat Se Academy | Flutter Student Learning App">
-<meta name="twitter:description" content="A Flutter-based student learning experience by VaneBridge Systems.">
+<meta name="twitter:title" content="Flutter App Development Case Study | VaneBridge Systems">
+<meta name="twitter:description" content="A responsive Flutter learning app with course discovery, video lessons and LiveKit integration by VaneBridge Systems.">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/vanebridge-systems/mehnatse-academy/main/MehnatSeAcademy-main/assets/images/logo.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/logo.png">
@@ -30,8 +30,8 @@
       "@type": "WebPage",
       "@id": "https://vanebridgesystems.tech/case-studies/mehnat-se-academy/#webpage",
       "url": "https://vanebridgesystems.tech/case-studies/mehnat-se-academy/",
-      "name": "Mehnat Se Academy | Flutter Student Learning App",
-      "description": "A VaneBridge Systems project showcase for a Flutter student learning application.",
+      "name": "Flutter App Development Case Study | VaneBridge Systems",
+      "description": "A VaneBridge Systems Flutter app project with responsive course discovery, video lessons and LiveKit client integration.",
       "isPartOf": {"@id": "https://vanebridgesystems.tech/#website"},
       "about": ["Flutter application development", "Education technology", "Student learning application", "Live-class integration"]
     },
@@ -40,7 +40,7 @@
       "name": "Mehnat Se Academy",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Android, iOS",
-      "description": "A student learning application with course discovery, video lessons, purchased-course views and live-class integration.",
+      "description": "A Flutter student learning application with course discovery, video lessons, purchased-course views and LiveKit client integration.",
       "author": {"@type": "Organization", "name": "VaneBridge Systems", "url": "https://vanebridgesystems.tech/"}
     },
     {
@@ -130,6 +130,19 @@
 <article class="panel"><h3>Payments</h3><p>Razorpay Flutter integration points. Payment signature verification and sensitive payment credentials belong on the backend, not in the mobile client.</p></article>
 </div>
 <ul class="pills"><li class="pill">Flutter</li><li class="pill">Dart</li><li class="pill">PHP / MySQL API integration</li><li class="pill">LiveKit</li><li class="pill">Razorpay</li><li class="pill">REST API connectivity</li><li class="pill">Material 3</li></ul>
+</div></section>
+
+<section class="section alt" aria-labelledby="architecture-title"><div class="wrap">
+<h2 id="architecture-title">Responsive app architecture and implementation</h2>
+<p class="sub">The public Flutter codebase shows how the student experience is structured across screen sizes and how app features connect to configured services.</p>
+<div class="grid g2">
+<article class="panel"><h3>One experience across screen sizes</h3><p>The responsive shell uses a bottom navigation bar on mobile, a navigation rail on tablet and a side navigation layout on desktop. Course content adapts its layout to available width, including a single-column mobile view and wider multi-column catalog layouts.</p></article>
+<article class="panel"><h3>Reusable application structure</h3><p>The code separates screens, controllers, models, repositories and network configuration. GetX is used for responsive view/state updates, while shared Material 3 themes define light and dark appearance.</p></article>
+<article class="panel"><h3>Configurable API connectivity</h3><p>The Flutter client reads its API base URL from the build-time API_BASE_URL setting. The public client code defines routes for registration, login, course lists, course details, purchased courses, payment status and LiveKit token requests.</p></article>
+<article class="panel"><h3>Live-class connection flow</h3><p>The client requests a LiveKit token through the configured backend endpoint, checks that the token and server URL are present, and then connects to a LiveKit room. Token issuance remains a backend responsibility.</p></article>
+</div>
+<p class="note">These details describe the implementation visible in the public Flutter repository. The backend source is not included in that repository, so backend authorization, payment verification and production service behavior are not claimed as independently audited here.</p>
+<p>Related capabilities: <a href="/services/ios-app-development/">Flutter app development</a>, <a href="/services/android-app-development/">Android app development</a> and <a href="/services/php-laravel-development/">PHP and Laravel backend development</a>.</p>
 </div></section>
 
 <section class="section" aria-labelledby="delivery-title"><div class="wrap split">
