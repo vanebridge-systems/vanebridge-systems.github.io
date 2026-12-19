@@ -216,11 +216,11 @@
     var href = link.getAttribute('href') || '';
     if (/^mailto:/i.test(href)) window.gtag('event', 'email_click', { link_url: href });
     else if (/^tel:/i.test(href)) window.gtag('event', 'phone_click', { link_url: href });
-    else if (/wa\\.me\\//i.test(href) || /whatsapp\\.com/i.test(href)) window.gtag('event', 'whatsapp_click', { link_url: href });
-    if (/(^|\\/)#contact$/.test(href) || href.indexOf('#contact') !== -1) {
+    else if (/wa\.me\//i.test(href) || /whatsapp\.com/i.test(href)) window.gtag('event', 'whatsapp_click', { link_url: href });
+    if (/(^|\/)#contact$/.test(href) || href.indexOf('#contact') !== -1) {
       window.gtag('event', 'contact_cta_click', {
         page_path: window.location.pathname,
-        cta_text: (link.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 80)
+        cta_text: (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80)
       });
     }
   });
