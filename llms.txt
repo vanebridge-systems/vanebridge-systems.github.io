@@ -78,3 +78,38 @@ These pages describe remote-first international delivery and do not claim local 
 ## Optional
 
 - [Full description](https://vanebridgesystems.tech/llms-full.txt)
+
+## Country and city service coverage
+
+VaneBridge Systems provides remote software development services to businesses in the following countries and major business cities. City names describe intended remote service coverage, not local offices or physical presence.
+
+- **USA:** New York City, Los Angeles, Chicago, Houston, Phoenix, Philadelphia, San Antonio, San Diego, Dallas, Austin, Jacksonville, Fort Worth, San Jose, Columbus, Charlotte, Indianapolis, San Francisco, Seattle, Denver, Washington, DC, Boston, Nashville, Detroit, Portland, Las Vegas, Miami, Atlanta, Minneapolis, Tampa, Orlando, Raleigh, Sacramento, Pittsburgh, Cleveland, Cincinnati, Kansas City, St. Louis, Baltimore, Salt Lake City, San Antonio, New Orleans, Milwaukee, Richmond, San Bernardino, Oklahoma City, Louisville, Hartford, Buffalo and Tucson.
+- **UK:** London, Birmingham, Manchester, Glasgow, Liverpool, Leeds, Sheffield, Edinburgh, Bristol, Leicester, Coventry, Bradford, Cardiff, Belfast, Nottingham, Newcastle upon Tyne, Brighton and Hove, Southampton, Portsmouth, Reading, Oxford, Cambridge, Milton Keynes, Aberdeen, Swansea and York.
+- **Germany:** Berlin, Hamburg, Munich, Cologne, Frankfurt, Stuttgart, Düsseldorf, Leipzig, Dortmund, Essen, Bremen, Dresden, Hanover, Nuremberg, Duisburg, Bochum, Wuppertal, Bielefeld, Bonn, Münster, Karlsruhe, Mannheim, Augsburg, Wiesbaden and Freiburg.
+- **Canada:** Toronto, Vancouver, Montreal, Ottawa and Calgary.
+- **Australia:** Sydney, Melbourne, Brisbane, Perth, Adelaide and Canberra.
+- **Europe (additional markets):**
+  - **France:** Paris, Lyon, Marseille, Toulouse, Nice, Nantes, Strasbourg, Montpellier, Bordeaux, Lille and Rennes.
+  - **Netherlands:** Amsterdam, Rotterdam, The Hague, Utrecht, Eindhoven and Groningen.
+  - **Ireland:** Dublin, Cork, Galway and Limerick.
+  - **Belgium:** Brussels, Antwerp, Ghent, Bruges and Leuven.
+  - **Switzerland:** Zurich, Geneva, Basel, Lausanne and Bern.
+  - **Austria:** Vienna, Graz, Linz, Salzburg and Innsbruck.
+  - **Spain:** Madrid, Barcelona, Valencia, Seville, Málaga, Zaragoza and Bilbao.
+  - **Italy:** Rome, Milan, Turin, Bologna, Florence, Naples, Venice and Genoa.
+  - **Portugal:** Lisbon, Porto, Braga and Coimbra.
+  - **Sweden:** Stockholm, Gothenburg and Malmö.
+  - **Norway:** Oslo, Bergen, Trondheim and Stavanger.
+  - **Denmark:** Copenhagen, Aarhus, Odense and Aalborg.
+  - **Finland:** Helsinki, Espoo, Tampere, Turku and Oulu.
+  - **Poland:** Warsaw, Kraków, Wrocław, Gdańsk, Poznań and Łódź.
+  - **Czechia:** Prague, Brno and Ostrava.
+  - **Greece:** Athens and Thessaloniki.
+  - **Romania:** Bucharest, Cluj-Napoca, Timișoara and Iași.
+  - **Luxembourg:** Luxembourg City.
+  - **Estonia:** Tallinn and Tartu.
+  - **Lithuania:** Vilnius and Kaunas.
+  - **Latvia:** Riga.
+  - **Iceland:** Reykjavík.
+
+Services are delivered remotely. Listing a city does not imply a VaneBridge office, local staff presence, or a local branch in that city.
