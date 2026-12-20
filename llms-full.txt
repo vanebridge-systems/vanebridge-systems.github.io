@@ -24,6 +24,9 @@ VaneBridge Systems is a remote-first software engineering and digital solutions 
 - Europe: https://vanebridgesystems.tech/europe/enterprise-software-saas-development/ — enterprise software, SaaS product development, integrations and region-specific discovery.
 
 These pages describe remote-first service positioning. They do not claim local offices, regulatory certifications, guaranteed compliance or client outcomes.
+- Canada: https://vanebridgesystems.tech/canada/software-development-partner/ — remote software development partnership for businesses in Toronto, Vancouver, Montreal, Ottawa and Calgary.
+- Australia: https://vanebridgesystems.tech/australia/software-development-partner/ — remote software development partnership for businesses in Sydney, Melbourne, Brisbane, Perth, Adelaide and Canberra.
+
 
 ## Anonymized engineering experience
 

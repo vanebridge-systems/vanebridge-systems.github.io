@@ -20,6 +20,13 @@ All employees work remotely from their respective locations. The company has no 
 - [Software Development Partner for UK Businesses](https://vanebridgesystems.tech/uk/software-development-partner/): remote engineering workstreams, collaboration and handover.
 - [Enterprise Software & SaaS Development for Europe](https://vanebridgesystems.tech/europe/enterprise-software-saas-development/): enterprise applications, SaaS products, integrations and project-specific regional requirements.
 
+## Canada and Australia market pages
+
+- [Software Development Partner for Canadian Businesses](https://vanebridgesystems.tech/canada/software-development-partner/): remote custom software, .NET, web applications, APIs and SaaS support for businesses in Toronto, Vancouver, Montreal, Ottawa and Calgary.
+- [Software Development Partner for Australian Businesses](https://vanebridgesystems.tech/australia/software-development-partner/): remote custom software, .NET, web applications, APIs and SaaS support for businesses in Sydney, Melbourne, Brisbane, Perth, Adelaide and Canberra.
+
+These pages describe remote-first international delivery and do not claim local offices in those cities.
+
 ## Engineering experience
 
 - [Enterprise Industrial Asset Management Platform — Anonymized Engineering Case Study](https://vanebridgesystems.tech/case-studies/industrial-asset-management-platform/): An anonymized account of individual engineering experience involving .NET, Onion Architecture, backend business logic, worklist and equipment workflows, scheduling, database engineering, server setup, deployment and production support. It is not represented as a VaneBridge-owned product or VaneBridge client delivery.
