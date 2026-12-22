@@ -11,14 +11,22 @@
   /* Mobile navigation */
   var toggle = $('.menu-toggle'), links = $('#nav-links');
   function setMenu(open) {
+    if (!links || !toggle) return;
     links.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open && subBtn && subMenu) setSub(false);
   }
   if (toggle && links) {
     toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
     links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !e.target.closest('.site-header')) setMenu(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1280) setMenu(false);
     });
   }
 
