@@ -257,7 +257,7 @@
     updateScrollUI();
 
     if (reduce) return;
-    var revealItems = $('.panel,.service,.cap,.stack-cat,.cred-group,.person,.steps li,.faq details,.opening,.defs>div,.project-card,.case-study-card');
+    var revealItems = $('..panel,.service,.cap,.stack-cat,.cred-group,.person,.steps li,.faq details,.opening,.defs>div,.project-card,.case-study-card');
     revealItems.forEach(function (node, index) {
       node.setAttribute('data-reveal', '');
       var siblings = node.parentElement ? Array.prototype.filter.call(node.parentElement.children, function (el) {
