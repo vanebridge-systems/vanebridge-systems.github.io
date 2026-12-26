@@ -1,0 +1,25 @@
+# VaneBridge Systems — Review source register
+# Last verified: 2026-12-27
+# Use these public profile URLs to check whether new client reviews have appeared.
+
+## Published review
+Platform: TechBehemoths
+Company profile and review section: https://techbehemoths.com/company/vanebridge-systems#reviews
+Reviewer: Shivaang Shukla (Owner, Satna Roadlines)
+Rating: 5.0/5
+Published: 2026-12-25
+Project: New Satna Road Lines
+Status: One public review verified.
+Note: Rating and feedback apply to this project engagement only.
+
+## Checked — no public reviews yet
+Platform: GoodFirms
+URL: https://www.goodfirms.co/company/vanebridge-systems
+Status: No reviews submitted as of 2026-12-27.
+
+Platform: Clutch
+URL: https://clutch.co/profile/vanebridge-systems
+Status: Profile marked "Not yet reviewed" as of 2026-12-27.
+
+## Monitoring policy
+Check the profile pages and review sections for new publicly published reviews. Capture the exact review URL, reviewer name, date and rating. Add only verified reviews, summarize rather than copy long text, and do not publish or merge website changes without approval.

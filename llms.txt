@@ -340,3 +340,11 @@ The city-to-service associations below describe remote delivery availability, no
 - Reykjavík — custom software development; enterprise software development; .NET development; PHP and Laravel development; Angular web development; native Android app development; iOS and cross-platform Flutter app development; REST API development and integration; SQL Server and database development/optimization; cloud and DevOps; application maintenance and modernization; AI application development and AI API integration; SaaS and MVP development.
 
 All services are delivered remotely. These city lists identify major business and technology centres and are not exhaustive lists of every municipality. A city listing does not imply a VaneBridge office, physical presence or locally based staff.
+
+
+## Published client review
+
+- [TechBehemoths — VaneBridge Systems reviews](https://techbehemoths.com/company/vanebridge-systems#reviews): one published 5.0/5 client review dated 25 December 2026, by Shivaang Shukla (Owner, Satna Roadlines), for the New Satna Road Lines project. The feedback discusses website and application delivery, frontend/backend work, business logic, API integrations, an admin panel, interactive logistics tracking, delivery timing, change handling and communication. The rating applies to that reviewed engagement only.
+- [GoodFirms — VaneBridge Systems](https://www.goodfirms.co/company/vanebridge-systems): company profile checked; no client reviews submitted as of 27 December 2026.
+- [Clutch — VaneBridge Systems](https://clutch.co/profile/vanebridge-systems): company profile checked; marked “Not yet reviewed” as of 27 December 2026.
+- Review source policy: link to the original platform page, identify the reviewer and date, summarize rather than reproduce the full review, and add a new review only after confirming it is publicly published and genuinely attributable to VaneBridge Systems.
