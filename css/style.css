@@ -404,3 +404,12 @@ figure img{max-width:100%}
 @media(max-width:900px){.industrial-hero-grid,.insight-hero-grid{grid-template-columns:1fr}.industrial-hero-copy h1,.insight-hero-copy h1{max-width:22ch}.industrial-hero-art,.insight-hero-art{max-width:720px}}
 @media(max-width:520px){.industrial-hero-art,.insight-hero-art{padding:.45rem;border-radius:16px}.industrial-hero-art figcaption,.insight-hero-art figcaption{font-size:.74rem}.industrial-hero-tags span,.insight-meta span{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.industrial-hero-art,.insight-hero-art{animation:none}}
+
+/* Multi-stack portfolio gallery in the homepage hero */
+.hero-project-gallery{margin:0;width:100%;padding:.65rem;border:1px solid rgba(125,211,252,.2);border-radius:22px;background:rgba(255,255,255,.055);box-shadow:0 28px 70px rgba(2,6,23,.38),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.hero-gallery-grid img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#0f172a}
+.hero-project-gallery figcaption{padding:.7rem .35rem .15rem;color:#cbd5e1;font-size:.82rem;text-align:center}
+@media(max-width:560px){.hero-gallery-grid{gap:.4rem}.hero-project-gallery{padding:.45rem;border-radius:16px}.hero-gallery-grid img{border-radius:9px}}
+
+.cap img.tech-logo-image{height:auto;min-height:180px;max-height:220px;aspect-ratio:5/3;object-fit:contain;padding:2.25rem;background:#f8fafc}
