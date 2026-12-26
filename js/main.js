@@ -233,6 +233,64 @@
     }
   });
 
+  /* Premium interaction layer: scroll progress, reveal-on-view and subtle pointer lighting. */
+  (function () {
+    var progress = document.createElement('div');
+    progress.id = 'vbs-scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    progress.innerHTML = '<span></span>';
+    document.body.appendChild(progress);
+    var bar = progress.firstElementChild;
+    var header = $('.site-header');
+    var ticking = false;
+    function updateScrollUI() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (bar) bar.style.transform = 'scaleX(' + ratio + ')';
+      if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { window.requestAnimationFrame(updateScrollUI); ticking = true; }
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollUI, { passive: true });
+    updateScrollUI();
+
+    if (reduce) return;
+    var revealItems = $('.panel,.service,.cap,.stack-cat,.cred-group,.person,.steps li,.faq details,.opening,.defs>div,.project-card,.case-study-card');
+    revealItems.forEach(function (node, index) {
+      node.setAttribute('data-reveal', '');
+      var siblings = node.parentElement ? Array.prototype.filter.call(node.parentElement.children, function (el) {
+        return el.matches('.panel,.service,.cap,.stack-cat,.cred-group,.person,.steps li,.faq details,.opening,.defs>div,.project-card,.case-study-card');
+      }) : [];
+      var position = siblings.indexOf(node);
+      if (position >= 0) node.style.setProperty('--reveal-delay', Math.min(position % 4, 3) * 75 + 'ms');
+    });
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+      revealItems.forEach(function (node) { observer.observe(node); });
+    } else {
+      revealItems.forEach(function (node) { node.classList.add('is-visible'); });
+    }
+
+    if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      $('.panel,.service,.stack-cat,.person,.cred-group').forEach(function (card) {
+        card.addEventListener('pointermove', function (event) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty('--spot-x', (event.clientX - rect.left) + 'px');
+          card.style.setProperty('--spot-y', (event.clientY - rect.top) + 'px');
+        }, { passive: true });
+      });
+    }
+  })();
+
   /* Enquiry form (Formspree, AJAX) */
   var form = $('#enquiry'); if (!form) return;
   var status = $('#form-status'), btn = $('#submit-btn');
