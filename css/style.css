@@ -387,3 +387,20 @@ input:focus,select:focus,textarea:focus{background:#fcfdff;box-shadow:0 0 0 4px 
 figure img{max-width:100%}
 @media(max-width:760px){.portfolio-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-trust-row{gap:.45rem}.portfolio-trust-row span{font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){.portfolio-cover img,.portfolio-gallery img{transition:none}}
+
+
+/* Editorial hero visuals: industrial platform and engineering insight */
+.industrial-hero-grid,.insight-hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(320px,.98fr);align-items:center;gap:clamp(2rem,5vw,4.5rem)}
+.industrial-hero-copy,.insight-hero-copy{min-width:0}
+.industrial-hero-copy h1,.insight-hero-copy h1{max-width:17ch}
+.industrial-hero-art,.insight-hero-art{position:relative;margin:0;padding:.7rem;border:1px solid rgba(125,211,252,.24);border-radius:22px;background:rgba(255,255,255,.065);box-shadow:0 28px 70px rgba(2,6,23,.4),inset 0 1px 0 rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.industrial-hero-art img,.insight-hero-art img{display:block;width:100%;height:auto;border-radius:15px}
+.industrial-hero-art figcaption,.insight-hero-art figcaption{padding:.7rem .4rem .15rem;color:#cbd5e1;font-size:.8rem;line-height:1.5}
+.industrial-hero-tags,.insight-meta{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.45rem}
+.industrial-hero-tags span,.insight-meta span{padding:.42rem .72rem;border:1px solid rgba(191,219,254,.22);border-radius:999px;background:rgba(255,255,255,.07);color:#dbeafe;font-size:.8rem}
+.insight-hero-art{padding:.85rem}
+.insight-hero-art img{box-shadow:0 16px 36px rgba(2,6,23,.25)}
+.insight-meta span:first-child{color:#a5f3fc}
+@media(max-width:900px){.industrial-hero-grid,.insight-hero-grid{grid-template-columns:1fr}.industrial-hero-copy h1,.insight-hero-copy h1{max-width:22ch}.industrial-hero-art,.insight-hero-art{max-width:720px}}
+@media(max-width:520px){.industrial-hero-art,.insight-hero-art{padding:.45rem;border-radius:16px}.industrial-hero-art figcaption,.insight-hero-art figcaption{font-size:.74rem}.industrial-hero-tags span,.insight-meta span{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.industrial-hero-art,.insight-hero-art{animation:none}}
