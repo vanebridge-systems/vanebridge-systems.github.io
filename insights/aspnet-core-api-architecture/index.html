@@ -58,12 +58,15 @@
 </div></nav>
 </header>
 <main id="main">
-<section class="page-hero" aria-labelledby="pg-title"><div class="wrap">
+<section class="page-hero insight-hero" aria-labelledby="pg-title"><div class="wrap insight-hero-grid">
+<div class="insight-hero-copy">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Engineering insights</li></ol></nav>
-<p class="eyebrow">Engineering insights · ASP.NET Core</p>
+<p class="eyebrow">Engineering insights <span aria-hidden="true">/</span> ASP.NET Core</p>
 <h1 id="pg-title">Designing a Maintainable ASP.NET Core API for a Growing SaaS Product</h1>
-<p class="lead">A useful API is more than a collection of endpoints. It is a contract between your product, its users and the systems it needs to connect with. The decisions made early can either make change predictable or turn every new feature into a risky rewrite.</p>
-<p class="sub">By VaneBridge Systems · 19 December 2026 · 8 minute read</p>
+<p class="lead">A practical guide to API boundaries, business rules, security and operations—so your product can grow without turning every change into a risky rewrite.</p>
+<div class="insight-meta"><span>VaneBridge Systems</span><span>19 December 2026</span><span>8 min read</span></div>
+</div>
+<figure class="insight-hero-art"><img src="/assets/images/projects/aspnet-api-architecture.svg" alt="Layered ASP.NET Core API architecture diagram showing HTTP, application, domain and infrastructure layers, with security, validation, observability and automated tests." fetchpriority="high"><figcaption>A reference architecture: keep boundaries clear, but scale the structure to the product.</figcaption></figure>
 </div></section>
 <section class="section"><article class="wrap prose">
 <p>For an early SaaS product, it is tempting to put business logic directly into controllers and add endpoints as each screen needs them. That can be fast for a prototype. As the product gains customers, roles, integrations and background processes, however, unclear boundaries become expensive. A maintainable ASP.NET Core API gives the team room to add capabilities without making every change affect the entire application.</p>
