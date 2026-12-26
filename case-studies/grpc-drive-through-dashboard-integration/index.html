@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gRPC Drive-Through Dashboard Integration | VaneBridge Systems</title>
+<meta name="description" content="A .NET engineering case study covering gRPC event reception, drive-through order and vehicle workflow processing, database persistence and dashboard updates.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://vanebridgesystems.tech/case-studies/grpc-drive-through-dashboard-integration/">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VaneBridge Systems">
+<meta property="og:title" content="gRPC Drive-Through Dashboard Integration | VaneBridge Systems">
+<meta property="og:description" content="A focused .NET and gRPC engineering contribution for receiving drive-through workflow events, persisting data and updating an operations dashboard.">
+<meta property="og:url" content="https://vanebridgesystems.tech/case-studies/grpc-drive-through-dashboard-integration/">
+<meta property="og:image" content="https://vanebridgesystems.tech/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="gRPC Drive-Through Dashboard Integration | VaneBridge Systems">
+<meta name="twitter:description" content="Explore a .NET gRPC integration for drive-through vehicle and order workflow events, operational metrics and dashboard updates.">
+<meta name="twitter:image" content="https://vanebridgesystems.tech/og-image.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":"WebPage","@id":"https://vanebridgesystems.tech/case-studies/grpc-drive-through-dashboard-integration/#webpage","url":"https://vanebridgesystems.tech/case-studies/grpc-drive-through-dashboard-integration/","name":"gRPC Drive-Through Dashboard Integration","description":"A .NET application integration that receives drive-through order and vehicle workflow events over gRPC, persists data, calculates metrics and updates an operations dashboard.","isPartOf":{"@id":"https://vanebridgesystems.tech/#website"},"about":["gRPC integration",".NET application development","Drive-through operations software","Event processing","Operations dashboard"]},
+  {"@type":"CreativeWork","name":"gRPC Drive-Through Dashboard Integration","description":"A focused engineering contribution implementing gRPC communication in a .NET application for event reception, persistence, operational calculations and dashboard presentation.","creator":{"@type":"Organization","name":"VaneBridge Systems","url":"https://vanebridgesystems.tech/"},"keywords":["gRPC .NET integration","drive-through dashboard","vehicle workflow tracking","order status events","event-driven application"]},
+  {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://vanebridgesystems.tech/"},{"@type":"ListItem","position":2,"name":"Portfolio","item":"https://vanebridgesystems.tech/portfolio/"},{"@type":"ListItem","position":3,"name":"gRPC Drive-Through Dashboard Integration","item":"https://vanebridgesystems.tech/case-studies/grpc-drive-through-dashboard-integration/"}]}
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><nav class="wrap nav" aria-label="Main">
+<a class="brand" href="/"><img src="/logo.png" alt="" width="36" height="36"><span>VaneBridge Systems</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links"><span class="sr">Menu</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<div class="nav-links" id="nav-links"><a href="/">Home</a><a href="/#about">About Us</a><a href="/#services">Services</a><a href="/#markets">Markets</a><a href="/portfolio/" aria-current="page">Portfolio</a><a href="/#contact">Contact</a><a class="btn btn-sm nav-cta" href="/#contact">Discuss Your Project</a></div>
+</nav></header>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/portfolio/">Portfolio</a></li><li aria-current="page">gRPC Drive-Through</li></ol></nav>
+<p class="eyebrow">Selected engineering contribution · .NET &amp; gRPC</p>
+<h1>gRPC Integration for a Drive-Through Operations Dashboard</h1>
+<p class="lead">A focused application-side integration that receives drive-through vehicle and order workflow events, stores the data, calculates operational metrics and updates a dashboard.</p>
+<div class="cta-row"><a class="btn" href="/#contact">Discuss a .NET or gRPC Project</a><a class="btn btn-ghost" href="/portfolio/">Back to Portfolio</a></div>
+</div></section>
+<section class="section"><div class="wrap split">
+<div><h2>Project context</h2><p class="sub">Connecting event data to an operational view.</p></div>
+<div class="prose">
+<p>The drive-through workflow represents a vehicle moving through key service stages: arrival at the ordering point, opening of the communication channel, receipt and confirmation of order details, movement to the pickup window and collection of the order.</p>
+<p>The specific engineering scope documented here was the integration of gRPC communication into a .NET application. The contribution covered receiving event messages and associated data, persisting the information, calculating metrics from the received events and presenting the updated workflow state in a dashboard.</p>
+<p>This is a description of the application-side integration scope. It does not claim that VaneBridge Systems developed the entire drive-through platform, vehicle hardware or all ordering and point-of-sale systems.</p>
+</div></div></section>
+<section class="section alt"><div class="wrap">
+<h2>Drive-through workflow represented in the dashboard</h2>
+<div class="grid g3">
+<article class="panel"><h3>Ordering point</h3><p>A vehicle arrives at the first ordering channel and the workflow begins.</p></article>
+<article class="panel"><h3>Order communication</h3><p>The communication channel opens and order details are received by the application through the gRPC integration.</p></article>
+<article class="panel"><h3>Order confirmation</h3><p>The application processes the incoming order-related event and updates the stored workflow information.</p></article>
+<article class="panel"><h3>Pickup movement</h3><p>The vehicle progresses towards the pickup window, with the corresponding workflow state reflected in the dashboard.</p></article>
+<article class="panel"><h3>Order collection</h3><p>The final pickup stage is represented as part of the vehicle and order journey.</p></article>
+<article class="panel"><h3>Operational overview</h3><p>Dashboard views present the latest received event data and calculated operational metrics.</p></article>
+</div>
+</div></section>
+<section class="section"><div class="wrap">
+<h2>Engineering scope and implementation</h2>
+<div class="grid g2">
+<article class="panel"><h3>gRPC communication</h3><p>Integrated gRPC as the communication channel for receiving event messages and associated workflow data in the .NET application.</p></article>
+<article class="panel"><h3>Event reception and processing</h3><p>Handled incoming event data representing changes in vehicle and order progress through the drive-through workflow.</p></article>
+<article class="panel"><h3>Database persistence</h3><p>Stored the received information in the application's database so that workflow state and operational information could be used by the application.</p></article>
+<article class="panel"><h3>Metric calculations</h3><p>Calculated operational metrics from the event data received and persisted by the application.</p></article>
+<article class="panel"><h3>Dashboard presentation</h3><p>Updated the application dashboard to display incoming workflow information and the calculated operational view.</p></article>
+</div>
+<ul class="pills"><li class="pill">.NET</li><li class="pill">gRPC</li><li class="pill">Event Processing</li><li class="pill">Database Persistence</li><li class="pill">Dashboard UI</li></ul>
+</div></section>
+<section class="section alt"><div class="wrap">
+<h2>Contribution boundaries</h2>
+<p>The documented contribution is limited to the .NET application's gRPC integration, event reception, data persistence, metric calculations and dashboard updates. The available project information does not establish the specific database product, hosting provider, hardware, point-of-sale system, message volume, throughput or measured performance improvements, so those details are intentionally not claimed.</p>
+</div></section>
+<section class="section dark"><div class="wrap">
+<h2>Need real-time application integration?</h2>
+<p class="sub">VaneBridge Systems works on .NET applications, backend APIs, service integrations and operational dashboards. Share your system requirements and we can discuss an appropriate architecture and scope.</p>
+<div class="cta-row"><a class="btn" href="/#contact">Discuss Your Project</a><a class="btn btn-ghost" href="/services/dotnet-development/">Explore .NET Development</a></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap foot"><a class="brand" href="/"><img src="/logo.png" alt="" width="32" height="32"><span>VaneBridge Systems</span></a><nav aria-label="Footer"><a href="/portfolio/">Portfolio</a><a href="/#services">Services</a><a href="/#contact">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Use</a></nav><p>&copy; 2022 VaneBridge Systems. Engineering Beyond Boundaries. Contact: <a href="mailto:contact@vanebridgesystems.tech">contact@vanebridgesystems.tech</a></p></div></footer>
+<script src="/js/site-config.js" defer></script><script src="/js/main.js" defer></script>
+</body></html>
