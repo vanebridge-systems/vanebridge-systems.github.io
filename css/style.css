@@ -411,3 +411,5 @@ figure img{max-width:100%}
 .hero-gallery-grid img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#0f172a}
 .hero-project-gallery figcaption{padding:.7rem .35rem .15rem;color:#cbd5e1;font-size:.82rem;text-align:center}
 @media(max-width:560px){.hero-gallery-grid{gap:.4rem}.hero-project-gallery{padding:.45rem;border-radius:16px}.hero-gallery-grid img{border-radius:9px}}
+
+.cap img.tech-logo-image{height:auto;min-height:180px;max-height:220px;aspect-ratio:5/3;object-fit:contain;padding:2.25rem;background:#f8fafc}
