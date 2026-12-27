@@ -458,7 +458,7 @@
 (function () {
   'use strict';
   if (document.getElementById('vbs-chat-launch')) return;
-  var endpoint = window.VANEBRIDGE_CHAT_ENDPOINT || '';
+  // Set this to your deployed Cloudflare Worker URL ending in /chat before enabling live AI replies.\n  var endpoint = window.VANEBRIDGE_CHAT_ENDPOINT || ''; 
   var history = [];
   var launch = document.createElement('button');
   launch.id = 'vbs-chat-launch'; launch.className = 'vbs-chat-launch'; launch.type = 'button';
