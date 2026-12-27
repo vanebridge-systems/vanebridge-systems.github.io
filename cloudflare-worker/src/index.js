@@ -174,7 +174,7 @@ export default {
       else inFlight.delete(ip);
     };
 
-    const model = env.GEMINI_MODEL || "gemini-3.8-flash";
+    const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":streamGenerateContent?alt=sse";
     try {
       const upstream = await fetch(url, {
@@ -183,7 +183,7 @@ export default {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents: validated.messages,
-          generationConfig: { temperature: 0.45, maxOutputTokens: 280, thinkingConfig: { thinkingLevel: "LOW" } }
+          generationConfig: { maxOutputTokens: 280, thinkingConfig: { thinkingLevel: "LOW" } }
         })
       });
       if (!upstream.ok) {
