@@ -10,7 +10,7 @@ This Worker keeps the Gemini API key server-side. Never put the key in website H
 4. In the Worker settings, add a **Secret** named `GEMINI_API_KEY` and paste the Gemini API key there. Do not use a plain-text variable for the key.
 5. Keep `GEMINI_MODEL` set to a model enabled for your Gemini API project and free-tier quota. The default is `gemini-2.5-flash`; change it if AI Studio shows a different available model.
 6. Deploy the Worker and copy its HTTPS URL, for example `https://vanebridge-ai-assistant.<your-subdomain>.workers.dev`.
-7. In `js/main.js`, replace the empty `VANEBRIDGE_CHAT_ENDPOINT` configuration with the Worker URL plus `/chat`, then submit that website change through a separate PR.
+7. In the chatbot block near the end of `js/main.js`, change `var endpoint = window.VANEBRIDGE_CHAT_ENDPOINT || '';` to `var endpoint = window.VANEBRIDGE_CHAT_ENDPOINT || 'https://YOUR-WORKER.workers.dev/chat';` using your actual Worker URL, then submit that website change through a separate PR. Do not put the Gemini key in this file.
 
 ## Local / CLI deployment
 
