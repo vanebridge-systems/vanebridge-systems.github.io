@@ -536,3 +536,38 @@ body{overflow-x:clip}
 @media(hover:none){.panel:hover,.service:hover,.cap:hover,.stack-cat:hover,.person:hover,.cred-group:hover,.project-card:hover,.case-study-card:hover{transform:none;box-shadow:none}}
 .vbs-ripple{position:absolute;z-index:2;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.38);transform:scale(0);animation:vbsRipple 620ms ease-out forwards}
 @keyframes vbsRipple{to{transform:scale(1);opacity:0}}
+
+/* VaneBridge liquid-glass navigation and AI assistant */
+.site-header{background:rgba(248,251,255,.72);border-bottom:1px solid rgba(255,255,255,.62);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:0 10px 34px rgba(15,23,42,.07);isolation:isolate}
+.site-header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.72),rgba(191,219,254,.16) 42%,rgba(255,255,255,.38));opacity:.9}
+.site-header .nav{position:relative}
+@supports ((backdrop-filter:url("#vbs-glass-filter")) or (-webkit-backdrop-filter:url("#vbs-glass-filter"))){.site-header{background:rgba(248,251,255,.58)}}
+.site-header .nav-cta{box-shadow:0 6px 22px rgba(37,99,235,.18),inset 0 1px rgba(255,255,255,.3)}
+/* Refraction-inspired accents: CSS fallback remains attractive without SVG filter support */
+.ai-hero-visual,.hero-art .panel,.glass-surface{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.48);background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(147,197,253,.08) 48%,rgba(196,181,253,.14));backdrop-filter:blur(18px) saturate(155%);-webkit-backdrop-filter:blur(18px) saturate(155%);box-shadow:inset 0 1px rgba(255,255,255,.55),0 24px 70px rgba(15,23,42,.13)}
+.ai-hero-visual::before,.glass-surface::before{content:"";position:absolute;inset:-40%;pointer-events:none;background:conic-gradient(from 180deg at 50% 50%,transparent 0deg,rgba(103,232,249,.18) 55deg,rgba(129,140,248,.18) 115deg,rgba(244,114,182,.12) 170deg,transparent 225deg);filter:blur(22px);opacity:.7;animation:vbsIridescence 18s linear infinite}
+.ai-hero-visual::after,.glass-surface::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.28),transparent 34%,transparent 68%,rgba(255,255,255,.12));mix-blend-mode:screen}
+@keyframes vbsIridescence{to{transform:rotate(360deg)}}
+.vbs-chat-launch{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,30px);z-index:9998;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:11px 17px 11px 12px;color:#fff;background:linear-gradient(135deg,rgba(37,99,235,.9),rgba(79,70,229,.84));box-shadow:0 12px 38px rgba(37,99,235,.28),inset 0 1px rgba(255,255,255,.35);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);font:600 14px/1.2 inherit;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.vbs-chat-launch:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(37,99,235,.34),inset 0 1px rgba(255,255,255,.4)}
+.vbs-chat-launch .vbs-chat-orb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff,rgba(191,219,254,.75) 24%,rgba(129,140,248,.65) 58%,rgba(37,99,235,.2));box-shadow:0 0 20px rgba(191,219,254,.55)}
+.vbs-chat-panel{position:fixed;right:clamp(12px,3vw,30px);bottom:86px;z-index:9999;width:min(390px,calc(100vw - 24px));height:min(590px,calc(100dvh - 120px));display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.7);border-radius:22px;background:rgba(248,251,255,.82);color:#0f172a;box-shadow:0 26px 90px rgba(15,23,42,.24),inset 0 1px rgba(255,255,255,.8);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);transform-origin:bottom right;animation:vbsChatIn .24s cubic-bezier(.2,.7,.2,1) both}
+.vbs-chat-panel[hidden]{display:none}
+@keyframes vbsChatIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.vbs-chat-head{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:linear-gradient(115deg,rgba(37,99,235,.94),rgba(79,70,229,.88));color:#fff}
+.vbs-chat-brand{display:flex;align-items:center;gap:10px}.vbs-chat-brand strong{display:block;font-size:14px}.vbs-chat-brand small{display:block;color:rgba(255,255,255,.78);font-size:11px}
+.vbs-chat-close{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:50%;width:32px;height:32px;font-size:20px;cursor:pointer}
+.vbs-chat-messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.vbs-chat-msg{max-width:88%;padding:10px 12px;border-radius:15px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.vbs-chat-msg.bot{align-self:flex-start;background:rgba(255,255,255,.82);border:1px solid rgba(148,163,184,.2);border-bottom-left-radius:5px}
+.vbs-chat-msg.user{align-self:flex-end;color:#fff;background:linear-gradient(135deg,#2563eb,#4f46e5);border-bottom-right-radius:5px}
+.vbs-chat-quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 12px}
+.vbs-chat-quick button{border:1px solid rgba(37,99,235,.2);border-radius:999px;background:rgba(255,255,255,.62);color:#1d4ed8;padding:7px 10px;font-size:11px;cursor:pointer}
+.vbs-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(148,163,184,.22);background:rgba(255,255,255,.45)}
+.vbs-chat-form input{min-width:0;flex:1;border:1px solid rgba(148,163,184,.35);border-radius:999px;padding:11px 14px;background:rgba(255,255,255,.82);font:inherit;font-size:13px;color:#0f172a}
+.vbs-chat-form button{border:0;border-radius:50%;width:40px;height:40px;background:#2563eb;color:#fff;font-size:17px;cursor:pointer}
+.vbs-chat-note{padding:0 14px 9px;color:#64748b;font-size:10px;line-height:1.4}
+.vbs-chat-typing{opacity:.68;font-style:italic}
+@media(max-width:480px){.vbs-chat-panel{right:8px;bottom:78px;width:calc(100vw - 16px);height:min(570px,calc(100dvh - 100px));border-radius:18px}.vbs-chat-launch{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.ai-hero-visual::before,.glass-surface::before{animation:none}.vbs-chat-panel{animation:none}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.site-header{background:rgba(248,251,255,.97)}.vbs-chat-panel{background:#f8fbff}.vbs-chat-launch{background:#2563eb}}
