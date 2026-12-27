@@ -89,13 +89,24 @@ export default {
       });
       const result = await upstream.json().catch(() => ({}));
       if (!upstream.ok) {
+        // Log only Google's structured status/code. Never log the API key, request body, or visitor messages.
+        const upstreamError = result && result.error ? result.error : {};
+        console.error("Gemini API request failed", {
+          httpStatus: upstream.status,
+          errorStatus: typeof upstreamError.status === "string" ? upstreamError.status.slice(0, 80) : "UNKNOWN",
+          errorCode: Number.isInteger(upstreamError.code) ? upstreamError.code : upstream.status
+        });
         const status = upstream.status === 429 ? 429 : 502;
         return json({ error: upstream.status === 429 ? "The AI assistant has reached its current usage limit. Please try again later or contact our team." : "The AI service is temporarily unavailable." }, status, origin);
       }
       const reply = (result.candidates || []).flatMap((candidate) => candidate.content && candidate.content.parts || []).map((part) => part.text || "").join("").trim();
       if (!reply) return json({ error: "The assistant could not generate a response. Please try again." }, 502, origin);
       return json({ reply: reply.slice(0, 5000) }, 200, origin);
-    } catch {
+    } catch (error) {
+      // Keep network diagnostics limited to the exception class; do not log messages or request data.
+      console.error("Gemini API network failure", {
+        errorName: error && typeof error.name === "string" ? error.name.slice(0, 80) : "Error"
+      });
       return json({ error: "The AI service is temporarily unavailable." }, 502, origin);
     }
   }
