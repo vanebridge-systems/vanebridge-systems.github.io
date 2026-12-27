@@ -5,7 +5,8 @@ const MAX_MESSAGE_CHARS = 1200;
 const MAX_HISTORY = 4;
 const MAX_BODY_BYTES = 12_000;
 const buckets = new Map(); // Best-effort per-isolate limit; configure Cloudflare edge rate limiting for a global limit.
-const inFlight = new Set(); // Best-effort per-isolate single-flight guard.
+const MAX_CONCURRENT_PER_IP = 2;
+const inFlight = new Map(); // Best-effort per-isolate concurrency guard.
 
 const SYSTEM_PROMPT = `You are the website assistant for VaneBridge Systems, a remote-first software engineering company.
 Help prospective clients understand services and prepare a useful project enquiry.
@@ -148,21 +149,23 @@ export default {
     if (validated.error) return json({ error: validated.error }, 400, origin);
 
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    if (inFlight.has(ip)) return json(
-      { error: "A reply is already being generated. Please wait for it to finish before sending another message." },
-      409, origin, { "Retry-After": "2" }
+    if ((inFlight.get(ip) || 0) >= MAX_CONCURRENT_PER_IP) return json(
+      { error: "Too many chat requests are already running from this connection. Please wait for a reply to finish." },
+      429, origin, { "Retry-After": "5" }
     );
     if (rateLimited(ip)) return json(
       { error: "You've reached the chat message limit. Please wait about a minute before trying again." },
       429, origin, { "Retry-After": "60" }
     );
 
-    inFlight.add(ip);
+    inFlight.set(ip, (inFlight.get(ip) || 0) + 1);
     let released = false;
     const release = () => {
       if (released) return;
       released = true;
-      inFlight.delete(ip);
+      const remaining = (inFlight.get(ip) || 1) - 1;
+      if (remaining > 0) inFlight.set(ip, remaining);
+      else inFlight.delete(ip);
     };
 
     const model = env.GEMINI_MODEL || "gemini-3.8-flash";
