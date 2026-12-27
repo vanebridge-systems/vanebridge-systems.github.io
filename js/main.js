@@ -257,7 +257,7 @@
     updateScrollUI();
 
     if (reduce) return;
-    var revealItems = $$('.panel,.service,.cap,.stack-cat,.cred-group,.person,.steps li,.faq details,.opening,.defs>div,.project-card,.case-study-card');
+    var revealItems = $('.panel,.service,.cap,.stack-cat,.cred-group,.person,.steps li,.faq details,.opening,.defs>div,.project-card,.case-study-card,.project-screens figure,.section .split,.section > .wrap > h2,.section > .wrap > .sub');
     revealItems.forEach(function (node, index) {
       node.setAttribute('data-reveal', '');
       var siblings = node.parentElement ? Array.prototype.filter.call(node.parentElement.children, function (el) {
@@ -287,6 +287,51 @@
           card.style.setProperty('--spot-x', (event.clientX - rect.left) + 'px');
           card.style.setProperty('--spot-y', (event.clientY - rect.top) + 'px');
         }, { passive: true });
+      });
+    }
+  })();
+
+  /* Small, consistent control feedback: ripple, invalid-form nudge and submit progress. */
+  (function () {
+    if (reduce) return;
+    document.addEventListener('click', function (event) {
+      var button = event.target.closest('.btn,button');
+      if (!button || button.disabled || button.classList.contains('menu-toggle')) return;
+      var rect = button.getBoundingClientRect();
+      var ripple = document.createElement('span');
+      ripple.className = 'vbs-ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      var size = Math.max(rect.width, rect.height) * 1.8;
+      ripple.style.width = size + 'px';
+      ripple.style.height = size + 'px';
+      ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+      ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+      button.appendChild(ripple);
+      window.setTimeout(function () { ripple.remove(); }, 650);
+    });
+    document.addEventListener('submit', function (event) {
+      var target = event.target;
+      if (!target || !target.matches('form')) return;
+      if (!target.checkValidity()) {
+        target.classList.remove('is-invalid');
+        void target.offsetWidth;
+        target.classList.add('is-invalid');
+        window.setTimeout(function () { target.classList.remove('is-invalid'); }, 420);
+      }
+    }, true);
+    if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      $('.btn:not(.btn-ghost)').forEach(function (button) {
+        button.addEventListener('pointermove', function (event) {
+          var rect = button.getBoundingClientRect();
+          var x = (event.clientX - rect.left - rect.width / 2) / rect.width;
+          var y = (event.clientY - rect.top - rect.height / 2) / rect.height;
+          button.style.setProperty('--magnet-x', (x * 3) + 'px');
+          button.style.setProperty('--magnet-y', (y * 3) + 'px');
+        }, { passive: true });
+        button.addEventListener('pointerleave', function () {
+          button.style.setProperty('--magnet-x', '0px');
+          button.style.setProperty('--magnet-y', '0px');
+        });
       });
     }
   })();
