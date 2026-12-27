@@ -481,14 +481,35 @@
   form.addEventListener('submit',async function(e){
     e.preventDefault(); var message=input.value.trim(); if(!message) return;
     addMessage(message,'user'); input.value=''; history.push({role:'user',text:message});
-    var typing=addMessage('Thinking…','bot'); typing.classList.add('vbs-chat-typing');
-    if(!endpoint){typing.textContent='The AI connection is being configured. You can still contact our team through the website enquiry form.';return;}
+    var typing=addMessage('Connecting…','bot'); typing.classList.add('vbs-chat-typing');
+    if(!endpoint){typing.textContent='The AI connection is being configured. You can still contact our team through the website enquiry form.';typing.classList.remove('vbs-chat-typing');return;}
     try {
-      var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-8)})});
-      var data=await response.json();
-      if(!response.ok) throw new Error(data.error || 'The assistant is temporarily unavailable.');
-      var reply=String(data.reply || 'I could not prepare a response. Please try again.').slice(0,5000);
-      typing.textContent=reply; typing.classList.remove('vbs-chat-typing'); history.push({role:'model',text:reply});
+      var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-4)})});
+      if(!response.ok) { var errorData=await response.json().catch(function(){return {};}); throw new Error(errorData.error || 'The assistant is temporarily unavailable.'); }
+      if(!response.body || !response.body.getReader) throw new Error('Streaming is not supported by this browser.');
+      var reader=response.body.getReader(), decoder=new TextDecoder(), buffer='', fullReply='';
+      function consumeFrame(frame) {
+        frame.split(/\r?\n/).forEach(function(line) {
+          if(line.slice(0,5)!=='data:') return;
+          var payload=line.slice(5).trim(); if(!payload || payload==='[DONE]') return;
+          try {
+            var event=JSON.parse(payload);
+            (event.candidates || []).forEach(function(candidate) {
+              (candidate.content && candidate.content.parts || []).forEach(function(part) {
+                if(part.text && !part.thought) { fullReply += part.text; typing.textContent=fullReply; typing.classList.remove('vbs-chat-typing'); messages.scrollTop=messages.scrollHeight; }
+              });
+            });
+          } catch(ignore) {}
+        });
+      }
+      while(true) {
+        var chunk=await reader.read(); if(chunk.done) break;
+        buffer += decoder.decode(chunk.value,{stream:true});
+        var frames=buffer.split(/\r?\n\r?\n/); buffer=frames.pop(); frames.forEach(consumeFrame);
+      }
+      buffer += decoder.decode(); if(buffer.trim()) consumeFrame(buffer);
+      if(!fullReply.trim()) throw new Error('The assistant returned an empty response.');
+      history.push({role:'model',text:fullReply.slice(0,5000)});
     } catch(err) { typing.textContent='Sorry, the AI assistant is temporarily unavailable. Please use the Contact form and our team will get back to you.'; typing.classList.remove('vbs-chat-typing'); }
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closeChat();});
