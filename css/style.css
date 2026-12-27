@@ -478,3 +478,61 @@ figure img{max-width:100%}
 @media(min-width:900px){.hero{padding:6.2rem 0 5.8rem}.hero-grid{grid-template-columns:1fr 1fr;gap:3.5rem}}
 @media(max-width:520px){.ai-hero-visual{padding:.8rem;border-radius:18px}.ai-orbit{height:12.5rem}.orbit-one{width:12rem;height:7rem}.orbit-two{width:8.5rem;height:11rem}.node-two{right:.25rem}.node-four{left:.25rem}.ai-visual-foot{font-size:.48rem}.flow-state{font-size:.5rem}.ai-flow-card small{font-size:.62rem}}
 @media(prefers-reduced-motion:reduce){.eyebrow-pulse,.orbit-one,.orbit-two,.orbit-spark,.ai-flow-line i{animation:none!important}.ai-path-card{transition:none}}
+
+
+/* VaneBridge unified motion system — shared across every page */
+:root{--motion-fast:160ms;--motion-base:260ms;--motion-slow:620ms;--motion-ease:cubic-bezier(.2,.75,.25,1);--motion-spring:cubic-bezier(.2,1.35,.4,1)}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{overflow-x:clip}
+.site-header{transition:background var(--motion-base) ease,box-shadow var(--motion-base) ease,border-color var(--motion-base) ease}
+.site-header.is-scrolled{background:rgba(8,15,32,.96);box-shadow:0 12px 36px rgba(2,6,23,.16);border-bottom-color:rgba(148,190,240,.18)}
+.brand img{transition:transform var(--motion-base) var(--motion-spring),filter var(--motion-base) ease}
+.brand:hover img{transform:rotate(-5deg) scale(1.06);filter:drop-shadow(0 0 12px rgba(96,165,250,.4))}
+.nav-links a:not(.btn){position:relative;transition:color var(--motion-fast) ease,opacity var(--motion-fast) ease}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-.25rem;height:2px;border-radius:2px;background:#67e8f9;transition:right var(--motion-base) var(--motion-ease)}
+.nav-links a:not(.btn):hover::after,.nav-links a[aria-current="page"]::after{right:0}
+.menu-toggle{transition:background var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-spring)}
+.menu-toggle:active{transform:scale(.94)}
+.btn,.link,.cookie-settings{position:relative;isolation:isolate;overflow:hidden;transition:transform var(--motion-base) var(--motion-spring),box-shadow var(--motion-base) ease,background var(--motion-fast) ease,border-color var(--motion-fast) ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,99,235,.22)}
+.btn:active{transform:translateY(1px) scale(.98);box-shadow:none}
+.btn::after{content:"";position:absolute;inset:-1px;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.2) 48%,transparent 70%);transform:translateX(-130%);transition:transform 650ms ease;pointer-events:none;z-index:-1}
+.btn:hover::after{transform:translateX(130%)}
+.btn:focus-visible{box-shadow:0 0 0 5px rgba(96,165,250,.2)}
+#vbs-scroll-progress{position:fixed;z-index:100;inset:0 0 auto;height:3px;pointer-events:none;background:transparent}
+#vbs-scroll-progress span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#22d3ee,#3b82f6,#818cf8);transform:scaleX(0);transform-origin:left center;will-change:transform;box-shadow:0 0 12px rgba(34,211,238,.55)}
+[data-reveal]{opacity:0;transform:translate3d(0,22px,0);transition:opacity var(--motion-slow) var(--motion-ease),transform var(--motion-slow) var(--motion-ease);transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+[data-reveal].is-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+.panel,.service,.cap,.stack-cat,.person,.cred-group,.project-card,.case-study-card,.faq details,.opening{position:relative;transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) ease,border-color var(--motion-base) ease,background var(--motion-base) ease}
+.panel::before,.service::before,.stack-cat::before,.person::before,.cred-group::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(96,165,250,.13),transparent 70%);transition:opacity var(--motion-base) ease}
+.panel:hover::before,.service:hover::before,.stack-cat:hover::before,.person:hover::before,.cred-group:hover::before{opacity:1}
+.panel:hover,.service:hover,.cap:hover,.stack-cat:hover,.person:hover,.cred-group:hover,.project-card:hover,.case-study-card:hover{transform:translateY(-4px);border-color:#b8cbed;box-shadow:0 18px 42px rgba(15,23,42,.09)}
+.cap img,.project-screens img,.project-card img{transition:transform 700ms var(--motion-ease),filter 500ms ease}
+.cap:hover img,.project-screens figure:hover img,.project-card:hover img{transform:scale(1.035);filter:saturate(1.06)}
+.project-screens figure,.cap,.project-card{overflow:hidden}
+.form input,.form textarea,.form select{transition:border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease,background var(--motion-fast) ease}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:#60a5fa;box-shadow:0 0 0 4px rgba(59,130,246,.13);outline:none}
+.form input:invalid:not(:placeholder-shown):not(:focus),.form textarea:invalid:not(:placeholder-shown):not(:focus){border-color:#e87979}
+.form.is-invalid{animation:formNudge 360ms ease}
+@keyframes formNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.btn.is-loading{pointer-events:none}
+.btn.is-loading::before{content:"";width:.9rem;height:.9rem;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:buttonSpin .7s linear infinite}
+@keyframes buttonSpin{to{transform:rotate(360deg)}}
+.faq details{border-radius:12px;transition:background var(--motion-base) ease,border-color var(--motion-base) ease}
+.faq details[open]{background:#f8fbff;border-color:#bfd4f2}
+.faq summary{cursor:pointer;transition:color var(--motion-fast) ease}
+.faq summary:hover{color:var(--blue)}
+.cookie-banner{backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);background:rgba(248,250,252,.94);border:1px solid rgba(148,163,184,.25);box-shadow:0 22px 70px rgba(15,23,42,.2);animation:cookieEnter 450ms var(--motion-ease) both}
+@keyframes cookieEnter{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+#vbs-scroll-progress{contain:layout paint}
+::selection{background:rgba(59,130,246,.22);color:inherit}
+@media(hover:hover) and (pointer:fine){.btn:not(.btn-ghost){--magnet-x:0px;--magnet-y:0px;transform:translate(var(--magnet-x),var(--magnet-y))}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ [data-reveal]{opacity:1!important;transform:none!important;will-change:auto!important}
+ #vbs-scroll-progress span{transition:none}
+}
+@media(hover:none){.panel:hover,.service:hover,.cap:hover,.stack-cat:hover,.person:hover,.cred-group:hover,.project-card:hover,.case-study-card:hover{transform:none;box-shadow:none}}
+.vbs-ripple{position:absolute;z-index:2;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.38);transform:scale(0);animation:vbsRipple 620ms ease-out forwards}
+@keyframes vbsRipple{to{transform:scale(1);opacity:0}}
