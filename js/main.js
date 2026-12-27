@@ -453,3 +453,43 @@
       .then(function () { clearTimeout(timer); setBusy(false); });
   });
 })();
+
+/* VaneBridge AI website assistant. Configure window.VANEBRIDGE_CHAT_ENDPOINT after deploying the Worker. */
+(function () {
+  'use strict';
+  if (document.getElementById('vbs-chat-launch')) return;
+  // Set this to your deployed Cloudflare Worker URL ending in /chat before enabling live AI replies.
+  var endpoint = window.VANEBRIDGE_CHAT_ENDPOINT || ''; 
+  var history = [];
+  var launch = document.createElement('button');
+  launch.id = 'vbs-chat-launch'; launch.className = 'vbs-chat-launch'; launch.type = 'button';
+  launch.setAttribute('aria-haspopup','dialog'); launch.setAttribute('aria-expanded','false');
+  launch.innerHTML = '<span class="vbs-chat-orb" aria-hidden="true">✦</span><span>Ask VaneBridge AI</span>';
+  var panel = document.createElement('section');
+  panel.className = 'vbs-chat-panel'; panel.id = 'vbs-chat-panel'; panel.hidden = true;
+  panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','false'); panel.setAttribute('aria-label','VaneBridge AI assistant');
+  panel.innerHTML = '<div class="vbs-chat-head"><div class="vbs-chat-brand"><span class="vbs-chat-orb" aria-hidden="true">✦</span><span><strong>VaneBridge AI</strong><small>Software & AI project assistant</small></span></div><button class="vbs-chat-close" type="button" aria-label="Close chat">×</button></div><div class="vbs-chat-messages" aria-live="polite" aria-relevant="additions"></div><div class="vbs-chat-quick"><button type="button">AI integration</button><button type="button">Build an application</button><button type="button">Mobile app</button></div><p class="vbs-chat-note">Please do not share passwords, API keys, or confidential information.</p><form class="vbs-chat-form"><input name="message" maxlength="1200" autocomplete="off" placeholder="Tell us what you want to build…" aria-label="Your message" required><button type="submit" aria-label="Send message">➤</button></form>';
+  document.body.appendChild(launch); document.body.appendChild(panel);
+  var messages = panel.querySelector('.vbs-chat-messages'), form = panel.querySelector('form'), input = form.elements.message;
+  function addMessage(text, who) { var node=document.createElement('div'); node.className='vbs-chat-msg '+who; node.textContent=text; messages.appendChild(node); messages.scrollTop=messages.scrollHeight; return node; }
+  function openChat() { panel.hidden=false; launch.setAttribute('aria-expanded','true'); input.focus(); }
+  function closeChat() { panel.hidden=true; launch.setAttribute('aria-expanded','false'); launch.focus(); }
+  addMessage('Hello! Welcome to VaneBridge Systems. I can help you explore AI integrations, custom software, web and mobile applications. What are you looking to build?', 'bot');
+  launch.addEventListener('click', function(){ if(panel.hidden) openChat(); else closeChat(); });
+  panel.querySelector('.vbs-chat-close').addEventListener('click',closeChat);
+  panel.querySelectorAll('.vbs-chat-quick button').forEach(function(b){b.addEventListener('click',function(){input.value=b.textContent;form.requestSubmit();});});
+  form.addEventListener('submit',async function(e){
+    e.preventDefault(); var message=input.value.trim(); if(!message) return;
+    addMessage(message,'user'); input.value=''; history.push({role:'user',text:message});
+    var typing=addMessage('Thinking…','bot'); typing.classList.add('vbs-chat-typing');
+    if(!endpoint){typing.textContent='The AI connection is being configured. You can still contact our team through the website enquiry form.';return;}
+    try {
+      var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-8)})});
+      var data=await response.json();
+      if(!response.ok) throw new Error(data.error || 'The assistant is temporarily unavailable.');
+      var reply=String(data.reply || 'I could not prepare a response. Please try again.').slice(0,5000);
+      typing.textContent=reply; typing.classList.remove('vbs-chat-typing'); history.push({role:'model',text:reply});
+    } catch(err) { typing.textContent='Sorry, the AI assistant is temporarily unavailable. Please use the Contact form and our team will get back to you.'; typing.classList.remove('vbs-chat-typing'); }
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closeChat();});
+})();
