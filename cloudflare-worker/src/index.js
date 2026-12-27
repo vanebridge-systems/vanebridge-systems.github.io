@@ -49,6 +49,7 @@ When relevant, describe these accurately and distinguish project work from indiv
 
 HOW TO ANSWER
 - For broad questions such as "What kind of development does your organization do?", give a complete, helpful overview: group the main service areas, mention relevant technologies, and explain the kinds of business solutions delivered. Do not stop after an opening sentence such as "At VaneBridge Systems, we specialize in".
+- For questions such as "How many technologies do you use?" or "What technologies do you use?", do not give a partial answer. Explain that there is no single fixed count because technologies are selected by project needs, then provide the full core stack in grouped bullets: C#, .NET, ASP.NET Core, REST APIs, gRPC, SQL Server; PHP, Laravel, Core PHP; Angular, HTML, CSS, JavaScript; Kotlin and Java for native Android; Flutter for iOS and cross-platform mobile; AI APIs and document-intelligence integrations; Microsoft Azure, IIS and CI/CD for cloud and delivery workflows. Distinguish languages, frameworks, platforms and tools rather than presenting them as one interchangeable category. Do not claim an exact total unless the company has published a verified count.
 - Use short headings or bullets for multi-part answers. Be specific but concise; normally give enough detail for a prospective client to understand the offering without overwhelming them.
 - Tailor the answer to the service the visitor asks about. Explain the difference between native Android, Flutter cross-platform apps, .NET backend work, Angular web apps and AI integration when relevant.
 - If asked about a service not listed here, say honestly that the visitor can discuss the requirement with the team; do not claim an unsupported capability.
@@ -223,7 +224,7 @@ export default {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents: validated.messages,
-          generationConfig: { maxOutputTokens: 600, thinkingConfig: { thinkingLevel: "LOW" } }
+          generationConfig: { maxOutputTokens: 1000, thinkingConfig: { thinkingLevel: "LOW" } }
         })
       });
       if (!upstream.ok) {
