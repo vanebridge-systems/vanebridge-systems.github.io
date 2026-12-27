@@ -494,7 +494,9 @@
       if(!endpoint) throw new Error('The AI connection is not configured yet. Please use the Contact form.');
       activeChatController=window.AbortController ? new AbortController() : null;
       if(activeChatController) timeoutId=setTimeout(function(){activeChatController.abort();},60000);
-      var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-4)}),signal:activeChatController ? activeChatController.signal : undefined});
+      var requestHistory=history.slice(-4);
+      if(requestHistory.length && requestHistory[0].role==='model') requestHistory.shift();
+      var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:requestHistory}),signal:activeChatController ? activeChatController.signal : undefined});
       if(!response.ok) {
         var errorData=await response.json().catch(function(){return {};});
         if(response.status===409) throw new Error('A response is already being generated. Please wait for it to finish.');
