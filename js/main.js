@@ -478,15 +478,29 @@
   launch.addEventListener('click', function(){ if(panel.hidden) openChat(); else closeChat(); });
   panel.querySelector('.vbs-chat-close').addEventListener('click',closeChat);
   panel.querySelectorAll('.vbs-chat-quick button').forEach(function(b){b.addEventListener('click',function(){input.value=b.textContent;form.requestSubmit();});});
+  var chatSubmitting=false, activeChatController=null;
+  var sendButton=form.querySelector('button[type="submit"]');
   form.addEventListener('submit',async function(e){
-    e.preventDefault(); var message=input.value.trim(); if(!message) return;
+    e.preventDefault();
+    if(chatSubmitting) return;
+    var message=input.value.trim(); if(!message) return;
+    chatSubmitting=true; sendButton.disabled=true; input.disabled=true;
     addMessage(message,'user'); input.value=''; history.push({role:'user',text:message});
     var typing=addMessage('Connecting…','bot'); typing.classList.add('vbs-chat-typing');
-    if(!endpoint){typing.textContent='The AI connection is being configured. You can still contact our team through the website enquiry form.';typing.classList.remove('vbs-chat-typing');return;}
+    var timeoutId=null;
     try {
-      var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-4)})});
-      if(!response.ok) { var errorData=await response.json().catch(function(){return {};}); throw new Error(errorData.error || 'The assistant is temporarily unavailable.'); }
-      if(!response.body || !response.body.getReader) throw new Error('Streaming is not supported by this browser.');
+      if(!endpoint) throw new Error('The AI connection is not configured yet. Please use the Contact form.');
+      activeChatController=window.AbortController ? new AbortController() : null;
+      if(activeChatController) timeoutId=setTimeout(function(){activeChatController.abort();},60000);
+      var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-4)}),signal:activeChatController ? activeChatController.signal : undefined});
+      if(!response.ok) {
+        var errorData=await response.json().catch(function(){return {};});
+        if(response.status===409) throw new Error('A response is already being generated. Please wait for it to finish.');
+        if(response.status===429) throw new Error(errorData.error || 'Too many messages. Please wait a moment before trying again.');
+        if(response.status===400 || response.status===413) throw new Error(errorData.error || 'Please check your message and try again.');
+        throw new Error(errorData.error || 'The AI service is temporarily unavailable. Please try again shortly.');
+      }
+      if(!response.body || !response.body.getReader) throw new Error('Your browser does not support streamed chat responses. Please refresh or try another browser.');
       var reader=response.body.getReader(), decoder=new TextDecoder(), buffer='', fullReply='';
       function consumeFrame(frame) {
         frame.split(/\r?\n/).forEach(function(line) {
@@ -508,9 +522,15 @@
         var frames=buffer.split(/\r?\n\r?\n/); buffer=frames.pop(); frames.forEach(consumeFrame);
       }
       buffer += decoder.decode(); if(buffer.trim()) consumeFrame(buffer);
-      if(!fullReply.trim()) throw new Error('The assistant returned an empty response.');
+      if(!fullReply.trim()) throw new Error('The assistant did not return a response. Please try again.');
       history.push({role:'model',text:fullReply.slice(0,5000)});
-    } catch(err) { typing.textContent='Sorry, the AI assistant is temporarily unavailable. Please use the Contact form and our team will get back to you.'; typing.classList.remove('vbs-chat-typing'); }
+    } catch(err) {
+      typing.textContent=err && err.name==='AbortError' ? 'This is taking longer than expected. Please try again in a moment.' : (err && err.message ? err.message : 'The AI service is temporarily unavailable. Please try again shortly.');
+      typing.classList.remove('vbs-chat-typing');
+    } finally {
+      if(timeoutId) clearTimeout(timeoutId);
+      activeChatController=null; chatSubmitting=false; sendButton.disabled=false; input.disabled=false; input.focus();
+    }
   });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closeChat();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closeChat();});
 })();
