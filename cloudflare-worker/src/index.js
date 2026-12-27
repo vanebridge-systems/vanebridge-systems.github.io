@@ -2,7 +2,7 @@ const ALLOWED_ORIGINS = new Set(["https://vanebridgesystems.tech", "https://www.
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 8;
 const MAX_MESSAGE_CHARS = 1200;
-const MAX_HISTORY = 8;
+const MAX_HISTORY = 4;
 const buckets = new Map(); // Best-effort per-isolate throttle; use Turnstile/KV for stronger abuse controls.
 
 const SYSTEM_PROMPT = `You are the website assistant for VaneBridge Systems, a remote-first software engineering company.
@@ -76,7 +76,7 @@ export default {
     if (!messages.length || messages[messages.length - 1].role !== "user") return json({ error: "Please send a valid message." }, 400, origin);
 
     const model = env.GEMINI_MODEL || "gemini-3.8-flash";
-    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
+    const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":streamGenerateContent?alt=sse";
     try {
       const upstream = await fetch(url, {
         method: "POST",
@@ -84,11 +84,11 @@ export default {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents: messages,
-          generationConfig: { temperature: 0.45, maxOutputTokens: 450 }
+          generationConfig: { temperature: 0.45, maxOutputTokens: 280, thinkingConfig: { thinkingLevel: "LOW" } }
         })
       });
-      const result = await upstream.json().catch(() => ({}));
       if (!upstream.ok) {
+        const result = await upstream.json().catch(() => ({}));
         // Log only Google's structured status/code. Never log the API key, request body, or visitor messages.
         const upstreamError = result && result.error ? result.error : {};
         console.error("Gemini API request failed", {
@@ -99,9 +99,19 @@ export default {
         const status = upstream.status === 429 ? 429 : 502;
         return json({ error: upstream.status === 429 ? "The AI assistant has reached its current usage limit. Please try again later or contact our team." : "The AI service is temporarily unavailable." }, status, origin);
       }
-      const reply = (result.candidates || []).flatMap((candidate) => candidate.content && candidate.content.parts || []).map((part) => part.text || "").join("").trim();
-      if (!reply) return json({ error: "The assistant could not generate a response. Please try again." }, 502, origin);
-      return json({ reply: reply.slice(0, 5000) }, 200, origin);
+      // Pass Gemini's SSE stream through so the browser can render text as it arrives.
+      return new Response(upstream.body, {
+        status: 200,
+        headers: {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          "Access-Control-Allow-Origin": origin,
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type",
+          "Vary": "Origin",
+          "X-Accel-Buffering": "no"
+        }
+      });
     } catch (error) {
       // Keep network diagnostics limited to the exception class; do not log messages or request data.
       console.error("Gemini API network failure", {
