@@ -480,11 +480,13 @@
   panel.querySelectorAll('.vbs-chat-quick button').forEach(function(b){b.addEventListener('click',function(){input.value=b.textContent;form.requestSubmit();});});
   var chatSubmitting=false, activeChatController=null;
   var sendButton=form.querySelector('button[type="submit"]');
+  var quickButtons=panel.querySelectorAll('.vbs-chat-quick button');
   form.addEventListener('submit',async function(e){
     e.preventDefault();
     if(chatSubmitting) return;
     var message=input.value.trim(); if(!message) return;
     chatSubmitting=true; sendButton.disabled=true; input.disabled=true;
+    quickButtons.forEach(function(button){button.disabled=true;});
     addMessage(message,'user'); input.value=''; history.push({role:'user',text:message});
     var typing=addMessage('Connecting…','bot'); typing.classList.add('vbs-chat-typing');
     var timeoutId=null;
@@ -527,9 +529,11 @@
     } catch(err) {
       typing.textContent=err && err.name==='AbortError' ? 'This is taking longer than expected. Please try again in a moment.' : (err && err.message ? err.message : 'The AI service is temporarily unavailable. Please try again shortly.');
       typing.classList.remove('vbs-chat-typing');
+      if(history.length && history[history.length-1].role==='user') history.pop();
     } finally {
       if(timeoutId) clearTimeout(timeoutId);
-      activeChatController=null; chatSubmitting=false; sendButton.disabled=false; input.disabled=false; input.focus();
+      activeChatController=null; chatSubmitting=false; sendButton.disabled=false; input.disabled=false;
+      quickButtons.forEach(function(button){button.disabled=false;}); input.focus();
     }
   });
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)closeChat();});
