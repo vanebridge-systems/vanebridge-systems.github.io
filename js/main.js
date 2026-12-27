@@ -468,7 +468,7 @@
   var panel = document.createElement('section');
   panel.className = 'vbs-chat-panel'; panel.id = 'vbs-chat-panel'; panel.hidden = true;
   panel.setAttribute('role','dialog'); panel.setAttribute('aria-modal','false'); panel.setAttribute('aria-label','VaneBridge AI assistant');
-  panel.innerHTML = '<div class="vbs-chat-head"><div class="vbs-chat-brand"><span class="vbs-chat-orb" aria-hidden="true">✦</span><span><strong>VaneBridge AI</strong><small>Software & AI project assistant</small></span></div><button class="vbs-chat-close" type="button" aria-label="Close chat">×</button></div><div class="vbs-chat-messages" aria-live="polite" aria-relevant="additions"></div><div class="vbs-chat-quick"><button type="button">AI integration</button><button type="button">Build an application</button><button type="button">Mobile app</button></div><p class="vbs-chat-note">Please do not share passwords, API keys, or confidential information.</p><form class="vbs-chat-form"><input name="message" maxlength="1200" autocomplete="off" placeholder="Tell us what you want to build…" aria-label="Your message" required><button type="submit" aria-label="Send message">➤</button></form>';
+  panel.innerHTML = '<div class="vbs-chat-head"><div class="vbs-chat-brand"><span class="vbs-chat-orb" aria-hidden="true">✦</span><span><strong>VaneBridge AI</strong><small>Software & AI project assistant</small></span></div><button class="vbs-chat-close" type="button" aria-label="Close chat">×</button></div><div class="vbs-chat-messages" aria-live="polite" aria-relevant="additions"></div><div class="vbs-chat-quick"><button type="button">AI integration</button><button type="button">Build an application</button><button type="button">Mobile app</button></div><p class="vbs-chat-note">Please do not share passwords, API keys, or confidential information.</p><form class="vbs-chat-form"><input name="message" maxlength="4000" autocomplete="off" placeholder="Tell us what you want to build…" aria-label="Your message" required><button type="submit" aria-label="Send message">➤</button></form>';
   document.body.appendChild(launch); document.body.appendChild(panel);
   var messages = panel.querySelector('.vbs-chat-messages'), form = panel.querySelector('form'), input = form.elements.message;
   function addMessage(text, who) { var node=document.createElement('div'); node.className='vbs-chat-msg '+who; node.textContent=text; messages.appendChild(node); messages.scrollTop=messages.scrollHeight; return node; }
@@ -494,7 +494,7 @@
       if(!endpoint) throw new Error('The AI connection is not configured yet. Please use the Contact form.');
       activeChatController=window.AbortController ? new AbortController() : null;
       if(activeChatController) timeoutId=setTimeout(function(){activeChatController.abort();},60000);
-      var requestHistory=history.slice(-4);
+      var requestHistory=history.slice(-16);
       if(requestHistory.length && requestHistory[0].role==='model') requestHistory.shift();
       var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:requestHistory}),signal:activeChatController ? activeChatController.signal : undefined});
       if(!response.ok) {
