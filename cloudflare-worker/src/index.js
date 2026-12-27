@@ -75,7 +75,7 @@ export default {
     })).filter((item) => item.parts[0].text);
     if (!messages.length || messages[messages.length - 1].role !== "user") return json({ error: "Please send a valid message." }, 400, origin);
 
-    const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = env.GEMINI_MODEL || "gemini-3.8-flash";
     const url = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent";
     try {
       const upstream = await fetch(url, {
