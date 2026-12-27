@@ -257,7 +257,7 @@
     updateScrollUI();
 
     if (reduce) return;
-    var revealItems = $('.panel,.service,.cap,.stack-cat,.cred-group,.person,.steps li,.faq details,.opening,.defs>div,.project-card,.case-study-card,.project-screens figure,.section .split,.section > .wrap > h2,.section > .wrap > .sub');
+    var revealItems = Array.prototype.slice.call(document.querySelectorAll('.panel,.service,.cap,.stack-cat,.cred-group,.person,.steps li,.faq details,.opening,.defs>div,.project-card,.case-study-card,.project-screens figure,.section .split,.section > .wrap > h2,.section > .wrap > .sub'));
     revealItems.forEach(function (node, index) {
       node.setAttribute('data-reveal', '');
       var siblings = node.parentElement ? Array.prototype.filter.call(node.parentElement.children, function (el) {
@@ -320,7 +320,7 @@
       }
     }, true);
     if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      $('.btn:not(.btn-ghost)').forEach(function (button) {
+      Array.prototype.slice.call(document.querySelectorAll('.btn:not(.btn-ghost)')).forEach(function (button) {
         button.addEventListener('pointermove', function (event) {
           var rect = button.getBoundingClientRect();
           var x = (event.clientX - rect.left - rect.width / 2) / rect.width;
